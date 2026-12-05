@@ -1,0 +1,759 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book5/health-survey/section-h5.html" />
+<meta property="og:site_name" content="AI 데이터 분석" />
+<meta property="og:description" content="이 장 첫머리의 보고서는 분석 대상과 한계 줄에 이렇게 적었습니다. 분석 대상: 19세 이상 5,731명 (임신부와 학력·혈압 결측 제외, 혈압약 복용자 포함) 혈압약을 먹는 사람(성인의 22%)의 혈압은 약으로 낮춘 값 그대로 넣었다. 이 절과 다음 절은 보고서 밖으로 나갑니다...." />
+<meta name="description" content="이 장 첫머리의 보고서는 분석 대상과 한계 줄에 이렇게 적었습니다. 분석 대상: 19세 이상 5,731명 (임신부와 학력·혈압 결측 제외, 혈압약 복용자 포함) 혈압약을 먹는 사람(성인의 22%)의 혈압은 약으로 낮춘 값 그대로 넣었다. 이 절과 다음 절은 보고서 밖으로 나갑니다...." />
+
+    <title>5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서 &#8212; AI 데이터 분석</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d5bae04c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'health-survey/section-h5';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="6. 횡단면이 말해 주지 않는 것 — 측정과 데이터의 범위" href="section-h6.html" />
+    <link rel="prev" title="4. 회귀식 밖에 남은 것 — 설명력, 빠진 변수, 남녀의 차이" href="section-h4.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="AI 데이터 분석"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="AI 데이터 분석"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simple-regression/index.html">단순회귀분석 — 직선 하나로 관계 읽기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a1.html">1. 보고서 — 노원구에서 1㎡는 얼마인가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a2.html">2. 직선은 어떻게 정해지나 — 잔차와 최소제곱</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a3.html">3. 이 기울기를 믿어도 되나 — 표준오차, 신뢰구간, <span class="math notranslate nohighlight">\(p\)</span>값</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a4.html">4. 얼마나 설명하나 — <span class="math notranslate nohighlight">\(R^2\)</span>과 잔차</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a5.html">5. 로그로 읽는 가격 — 탄력성과 % 해석</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../multiple-regression/index.html">다중회귀분석 — 여러 변수를 함께</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b1.html">1. 보고서 — 서울 아파트 값은 무엇으로 정해지나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b2.html">2. 다른 조건이 같다면 — 다중회귀분석의 계수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b3.html">3. 숫자가 아닌 변수 — 더미 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b4.html">4. 효과가 집단마다 다를 때 — 상호작용</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b5.html">5. 직선으로 부족할 때 — 제곱항</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">횡단면 분석 — 학력과 혈압</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="section-h1.html">1. 보고서 — 학력이 높을수록 혈압이 낮을까</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-h2.html">2. 표본이 모집단을 닮게 — 가중치와 표본설계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-h3.html">3. 다른 조건이 같다면 — 계수는 무엇을 비교하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-h4.html">4. 회귀식 밖에 남은 것 — 설명력, 빠진 변수, 남녀의 차이</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-h6.html">6. 횡단면이 말해 주지 않는 것 — 측정과 데이터의 범위</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-prompt.html">직접 해 보기 1 — 데이터는 내 컴퓨터에, AI에는 질문만</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../panel-data/index.html">패널 데이터 분석 — FTA와 수출</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p1.html">1. 보고서 — FTA는 한국의 수출을 늘렸나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p2.html">2. 단체 사진과 사진첩 — 횡단면과 패널</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p3.html">3. 어제의 나와 비교하기 — 고정효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p4.html">4. 두 가지 차이를 섞기 — 확률효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p5.html">5. 무엇을 고르나 — 하우스만 검정과 연도 효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-r-notebook.html">직접 해 보기 3 — R 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal-inference/index.html">인과 추론 — 공정한 비교를 찾아서</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c1.html">1. 보고서 — 일자리 제공 프로그램은 소득을 올렸나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c2.html">2. 같은 사람의 두 가지 미래 — 인과 효과와 실험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c3.html">3. 엉뚱한 비교 상대 — 교란</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c4.html">4. 조건을 맞추면 — 통제의 계단</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c5.html">5. 넣으면 안 되는 변수 — 매개, 총효과, 나쁜 통제</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c6.html">6. 실험이 없을 때 — 설계의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../difference-in-differences/index.html">이중차분 — 허가구역과 아파트 거래</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d1.html">1. 보고서 — 토지거래허가구역은 거래를 얼마나 줄였나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d2.html">2. 변화로 비교하기 — 대역을 세운다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d3.html">3. 나란히 움직였을까 — 지정 전 다섯 달</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d4.html">4. 정답이 있는 예 — 나란하지 않으면 얼마나 빗나가나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survey-measurement/index.html">설문으로 측정하기 — 문항 여러 개로 개념 하나를</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m1.html">1. 보고서 — 성격 검사 50문항은 다섯 성격을 일관되게 측정하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m2.html">2. 문항 여러 개로 개념 하나를 — 척도와 역문항</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m3.html">3. 함께 움직이는가 — 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>와 문항 수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m4.html">4. 알려 주지 않아도 성격별로 묶이나 — 요인분석</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m5.html">5. 관계가 약하게도, 강하게도 보인다 — 감쇠와 공통방법편향</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../machine-learning/index.html">머신러닝 — 처음 보는 데이터로 채점하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l1.html">1. 보고서 — 처음 보는 단지의 아파트 가격을 얼마나 잘 맞히나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l2.html">2. 설명하기와 맞히기 — 오차로 채점한다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l3.html">3. 외운 것과 배운 것 — 훈련 데이터와 시험 데이터</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l4.html">4. 알맞은 유연함 — 과적합</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l5.html">5. 점수를 믿어도 되나 — 누출</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l6.html">6. 머신러닝의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../logistic-regression/index.html">로지스틱 회귀 — 내일 비가 올 확률</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g1.html">1. 보고서 — 오늘 저녁의 날씨로 본 내일 비의 확률</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g2.html">2. 0과 1을 회귀하면 — 선형확률모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g3.html">3. S자 곡선 — 로지스틱 회귀</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g4.html">4. 계수를 어떻게 읽나 — 오즈와 확률의 차이</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g5.html">5. 가장 그럴듯한 계수 — 최대가능도 추정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g6.html">6. 30%라고 한 날 열에 셋 — 예측 확률 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structural-equation/index.html">구조방정식 모형 — 회귀분석으로 모자랄 때</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s1.html">1. 보고서 — 외향적인 사람일수록 친화적인가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s2.html">2. 그림으로 읽는 회귀식 — 경로도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s3.html">3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s4.html">4. 구조방정식 모형의 지도 — 무엇을 더 묻고, 무엇은 묻지 못하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-notebook.html">직접 해 보기 2 — R 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book5" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/health-survey/section-h5.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">김 부장의 혈압 — 약으로 낮춘 숫자</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">넣을까, 뺄까 — 표본을 정하는 판단</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">혈압약을 먹으면 혈압이 오른다? — 무엇이 먼저인가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">우리 주위의 역인과 — 체중을 줄이려는 사람의 비만도</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="hero-a">
+<div class="hero-ghost" aria-hidden="true">횡단면 5</div>
+<p class="hero-eyebrow"><span class="hero-ai">AI</span> 데이터 분석</p>
+<p class="hero-title hero-long" aria-hidden="true">약 먹고 잰 혈압<br><em>표본을 정하는 판단과<br>거꾸로 된 순서</em></p>
+<img class="hero-icon dark-light" src="../_static/hero-health-survey-section-h5.png" alt="">
+</div><p>이 장 첫머리의 보고서는 분석 대상과 한계 줄에 이렇게 적었습니다.</p>
+<blockquote>
+<div><p>분석 대상: 19세 이상 5,731명 (임신부와 학력·혈압 결측 제외, 혈압약 복용자 포함)</p>
+<p>혈압약을 먹는 사람(성인의 22%)의 혈압은 약으로 낮춘 값 그대로 넣었다.</p>
+</div></blockquote>
+<p>이 절과 다음 절은 <strong>보고서 밖으로</strong> 나갑니다. 이 절의 주인공은 혈압약입니다. 혈압약은 혈압 데이터를 분석할 때 두 가지 문제를 일으킵니다. 하나는 약을 먹는 사람을 분석에 넣을지 뺄지를 정하는 <strong>판단</strong>이고, 다른 하나는 약을 먹는 사람의 혈압이 더 높게 나왔을 때 약과 높은 혈압 가운데 무엇이 먼저인지를 가리는 <strong>순서</strong>의 문제입니다.</p>
+<p>미리 답부터 말하면, <strong>약을 먹는 사람을 어떻게 다루느냐에 따라 대졸 이상의 계수는 −7.2에서 −9.6까지 달라지지만, 학력이 높을수록 혈압이 낮다는 결론은 그대로입니다. 그리고 약을 먹는 사람의 혈압이 높은 것은 약 때문이 아니라 혈압이 높아서 약을 먹기 때문입니다.</strong></p>
+<section id="id2">
+<h2>김 부장의 혈압 — 약으로 낮춘 숫자<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>회사 건강검진으로 돌아가 봅시다. 김 부장은 3년 전에 고혈압 진단을 받고 매일 아침 혈압약을 먹습니다. 올해 검진에서 측정한 혈압은 125였습니다. 이 125는 김 부장의 “원래” 혈압일까요? 아닙니다. 약이 없었다면 훨씬 높았을 것입니다. 약으로 낮춘 혈압입니다. 시력검사를 안경을 쓴 채로 하면 교정시력이 나오는 것과 같습니다.</p>
+<p>이 데이터에서 혈압약을 먹는 사람은 가중치를 적용해 성인의 22.1%입니다. 나이가 들수록 많아져서 50대 23.8%, 60대 41.6%, 70세 이상은 56.3%입니다. 70세 이상의 절반 이상이 약으로 낮춘 혈압을 갖고 있는 것이죠. 보고서는 이 사람들의 혈압을 다른 사람의 혈압과 똑같이 회귀분석에 넣었습니다.</p>
+</section>
+<section id="id3">
+<h2>넣을까, 뺄까 — 표본을 정하는 판단<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>연구자들이 쓰는 방법은 크게 두 가지입니다(Tobin 외, 2005).<a class="footnote-reference brackets" href="#tobin" id="id4" role="doc-noteref"><span class="fn-bracket">[</span>1<span class="fn-bracket">]</span></a> 첫째는 <strong>혈압약을 먹는 사람을 빼는 것</strong>입니다. 둘째는 약을 먹는 사람의 혈압에 일정한 값(흔히 10mmHg나 15mmHg; Levy 외, 2009; Newton-Cheh 외, 2009)<a class="footnote-reference brackets" href="#bpadd" id="id5" role="doc-noteref"><span class="fn-bracket">[</span>2<span class="fn-bracket">]</span></a>을 더해 약을 먹지 않았을 때의 혈압을 짐작하는 것입니다. 약이 혈압을 대략 그만큼 낮춘다는 임상 연구에 기댄 방법입니다.</p>
+<p>어느 쪽도 완벽하지 않습니다. 빼는 방법은 간단하지만, 그러면 분석의 대상이 바뀝니다. 결과는 “한국 성인”이 아니라 “혈압약을 먹지 않는 한국 성인”에 대한 것이 됩니다. 빠지는 1,547명은 평균 나이가 64.4세로, 남는 사람들(45.5세)보다 스무 살 가까이 많습니다. 남은 사람들은 상대적으로 젊고 건강한 쪽입니다. 이에 반해, 더하는 방법은 약을 먹는 사람까지 모든 사람을 분석에 쓸 수 있습니다. 하지만 약이 혈압을 낮추는 정도가 사람마다 같다고 가정하는 셈인데, 실제로는 그 정도가 사람마다 다를 수 있습니다.</p>
+<p>어느 방법을 고르느냐에 따라 결과가 얼마나 달라지는지 비교해 봅시다. 표 5-1은 보고서의 회귀식을, 혈압약을 먹는 사람을 다루는 방법만 바꿔 추정한 것입니다.</p>
+<p><strong>표 5-1.</strong> 혈압약 복용자를 다루는 방법에 따른 보고서의 회귀식</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>방법</p></th>
+<th class="head"><p>대졸 이상</p></th>
+<th class="head"><p>여성</p></th>
+<th class="head"><p><span class="math notranslate nohighlight">\(R^2\)</span></p></th>
+<th class="head"><p>관측 수</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>그대로 넣기 (보고서)</p></td>
+<td><p>−7.53 (0.90)</p></td>
+<td><p>−6.29 (0.40)</p></td>
+<td><p>0.212</p></td>
+<td><p>5,731</p></td>
+</tr>
+<tr class="row-odd"><td><p>약을 먹는 사람을 분석에서 빼기</p></td>
+<td><p>−7.17 (1.12)</p></td>
+<td><p>−7.56 (0.41)</p></td>
+<td><p>0.172</p></td>
+<td><p>4,184</p></td>
+</tr>
+<tr class="row-even"><td><p>약을 먹는 사람의 혈압에 10을 더하기</p></td>
+<td><p>−8.89 (0.96)</p></td>
+<td><p>−6.77 (0.43)</p></td>
+<td><p>0.275</p></td>
+<td><p>5,731</p></td>
+</tr>
+<tr class="row-odd"><td><p>약을 먹는 사람의 혈압에 15를 더하기</p></td>
+<td><p>−9.57 (1.02)</p></td>
+<td><p>−7.01 (0.46)</p></td>
+<td><p>0.296</p></td>
+<td><p>5,731</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 괄호는 표본설계를 반영한 표준오차, 가중치 적용. 중졸, 고졸, 나이, 나이²의 계수와 상수항은 생략.</p>
+<p>표를 한 줄씩 읽어 봅시다. 첫째 줄은 보고서의 결과입니다. 혈압약을 먹는 사람의 혈압도 측정값 그대로 넣었고, 대졸 이상의 계수는 −7.53입니다.</p>
+<p>둘째 줄은 약을 먹는 1,547명을 빼고 남은 4,184명으로 추정한 결과입니다. 대졸 이상과 초졸 이하의 차이는 7.17로, 보고서의 7.53보다 조금 작습니다. 사람이 줄어든 만큼 표준오차는 0.90에서 1.12로 커졌습니다.</p>
+<p>셋째 줄과 넷째 줄은 약을 먹는 사람의 혈압에 10과 15를 더한 결과입니다. 대졸 이상과 초졸 이하의 차이는 8.89, 9.57로, 더하는 값이 클수록 벌어집니다. 약을 먹는 사람이 학력이 낮은 쪽에 훨씬 많기 때문입니다. 이 데이터에서 초졸 이하는 56%가 혈압약을 먹지만, 대졸 이상은 12%만 먹습니다. 그러니 약의 몫을 더해 주면 학력이 낮은 쪽의 혈압이 더 많이 올라가고, 학력에 따른 차이가 벌어집니다. 거꾸로 말하면, 보고서의 7.53은 학력이 낮은 사람들의 혈압이 약 덕분에 실제보다 낮게 기록된 채로 계산한 차이입니다.</p>
+<p>정리하면 대졸 이상의 계수는 방법에 따라 −7.17에서 −9.57까지 달라집니다. 여성의 계수와 <span class="math notranslate nohighlight">\(R^2\)</span>도 조금씩 달라지지만, 결론을 바꿀 만큼은 아닙니다. 어느 숫자가 “정답”이라고 할 수는 없습니다. 각각이 서로 다른 가정 위에 서 있으니까요. 그래서 연구자들은 흔히 한 가지 방법을 주 분석으로 정하고, 다른 방법의 결과를 함께 보여 결론이 크게 바뀌지 않는다는 것을 확인합니다. 이것을 <strong>강건성 점검</strong>(robustness check)이라고 부릅니다. 그림 5-1이 그 생각을 보여 줍니다.</p>
+<p><img alt="강건성 점검" src="../_images/fig_h5_1_robust.svg" /></p>
+<p><strong>그림 5-1.</strong> 강건성 점검 — 방법이나 가정을 바꿔 분석해도 결론이 같은지 확인한다.</p>
+<p>그림에서 보듯이 같은 데이터, 같은 질문을 두고, 주 분석 말고도 방법이나 가정을 바꾼 분석을 몇 가지 더 해 봅니다. 결론이 같으면 그 결론은 방법의 선택에 흔들리지 않는다는 뜻에서 <strong>강건하다</strong>(robust)고 말합니다. 결론이 달라지면, 결론이 어떤 선택에 달려 있는지를 함께 밝혀야 합니다. 이 데이터라면 어느 방법이든 학력이 높을수록 혈압이 낮다는 결론은 같고, 대졸 이상의 차이가 7.2에서 9.6 사이에서 달라질 뿐입니다. 결론이 강건한 것이죠. 보고서의 7.5는 그 가운데 작은 쪽에 속합니다. 그림 5-2는 네 방법의 결과를 한 줄에 놓은 것입니다.</p>
+<p><img alt="네 방법의 추정값" src="../_images/fig_h5_4_estimates.png" /></p>
+<p><strong>그림 5-2.</strong> 혈압약을 먹는 사람을 다루는 네 방법에 따른 대졸 이상과 초졸 이하의 수축기 혈압 차이(표 5-1의 대졸 이상 계수에서 부호를 뗀 값).</p>
+<p>그림에서 보듯이 네 점은 0에서 멀리 떨어진 채 7.2와 9.6 사이에 모여 있습니다. 방법을 바꾸면 차이의 크기는 조금씩 달라지지만, 차이가 있다는 결론은 어느 방법으로도 같습니다.</p>
+<p>혈압 숫자 대신 고혈압인지 아닌지를 따지는 분석이라면 이 문제를 비켜 갈 수도 있습니다. 이 장 첫 절의 정의처럼 혈압약을 먹는 사람은 혈압 숫자와 상관없이 고혈압으로 분류하기 때문입니다.</p>
+<p>중요한 것은 어느 방법을 골랐는지 <strong>보고서에 밝히는 것</strong>입니다. 이 장의 보고서도 분석 대상 줄에 “혈압약 복용자 포함”이라고 밝혔습니다. AI에게 혈압 분석을 맡기면, 아무 말이 없는 한 혈압약을 먹는 사람까지 그대로 넣은 결과를 내놓기 쉽습니다. 그 결과가 틀렸다고 할 수는 없지만, 그 사실을 모른 채 읽으면 숫자의 뜻을 오해하게 됩니다. 이런 판단은 통계 기법의 문제가 아니라 그 데이터와 분야를 아는 사람의 몫입니다.</p>
+<p>💡 <strong>팁:</strong> 혈압, 혈당, 콜레스테롤처럼 약으로 조절하는 수치를 종속변수로 쓸 때는 AI에게 “해당 약을 복용하는 사람을 어떻게 처리했는지 밝혀 줘. 복용자를 뺀 결과와 넣은 결과를 나란히 보여 줘”라고 요청하세요. 국민건강영양조사라면 혈압약 복용은 DI1_2, 당뇨병약은 DE1_32 같은 변수에 있습니다(이용지침서에서 확인).</p>
+</section>
+<section id="id6">
+<h2>혈압약을 먹으면 혈압이 오른다? — 무엇이 먼저인가<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>이번에는 혈압약의 다른 얼굴입니다. 회사 건강검진 결과를 정리하던 담당자가 혈압약을 먹는 직원과 먹지 않는 직원의 평균 혈압을 비교해 보았다고 해 봅시다. 그랬더니 혈압약을 먹는 직원의 평균 혈압이 더 높게 나왔습니다. 그렇다면 혈압약이 혈압을 올리는 걸까요?</p>
+<p>물론 아닙니다. 혈압이 높아서 약을 먹기 시작한 것이죠. 순서가 거꾸로입니다. 김 부장은 혈압이 높다는 진단을 받은 <strong>뒤에</strong> 약을 먹기 시작했고, 약 덕분에 혈압이 내려갔지만 원래 높았던 만큼 여전히 다른 직원보다 높습니다. 우리는 혈압약이 혈압을 낮추는 약이라는 것을 알기 때문에 이 비교를 보고도 약이 혈압을 올린다고 생각하지 않습니다. 그런데 평균 혈압을 비교한 숫자 자체에는 무엇이 먼저 일어났는지가 적혀 있지 않습니다.</p>
+<p>국민건강영양조사에서도 같은 결과가 나옵니다. 그림 5-3을 봅시다.</p>
+<p><img alt="혈압약 복용 여부별 평균 혈압" src="../_images/fig_h5_2_meds.png" /></p>
+<p><strong>그림 5-3.</strong> 40세 이상의 연령대별, 혈압약 복용 여부별 평균 수축기 혈압(가중 평균).</p>
+<p>그림에서 보듯이 같은 연령대 안에서도 혈압약을 먹는 사람의 혈압이 먹지 않는 사람보다 4.8mmHg에서 7.8mmHg 높습니다. 40대는 123.3 대 115.5, 70세 이상은 133.4 대 126.4입니다. 이 데이터로 혈압을 혈압약 복용 더미에 회귀분석하면 양수의 계수가 나올 것이고, <span class="math notranslate nohighlight">\(p\)</span>값도 아주 작을 것입니다. 하지만 그 계수는 “혈압약을 먹으면 혈압이 오른다”는 뜻이 아닙니다.</p>
+<p>이런 일이 생기는 이유는 이 데이터가 <strong>한 사람을 한 번만 본 데이터</strong>이기 때문입니다. 2024년의 어느 날 그 사람이 약을 먹고 있고 혈압이 높다는 것만 기록돼 있을 뿐, 혈압이 먼저 높았는지 약을 먼저 먹었는지는 기록에 없습니다. 원인과 결과의 방향이 거꾸로일 수 있는 이런 관계를 <strong>역인과</strong>(reverse causality)라고 부릅니다. 그림 5-4가 이 관계를 보여 줍니다.</p>
+<p><img alt="역인과 개념도" src="../_images/fig_h5_3_reverse.svg" /></p>
+<p><strong>그림 5-4.</strong> 역인과 — 회귀식으로 읽는 방향과 실제 방향.</p>
+<p>그림에서 보듯이 혈압약 복용을 설명변수로, 혈압을 종속변수로 놓고 회귀분석하면, 화살표가 혈압약에서 혈압으로 향하는 것처럼, 즉 약이 혈압을 올리는 것처럼 읽힙니다. 그런데 실제 화살표는 거꾸로입니다. 혈압이 높아서 약을 먹는 것이죠. 같은 두 변수 사이에서 원인과 결과의 화살표가 뒤집혀 있다는 뜻에서 “역”인과라고 부릅니다.</p>
+<p>건강 데이터에서는 이런 역인과를 자주 만납니다. 사람들은 진단을 받고 나면 약을 먹고, 생활 습관을 바꾸고, 병원에 더 자주 가기 때문입니다. 그러면 데이터에서는 약을 먹거나 병원에 자주 가는 사람이 오히려 건강이 나쁜 쪽으로 나오기 쉽습니다. 병을 일으킨 것처럼 보이는 행동이 사실은 병 때문에 생긴 행동인 것이죠. 이 장의 회귀식에 혈압약 복용 여부를 설명변수로 넣지 않은 것도 그래서입니다. 넣으면 “약을 먹는 사람의 혈압이 높다”는 거꾸로 된 관계가 계수로 나와, 마치 약이 혈압을 올리는 것처럼 읽히게 됩니다.</p>
+<section id="id7">
+<h3>우리 주위의 역인과 — 체중을 줄이려는 사람의 비만도<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>건강 데이터를 다루다 보면 이렇게 원인과 결과가 거꾸로 된 관계를 자주 만납니다. 몸에 문제가 생긴 사람일수록 무언가를 하거나 조심하기 때문입니다. 체중의 예로 봅시다. 국민건강영양조사의 건강설문은 지난 1년 동안 체중을 조절하려고 노력했는지를 묻습니다. 응답에 따라 사람들을 네 집단으로 나눠 체질량지수를 비교한 것이 표 5-2입니다.</p>
+<p><strong>표 5-2.</strong> 지난 1년 동안의 체중 조절 노력별 평균 체질량지수와 체질량지수 25 이상인 사람의 비율</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>체중 조절 노력</p></th>
+<th class="head"><p>평균 체질량지수</p></th>
+<th class="head"><p>체질량지수 25 이상 (%)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>줄이려고 노력했다</p></td>
+<td><p>25.7</p></td>
+<td><p>53.5</p></td>
+</tr>
+<tr class="row-odd"><td><p>유지하려고 노력했다</p></td>
+<td><p>23.5</p></td>
+<td><p>25.9</p></td>
+</tr>
+<tr class="row-even"><td><p>노력하지 않았다</p></td>
+<td><p>23.7</p></td>
+<td><p>31.6</p></td>
+</tr>
+<tr class="row-odd"><td><p>늘리려고 노력했다</p></td>
+<td><p>20.5</p></td>
+<td><p>5.5</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 가중치 적용. 19세 이상 가운데 체질량지수와 이 문항의 응답이 있는 5,710명.</p>
+<p>표에서 보듯이 체중을 줄이려고 노력한 사람의 평균 체질량지수는 25.7로, 노력하지 않은 사람(23.7)보다 2.0 높습니다. 체질량지수 25 이상인 사람의 비율도 53.5%로, 노력하지 않은 사람(31.6%)보다 훨씬 높습니다. 거꾸로 체중을 늘리려고 노력한 사람은 평균 20.5로 가장 낮고, 25 이상인 사람은 5.5%뿐입니다. 표만 보면 체중을 줄이려는 노력이 오히려 살을 찌우는 것처럼 보입니다.</p>
+<p>이 숫자로 회귀분석을 하면 “체중을 줄이려고 노력하면 체질량지수가 2만큼 높아진다”는 계수가 나올 것입니다. 물론 순서는 거꾸로입니다. 체질량지수가 높은 사람이 체중을 줄이려고 노력하는 것이죠. 혈압약의 예와 똑같은 모양입니다. 건강 조사에서 “○○하려고 노력한다”, “○○ 치료를 받는다”, “○○을 조심한다” 같은 변수는 대개 그 사람의 건강 상태에 대한 <strong>반응</strong>이라, 원인으로 회귀식에 넣으면 이런 일이 생깁니다.</p>
+<p>💡 <strong>팁:</strong> AI의 보고서가 건강 조사 데이터에서 “○○을 하는 사람이 △△이 높다”는 결과를 내놓으면, 관계의 방향을 물어보세요. “이 관계가 거꾸로일 가능성은 없어? 진단을 받은 뒤에 행동이 바뀌었을 수 있잖아”라고 요청하면 됩니다.</p>
+<blockquote>
+<div><p><strong>요약 — 이 절의 물음과 답</strong></p>
+<ul class="simple">
+<li><p><strong>혈압약을 먹는 사람은 분석에 넣어야 할까, 빼야 할까?</strong> 어느 쪽이든 선택한 방법을 밝혀야 한다. 그대로 넣으면 약으로 낮춘 혈압이 들어가고, 빼면 분석의 대상이 약을 먹지 않는 사람으로 바뀐다. 약의 몫을 더해 넣는 방법도 있다.</p></li>
+<li><p><strong>방법에 따라 결과가 달라지면 어떻게 할까?</strong> 방법을 바꿔 가며 결론이 유지되는지 확인한다. 이것을 강건성 점검이라고 한다. 대졸 이상과 초졸 이하의 차이는 7.2에서 9.6 사이로 달라지지만, 학력이 높을수록 혈압이 낮다는 결론은 그대로다.</p></li>
+<li><p><strong>약을 먹는 사람의 혈압이 더 높다면, 약이 혈압을 올린 걸까?</strong> 그렇지 않다. 혈압이 높아서 약을 먹는 것이다. 이렇게 원인과 결과의 방향이 거꾸로인 관계를 역인과라고 한다.</p></li>
+</ul>
+</div></blockquote>
+<hr class="footnotes docutils" />
+<aside class="footnote-list brackets">
+<aside class="footnote brackets" id="tobin" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id4">1</a><span class="fn-bracket">]</span></span>
+<p>Tobin, M. D., Sheehan, N. A., Scurrah, K. J., &amp; Burton, P. R. (2005). Adjusting for treatment effects in studies of quantitative traits: antihypertensive therapy and systolic blood pressure. <em>Statistics in Medicine</em>, 24(19), 2911–2935. 혈압약을 먹는 사람을 다루는 방법 열 가지를 모의 데이터(세 가지 상황, 상황마다 1만 개)와 실제 코호트 데이터로 비교한 방법론 연구다. 잘 작동한다고 권한 방법은 둘이다. 하나는 약을 먹는 사람의 측정 혈압에 적절한 상수를 더하는 방법으로, 임상시험 근거에 따라 수축기 혈압에 10mmHg를 더하자는 앞선 연구의 권고를 따르면서 15mmHg를 더하는 것도 권할 만하다고 했고, 상수를 어떻게 골랐는지에 결론이 흔들리지 않는지 민감도 분석을 꼭 하라고 권했다(2929쪽, 2932쪽). 다른 하나는 중도절단 정규 회귀모형(censored normal regression)이다. 반대로 측정 혈압을 그대로 쓰는 방법, 복용 여부를 더미 변수로 넣는 방법, 약을 먹는 사람을 분석에서 빼는 방법은 근본적인 결함이 있어 쓰지 말아야 한다고 했다(2930–2931쪽, 2933쪽). 더미 변수로 넣으면 안 되는 까닭은 이 절 뒤에서 보는 것과 같다 — 혈압약 복용은 혈압의 원인이 아니라 높은 혈압의 결과다. 빼는 방법은 정보가 많은 혈압이 높은 사람들을 골라 버려 비효율적이고, 무시할 수 없는 결측을 만들어 계수를 0 쪽으로 줄이는 편향을 낳는다고 했다. 고혈압인지 아닌지로 바꿔 분석하는 방법은 타당하지만 정보를 많이 잃는다고 보았다(2912쪽, 2931쪽). 이 장의 보고서는 측정 혈압을 그대로 넣었으므로 이 연구가 피하라고 한 방법에 해당한다. 이 절이 10과 15를 더한 결과를 함께 보인 것은 이 연구가 권한 방법과 민감도 분석에 해당하며, 어느 쪽이든 학력이 높을수록 혈압이 낮다는 결론은 같다.</p>
+</aside>
+<aside class="footnote brackets" id="bpadd" role="doc-footnote">
+<span class="label"><span class="fn-bracket">[</span><a role="doc-backlink" href="#id5">2</a><span class="fn-bracket">]</span></span>
+<p>두 값 모두 혈압에 관한 대규모 국제 유전체 공동연구에서 실제로 쓴 값이다. Global BPgen 컨소시엄(Newton-Cheh, C., Johnson, T., Gateva, V., et al. (2009). Genome-wide association study identifies eight loci associated with blood pressure. <em>Nature Genetics</em>, 41(6), 666–676)은 혈압약을 먹는 사람의 수축기 혈압에 15mmHg, 이완기 혈압에 10mmHg를 더했고, 그렇게 하면 편향이 줄고 검정력이 높아진다는 근거로 앞 각주의 Tobin 외(2005)를 인용했다. CHARGE 컨소시엄(Levy, D., Ehret, G. B., Rice, K., et al. (2009). Genome-wide association study of blood pressure and hypertension. <em>Nature Genetics</em>, 41(6), 677–687)은 수축기 혈압에 10mmHg, 이완기 혈압에 5mmHg를 더했다. 이 장은 수축기 혈압만 다루므로, 표 5-1의 “10을 더하기”와 “15를 더하기”는 두 공동연구의 수축기 값에 해당한다.</p>
+</aside>
+</aside>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./health-survey"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="section-h4.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">4. 회귀식 밖에 남은 것 — 설명력, 빠진 변수, 남녀의 차이</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="section-h6.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">6. 횡단면이 말해 주지 않는 것 — 측정과 데이터의 범위</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">김 부장의 혈압 — 약으로 낮춘 숫자</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">넣을까, 뺄까 — 표본을 정하는 판단</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">혈압약을 먹으면 혈압이 오른다? — 무엇이 먼저인가</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">우리 주위의 역인과 — 체중을 줄이려는 사람의 비만도</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/book5/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

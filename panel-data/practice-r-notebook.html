@@ -1,0 +1,1156 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="직접 해 보기 3 — R 코드로 따라 해 보기" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book5/panel-data/practice-r-notebook.html" />
+<meta property="og:site_name" content="AI 데이터 분석" />
+<meta property="og:description" content="이 노트북은 직접 해 보기 2의 파이썬 노트북과 같은 계산을 R로 한다. 절의 차례와 숫자는 파이썬 노트북과 같고, 코드만 R이다. 다만 확률효과 하나는 R에서 숫자가 다르게 나와, 그 차이가 어디서 오는지도 함께 본다(6, 7절). 왜 R로도 해 보는지는 바로 아래에 적었다. R..." />
+<meta name="description" content="이 노트북은 직접 해 보기 2의 파이썬 노트북과 같은 계산을 R로 한다. 절의 차례와 숫자는 파이썬 노트북과 같고, 코드만 R이다. 다만 확률효과 하나는 R에서 숫자가 다르게 나와, 그 차이가 어디서 오는지도 함께 본다(6, 7절). 왜 R로도 해 보는지는 바로 아래에 적었다. R..." />
+
+    <title>직접 해 보기 3 — R 코드로 따라 해 보기 &#8212; AI 데이터 분석</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d5bae04c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'panel-data/practice-r-notebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="인과 추론 — 공정한 비교를 찾아서" href="../causal-inference/index.html" />
+    <link rel="prev" title="직접 해 보기 2 — 파이썬 코드로 따라 해 보기" href="practice-notebook.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="AI 데이터 분석"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="AI 데이터 분석"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simple-regression/index.html">단순회귀분석 — 직선 하나로 관계 읽기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a1.html">1. 보고서 — 노원구에서 1㎡는 얼마인가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a2.html">2. 직선은 어떻게 정해지나 — 잔차와 최소제곱</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a3.html">3. 이 기울기를 믿어도 되나 — 표준오차, 신뢰구간, <span class="math notranslate nohighlight">\(p\)</span>값</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a4.html">4. 얼마나 설명하나 — <span class="math notranslate nohighlight">\(R^2\)</span>과 잔차</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a5.html">5. 로그로 읽는 가격 — 탄력성과 % 해석</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../multiple-regression/index.html">다중회귀분석 — 여러 변수를 함께</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b1.html">1. 보고서 — 서울 아파트 값은 무엇으로 정해지나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b2.html">2. 다른 조건이 같다면 — 다중회귀분석의 계수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b3.html">3. 숫자가 아닌 변수 — 더미 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b4.html">4. 효과가 집단마다 다를 때 — 상호작용</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b5.html">5. 직선으로 부족할 때 — 제곱항</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../health-survey/index.html">횡단면 분석 — 학력과 혈압</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h1.html">1. 보고서 — 학력이 높을수록 혈압이 낮을까</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h2.html">2. 표본이 모집단을 닮게 — 가중치와 표본설계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h3.html">3. 다른 조건이 같다면 — 계수는 무엇을 비교하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h4.html">4. 회귀식 밖에 남은 것 — 설명력, 빠진 변수, 남녀의 차이</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h5.html">5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h6.html">6. 횡단면이 말해 주지 않는 것 — 측정과 데이터의 범위</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-prompt.html">직접 해 보기 1 — 데이터는 내 컴퓨터에, AI에는 질문만</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">패널 데이터 분석 — FTA와 수출</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="section-p1.html">1. 보고서 — FTA는 한국의 수출을 늘렸나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-p2.html">2. 단체 사진과 사진첩 — 횡단면과 패널</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-p3.html">3. 어제의 나와 비교하기 — 고정효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-p4.html">4. 두 가지 차이를 섞기 — 확률효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-p5.html">5. 무엇을 고르나 — 하우스만 검정과 연도 효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">직접 해 보기 3 — R 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal-inference/index.html">인과 추론 — 공정한 비교를 찾아서</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c1.html">1. 보고서 — 일자리 제공 프로그램은 소득을 올렸나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c2.html">2. 같은 사람의 두 가지 미래 — 인과 효과와 실험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c3.html">3. 엉뚱한 비교 상대 — 교란</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c4.html">4. 조건을 맞추면 — 통제의 계단</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c5.html">5. 넣으면 안 되는 변수 — 매개, 총효과, 나쁜 통제</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c6.html">6. 실험이 없을 때 — 설계의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../difference-in-differences/index.html">이중차분 — 허가구역과 아파트 거래</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d1.html">1. 보고서 — 토지거래허가구역은 거래를 얼마나 줄였나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d2.html">2. 변화로 비교하기 — 대역을 세운다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d3.html">3. 나란히 움직였을까 — 지정 전 다섯 달</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d4.html">4. 정답이 있는 예 — 나란하지 않으면 얼마나 빗나가나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survey-measurement/index.html">설문으로 측정하기 — 문항 여러 개로 개념 하나를</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m1.html">1. 보고서 — 성격 검사 50문항은 다섯 성격을 일관되게 측정하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m2.html">2. 문항 여러 개로 개념 하나를 — 척도와 역문항</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m3.html">3. 함께 움직이는가 — 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>와 문항 수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m4.html">4. 알려 주지 않아도 성격별로 묶이나 — 요인분석</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m5.html">5. 관계가 약하게도, 강하게도 보인다 — 감쇠와 공통방법편향</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../machine-learning/index.html">머신러닝 — 처음 보는 데이터로 채점하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l1.html">1. 보고서 — 처음 보는 단지의 아파트 가격을 얼마나 잘 맞히나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l2.html">2. 설명하기와 맞히기 — 오차로 채점한다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l3.html">3. 외운 것과 배운 것 — 훈련 데이터와 시험 데이터</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l4.html">4. 알맞은 유연함 — 과적합</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l5.html">5. 점수를 믿어도 되나 — 누출</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l6.html">6. 머신러닝의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../logistic-regression/index.html">로지스틱 회귀 — 내일 비가 올 확률</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g1.html">1. 보고서 — 오늘 저녁의 날씨로 본 내일 비의 확률</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g2.html">2. 0과 1을 회귀하면 — 선형확률모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g3.html">3. S자 곡선 — 로지스틱 회귀</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g4.html">4. 계수를 어떻게 읽나 — 오즈와 확률의 차이</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g5.html">5. 가장 그럴듯한 계수 — 최대가능도 추정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g6.html">6. 30%라고 한 날 열에 셋 — 예측 확률 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structural-equation/index.html">구조방정식 모형 — 회귀분석으로 모자랄 때</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s1.html">1. 보고서 — 외향적인 사람일수록 친화적인가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s2.html">2. 그림으로 읽는 회귀식 — 경로도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s3.html">3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s4.html">4. 구조방정식 모형의 지도 — 무엇을 더 묻고, 무엇은 묻지 못하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-notebook.html">직접 해 보기 2 — R 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book5" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/panel-data/practice-r-notebook.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>직접 해 보기 3 — R 코드로 따라 해 보기</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">왜 R로도 해 보나</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0. R을 처음 쓴다면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 데이터 읽기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 데이터 살펴보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fta-2003">3. 횡단면 — 2019년 한 해와 FTA가 없던 2003년</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ols">4. 합동 OLS와 군집 표준오차</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">5. 고정효과</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">자기 평균 빼기를 손으로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">고정효과 모형 — 표 3-1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">군집 표준오차와 자유도</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">두 차이를 나누는 계산</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">그림으로 — 세 나라의 자기 평균 빼기</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6. 확률효과</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plm"><code class="docutils literal notranslate"><span class="pre">plm</span></code>의 확률효과</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">보고서와 같은 방법으로 — 확률효과를 손으로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#theta"><span class="math notranslate nohighlight">\(\theta\)</span>를 손으로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fta-4-2">비교 방법에 따른 FTA의 계수 — 표 4-2</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">7. 하우스만 검정</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fta">통계량을 손으로 — FTA 하나로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">두 계수를 함께 — 보고서의 1.51</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phtest">함수 한 줄 — <code class="docutils literal notranslate"><span class="pre">phtest()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">8. 연도 효과</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">해마다의 연도 효과</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">9. 더 해 보기: 발효 뒤 몇 해째인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">정리</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="r">
+<h1>직접 해 보기 3 — R 코드로 따라 해 보기<a class="headerlink" href="#r" title="Link to this heading">#</a></h1>
+<p>이 노트북은 직접 해 보기 2의 파이썬 노트북과 같은 계산을 R로 한다. 절의 차례와 숫자는 파이썬 노트북과 같고, 코드만 R이다. 다만 확률효과 하나는 R에서 숫자가 다르게 나와, 그 차이가 어디서 오는지도 함께 본다(6, 7절). 왜 R로도 해 보는지는 바로 아래에 적었다.</p>
+<ol class="arabic simple" start="0">
+<li><p>R을 처음 쓴다면</p></li>
+<li><p>데이터 읽기</p></li>
+<li><p>데이터 살펴보기 — 패널의 두 꼬리표, FTA를 맺은 나라와 해</p></li>
+<li><p>횡단면 — 2019년 한 해의 비교와 FTA가 없던 2003년(표 2-2)</p></li>
+<li><p>합동 OLS와 군집 표준오차 — 표 2-3, 군집을 반영하기 전과 후</p></li>
+<li><p>고정효과 — 자기 평균 빼기를 손으로, 나라 더미, 표 3-1, 두 차이를 나누는 계산</p></li>
+<li><p>확률효과 — <code class="docutils literal notranslate"><span class="pre">plm</span></code>의 확률효과와 보고서와 같은 방법, <span class="math notranslate nohighlight">\(\theta\)</span>를 손으로, 표 4-2</p></li>
+<li><p>하우스만 검정 — 통계량을 손으로, 함수 한 줄 <code class="docutils literal notranslate"><span class="pre">phtest()</span></code></p></li>
+<li><p>연도 효과 — 표 5-1과 해마다의 연도 효과</p></li>
+<li><p>더 해 보기: 발효 뒤 몇 해째인가</p></li>
+</ol>
+<section id="id1">
+<h2>왜 R로도 해 보나<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p>R을 따로 소개하는 이유는 세 가지다.</p>
+<p>첫째, 패널 데이터 분석의 도구는 R 쪽이 더 잘 갖춰져 있다. 고정효과와 확률효과를 추정하는 <code class="docutils literal notranslate"><span class="pre">plm</span></code> 패키지에는 하우스만 검정이 <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>라는 함수 하나로 들어 있다. 이 장에서 쓴 파이썬 패키지 <code class="docutils literal notranslate"><span class="pre">linearmodels</span></code>에는 하우스만 검정 함수가 없어서, 보고서를 만든 코드도 파이썬 노트북도 계산식을 직접 써 넣었다. 나라마다의 고정효과에 연도 효과까지 여러 겹 넣는 모형은 <code class="docutils literal notranslate"><span class="pre">fixest</span></code> 패키지가 한 줄로 빠르게 추정한다. 패널 데이터를 다루는 연구는 경제학, 사회학, 교육학, 보건학처럼 R을 많이 쓰는 분야에 흔하므로, 앞으로 읽을 논문이나 받을 코드가 R일 가능성도 크다.</p>
+<p>둘째, 같은 분석을 다른 도구로 다시 해 보는 것은 AI의 분석을 점검하는 좋은 방법이다. 대부분의 숫자는 R에서도 그대로 나온다. 그런데 확률효과는 그렇지 않다. 확률효과는 나라마다의 자기 높이의 분산과 해마다의 흔들림의 분산을 먼저 추정한 뒤 그것으로 <span class="math notranslate nohighlight">\(\theta\)</span>를 정하는데(본문 4절), 그 분산을 추정하는 방법이 패키지마다 다르다. <code class="docutils literal notranslate"><span class="pre">plm</span></code>의 기본 방법으로 추정하면 FTA의 계수는 0.129, <span class="math notranslate nohighlight">\(\theta\)</span>의 평균은 0.89가 되어 보고서(0.128, 0.90)와 조금 다르다. 하우스만 통계량은 더 크게 달라져, 보고서는 1.51인데 <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>는 0.03을 낸다. 사실 이 계산값은 음수(−0.03)이고 <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>가 부호를 떼고 보여 준 것이다. 분모가 거의 같은 두 분산의 차이라서 아주 작기 때문에(본문 5절), 확률효과의 작은 차이에도 0보다 작아질 만큼 크게 흔들린 것이다. 이 데이터에서는 기각하지 못한다는 결론이 같지만, 0.03이라는 숫자 자체는 믿을 만한 계산이 아니다. 이 노트북은 보고서와 같은 방법으로 확률효과를 손으로 추정해 1.51과 11.82를 그대로 되찾고, 차이가 어디서 오는지 보여 준다(이 노트북의 6, 7절). 숫자가 다를 때 어느 쪽이 틀렸다고 단정하기 전에, 두 도구가 무엇을 다르게 계산했는지 먼저 찾아야 한다는 것을 배울 수 있는 예다.</p>
+<p>이 점은 AI가 만든 보고서를 읽을 때 특히 중요하다. 같은 데이터, 같은 모형이라도 계산하는 방법에는 여러 갈래가 있고, 패키지는 그 가운데 하나를 기본값으로 골라 둔다. 이 장에서 숫자가 달라진 것도 파이썬이냐 R이냐 때문이 아니라, 확률효과의 분산을 어떤 방법으로 추정했는지와 하우스만 검정에 어느 계수를 넣었는지 때문이었다. AI가 코드를 대신 쓰면 이런 선택은 기본값 뒤에 숨어 보고서에 드러나지 않기 쉽다. 패키지를 쓰지 않고 계산식을 직접 짜기도 하는데, 그때도 어떤 방법을 골랐는지는 코드를 열어 보아야 안다. 그러니 AI의 보고서를 점검할 때는 숫자를 보기 전에, 무엇으로 어떤 방법을 골라 계산했는지부터 확인해야 한다. 보고서에 적혀 있지 않으면 AI에게 계산에 쓴 코드와 고른 방법을 물어보면 된다. 도구가 바뀌어도 이 물음은 그대로 남는다.</p>
+<p>셋째, 이 책의 구조방정식 모형 장은 R로 한다. 이 노트북은 파이썬으로 이미 아는 계산을 R로 다시 해 보는 것이라, R을 처음 익히기에 알맞은 다리가 된다.</p>
+</section>
+<section id="id2">
+<h2>0. R을 처음 쓴다면<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p><strong>Colab에서 열기.</strong> 이 노트북을 Colab에서 열면 R이 이미 설치돼 있다. 메뉴의 “런타임 → 런타임 유형 변경”에서 런타임 유형이 R인지 확인한다.</p>
+<p><strong>내 컴퓨터에서 열기.</strong> R을 설치하고(cran.r-project.org), 노트북을 쓰려면 Jupyter에 R 커널(<code class="docutils literal notranslate"><span class="pre">IRkernel</span></code>)을 등록한다. RStudio를 쓴다면 이 노트북과 같은 코드를 담은 <code class="docutils literal notranslate"><span class="pre">r-notebook.R</span></code> 파일을 열어 한 줄씩 실행해도 된다.</p>
+<p><strong>패키지 설치.</strong> 이 장에는 패키지가 넷 필요하다. 패널 모형을 추정하는 <code class="docutils literal notranslate"><span class="pre">plm</span></code>, 고정효과를 여러 겹 넣는 모형을 빠르게 추정하는 <code class="docutils literal notranslate"><span class="pre">fixest</span></code>, 표준오차를 다시 계산하는 <code class="docutils literal notranslate"><span class="pre">sandwich</span></code>, 계수와 표준오차를 표로 보여 주는 <code class="docutils literal notranslate"><span class="pre">lmtest</span></code>다. 없을 때만 설치하고, <code class="docutils literal notranslate"><span class="pre">library()</span></code>로 불러온다. Colab은 세션이 끝나면 설치한 패키지가 지워지므로 열 때마다 이 셀을 다시 실행한다(몇 분 걸릴 수 있다).</p>
+<p><strong>그림의 한글.</strong> 내 컴퓨터(윈도우, 맥)에서는 한글이 그대로 나온다. Colab에서 한글이 네모로 깨지면 새 셀에서 <code class="docutils literal notranslate"><span class="pre">system(&quot;apt-get</span> <span class="pre">-qq</span> <span class="pre">install</span> <span class="pre">fonts-nanum&quot;)</span></code>을 실행하고, 그림을 그리기 전에 <code class="docutils literal notranslate"><span class="pre">par(family</span> <span class="pre">=</span> <span class="pre">&quot;NanumGothic&quot;)</span></code>을 넣는다.</p>
+<p>R 문법 몇 가지만 미리 보자. <code class="docutils literal notranslate"><span class="pre">&lt;-</span></code>는 오른쪽 값을 왼쪽 이름에 넣는다(파이썬의 <code class="docutils literal notranslate"><span class="pre">=</span></code>). <code class="docutils literal notranslate"><span class="pre">c(1,</span> <span class="pre">2,</span> <span class="pre">3)</span></code>은 값 여러 개를 하나로 묶는다. <code class="docutils literal notranslate"><span class="pre">d$FTA</span></code>는 데이터 <code class="docutils literal notranslate"><span class="pre">d</span></code>의 <code class="docutils literal notranslate"><span class="pre">FTA</span></code> 열이다. 회귀식은 <code class="docutils literal notranslate"><span class="pre">y</span> <span class="pre">~</span> <span class="pre">x1</span> <span class="pre">+</span> <span class="pre">x2</span></code>처럼 물결표(<code class="docutils literal notranslate"><span class="pre">~</span></code>)로 쓴다. <code class="docutils literal notranslate"><span class="pre">#</span></code> 뒤는 주석이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">pkg</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"plm"</span><span class="p">,</span><span class="w"> </span><span class="s">"fixest"</span><span class="p">,</span><span class="w"> </span><span class="s">"sandwich"</span><span class="p">,</span><span class="w"> </span><span class="s">"lmtest"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">requireNamespace</span><span class="p">(</span><span class="n">pkg</span><span class="p">,</span><span class="w"> </span><span class="n">quietly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span><span class="w"> </span><span class="nf">install.packages</span><span class="p">(</span><span class="n">pkg</span><span class="p">)</span><span class="w">   </span><span class="c1"># 없을 때만 설치</span>
+<span class="p">}</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">plm</span><span class="p">)</span><span class="w">        </span><span class="c1"># 패널 모형(합동 OLS, 고정효과, 확률효과, 하우스만 검정)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">fixest</span><span class="p">)</span><span class="w">     </span><span class="c1"># 여러 겹의 고정효과를 빠르게</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">sandwich</span><span class="p">)</span><span class="w">   </span><span class="c1"># 표준오차 다시 계산하기(HC1, 군집)</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">lmtest</span><span class="p">)</span><span class="w">     </span><span class="c1"># coeftest(): 계수, 표준오차, p값을 표로</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2>1. 데이터 읽기<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>이 장의 데이터는 CEPII Gravity 데이터베이스(2022년 11월 판)에서 수출하는 나라를 한국으로 고정해 뽑은 것이다(1절의 “데이터”). 책 사이트의 이 장 첫 페이지에서 <code class="docutils literal notranslate"><span class="pre">korea-exports-panel-1995-2020.csv</span></code>로 내려받을 수 있다. 변수는 파이썬 노트북 1절의 표와 같다.</p>
+<ul class="simple">
+<li><p>내 컴퓨터: CSV를 이 노트북 파일과 같은 폴더에 두고, 아래 코드의 <code class="docutils literal notranslate"><span class="pre">CSV</span> <span class="pre">&lt;-</span></code> 줄에 파일 이름을 그대로 적는다.</p></li>
+<li><p>Colab: 왼쪽의 폴더 아이콘을 누르고 업로드 버튼으로 CSV를 올린 뒤 <code class="docutils literal notranslate"><span class="pre">CSV</span> <span class="pre">&lt;-</span> <span class="pre">&quot;/content/파일이름.csv&quot;</span></code>로 적는다.</p></li>
+</ul>
+<p>이 CSV는 한국어 엑셀에서도 열리도록 UTF-8(BOM 포함)로 저장했다. <code class="docutils literal notranslate"><span class="pre">read.csv()</span></code>에 <code class="docutils literal notranslate"><span class="pre">fileEncoding</span> <span class="pre">=</span> <span class="pre">&quot;UTF-8-BOM&quot;</span></code>을 주면 첫 열 이름이 깨지지 않는다. 다른 수출국의 데이터를 만드는 법은 파이썬 노트북 1절에 있다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">CSV</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"korea-exports-panel-1995-2020.csv"</span><span class="w">   </span><span class="c1"># 자기 파일 이름으로 바꾼다</span>
+
+<span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read.csv</span><span class="p">(</span><span class="n">CSV</span><span class="p">,</span><span class="w"> </span><span class="n">fileEncoding</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"UTF-8-BOM"</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="w"> </span><span class="s">"개 관측\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2>2. 데이터 살펴보기<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>회귀식에 넣을 로그 변수를 만든다. <code class="docutils literal notranslate"><span class="pre">log()</span></code>는 자연로그다.</p>
+<p>패널 데이터에서는 한 행에 꼬리표가 둘 붙는다. 어느 나라인지(<code class="docutils literal notranslate"><span class="pre">상대국코드</span></code>)와 어느 해인지(<code class="docutils literal notranslate"><span class="pre">연도</span></code>)다(2절). <code class="docutils literal notranslate"><span class="pre">plm</span></code>은 이 두 꼬리표를 <code class="docutils literal notranslate"><span class="pre">pdata.frame()</span></code>으로 붙인 표를 받는다. 앞의 것이 대상(나라), 뒤의 것이 시점(해)이어야 한다.</p>
+<p>FTA를 맺은 나라와 해도 확인한다. <code class="docutils literal notranslate"><span class="pre">tapply(값,</span> <span class="pre">묶음,</span> <span class="pre">함수)</span></code>는 묶음(나라)마다 함수를 적용한다. 여기서는 FTA가 1인 해 가운데 가장 이른 해를 찾는다. <code class="docutils literal notranslate"><span class="pre">table()</span></code>은 값마다 몇 개인지 센다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">d</span><span class="o">$</span>로그수출<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>수출_천달러<span class="p">)</span>
+<span class="n">d</span><span class="o">$</span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>상대국<span class="n">GDP_천달러</span><span class="p">)</span>
+<span class="n">d</span><span class="o">$</span>로그거리<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">log</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>거리_<span class="n">km</span><span class="p">)</span>
+<span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="nf">order</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="o">$</span>연도<span class="p">),</span><span class="w"> </span><span class="p">]</span><span class="w">                       </span><span class="c1"># 나라, 해 순으로 정렬</span>
+
+<span class="nf">cat</span><span class="p">(</span><span class="s">"나라"</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nf">unique</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">)),</span><span class="w"> </span><span class="s">"개,"</span><span class="p">,</span><span class="w"> </span><span class="nf">min</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>연도<span class="p">),</span><span class="w"> </span><span class="s">"~"</span><span class="p">,</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>연도<span class="p">),</span><span class="w"> </span><span class="s">"년,"</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="w"> </span><span class="s">"개 관측\n"</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"26년 기록이 모두 있는 나라"</span><span class="p">,</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">table</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">)</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">26</span><span class="p">),</span><span class="w"> </span><span class="s">"개\n"</span><span class="p">)</span>
+
+<span class="n">f1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="o">$</span><span class="n">FTA</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="n">start</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">tapply</span><span class="p">(</span><span class="n">f1</span><span class="o">$</span>연도<span class="p">,</span><span class="w"> </span><span class="n">f1</span><span class="o">$</span>상대국코드<span class="p">,</span><span class="w"> </span><span class="n">min</span><span class="p">)</span><span class="w">                 </span><span class="c1"># 나라마다 FTA가 처음 1이 된 해</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA를 맺은 나라"</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">start</span><span class="p">),</span><span class="w"> </span><span class="s">"개\n"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">table</span><span class="p">(</span><span class="n">start</span><span class="p">))</span><span class="w">                                          </span><span class="c1"># 해마다 몇 나라가 새로 맺었나</span>
+
+<span class="n">p</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">pdata.frame</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"상대국코드"</span><span class="p">,</span><span class="w"> </span><span class="s">"연도"</span><span class="p">))</span><span class="w">         </span><span class="c1"># 패널의 두 꼬리표: 나라, 해</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fta-2003">
+<h2>3. 횡단면 — 2019년 한 해와 FTA가 없던 2003년<a class="headerlink" href="#fta-2003" title="Link to this heading">#</a></h2>
+<p>보고서 표의 맨 왼쪽 열은 2019년 한 해의 나라들만으로 추정한 횡단면이다. 보통의 회귀분석은 <code class="docutils literal notranslate"><span class="pre">lm()</span></code>으로 한다. 표준오차는 보고서처럼 이분산에 강건한 표준오차(HC1)로 계산한다. <code class="docutils literal notranslate"><span class="pre">vcovHC(모형,</span> <span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;HC1&quot;)</span></code>이 그 계산을 하고, <code class="docutils literal notranslate"><span class="pre">coeftest()</span></code>가 계수, 표준오차, <span class="math notranslate nohighlight">\(p\)</span>값을 표로 보여 준다.</p>
+<p>종속변수가 로그이니 FTA 계수 <span class="math notranslate nohighlight">\(d\)</span>는 <span class="math notranslate nohighlight">\(e^d - 1\)</span>만큼, 즉 퍼센트로 바꿔 읽는다(다중회귀분석 장 B3). <code class="docutils literal notranslate"><span class="pre">expm1(d)</span></code>가 <span class="math notranslate nohighlight">\(e^d - 1\)</span>이다.</p>
+<p>표 2-2는 같은 회귀식을 FTA가 하나도 없던 2003년에 적용했다. FTA 자리에는 나중에(2004~2020년) FTA를 맺게 되는 나라를 1로 넣는다. <code class="docutils literal notranslate"><span class="pre">ave(값,</span> <span class="pre">묶음,</span> <span class="pre">FUN</span> <span class="pre">=</span> <span class="pre">max)</span></code>는 행마다 그 나라의 가장 큰 값(언젠가 1이 되면 1)을 붙여 준다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">YEAR</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">2019</span><span class="w">    </span><span class="c1"># 한 해 비교에 쓸 해</span>
+
+<span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="o">$</span>연도<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">YEAR</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="n">cs</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="n">YEAR</span><span class="p">,</span><span class="w"> </span><span class="s">"년 횡단면 (나라"</span><span class="p">,</span><span class="w"> </span><span class="nf">nobs</span><span class="p">(</span><span class="n">cs</span><span class="p">),</span><span class="w"> </span><span class="s">"개)\n"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">vcovHC</span><span class="p">(</span><span class="n">cs</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HC1"</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA → 퍼센트"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">expm1</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">cs</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+
+<span class="c1"># 표 2-2: FTA가 하나도 없던 2003년, FTA 자리에 "나중에 FTA를 맺게 되는 나라"</span>
+<span class="n">d</span><span class="o">$</span>나중<span class="n">FTA</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">,</span><span class="w"> </span><span class="n">FUN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">max</span><span class="p">)</span><span class="w">              </span><span class="c1"># 언젠가 1이 되는 나라</span>
+<span class="n">s03</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="o">$</span>연도<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">2003</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="n">cs03</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span>나중<span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s03</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"\n2003년, 나중에 FTA를 맺게 되는 나라"</span><span class="p">,</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">s03</span><span class="o">$</span>나중<span class="n">FTA</span><span class="p">),</span><span class="w"> </span><span class="s">"개\n"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">cs03</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">vcovHC</span><span class="p">(</span><span class="n">cs03</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HC1"</span><span class="p">))[</span><span class="s">"나중FTA"</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"→ 퍼센트"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">expm1</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">cs03</span><span class="p">)[</span><span class="s">"나중FTA"</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="ols">
+<h2>4. 합동 OLS와 군집 표준오차<a class="headerlink" href="#ols" title="Link to this heading">#</a></h2>
+<p>합동 OLS는 26년 치를 나라 구분 없이 쌓아 하나의 횡단면처럼 회귀분석한다(2절). <code class="docutils literal notranslate"><span class="pre">plm()</span></code>에 <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;pooling&quot;</span></code>을 준다. 회귀식은 <code class="docutils literal notranslate"><span class="pre">lm()</span></code>과 같이 쓰고, 상수항도 저절로 들어간다.</p>
+<p>나라 단위 군집 표준오차는 <code class="docutils literal notranslate"><span class="pre">vcovHC(모형,</span> <span class="pre">cluster</span> <span class="pre">=</span> <span class="pre">&quot;group&quot;,</span> <span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;HC1&quot;)</span></code>로 계산한다. <code class="docutils literal notranslate"><span class="pre">group</span></code>은 <code class="docutils literal notranslate"><span class="pre">pdata.frame()</span></code>의 앞 꼬리표, 즉 나라다. 같은 나라의 관측을 한 묶음으로 보고 표준오차를 계산한다(2절의 “표준오차도 나라 단위로”). 군집을 반영하지 않은 표준오차는 <code class="docutils literal notranslate"><span class="pre">coeftest(pool)</span></code>처럼 따로 주지 않으면 나온다. 계수는 같고 표준오차만 다르다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">cl</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="nf">vcovHC</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"group"</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HC1"</span><span class="p">)</span><span class="w">      </span><span class="c1"># 나라 단위 군집 표준오차</span>
+
+<span class="n">pool</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">plm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"pooling"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">pool</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"R² ="</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">pool</span><span class="p">)</span><span class="o">$</span><span class="n">r.squared</span><span class="p">[</span><span class="s">"rsq"</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">" 관측 수"</span><span class="p">,</span><span class="w"> </span><span class="nf">nobs</span><span class="p">(</span><span class="n">pool</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+
+<span class="nf">cat</span><span class="p">(</span><span class="s">"\nFTA 표준오차: 군집을 반영하지 않으면"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">pool</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span>
+<span class="w">    </span><span class="s">"/ 나라 단위 군집 표준오차"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">pool</span><span class="p">))[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id5">
+<h2>5. 고정효과<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<section id="id6">
+<h3>자기 평균 빼기를 손으로<a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>고정효과 모형은 나라마다 그 나라의 26년 평균을 빼고 회귀분석한 것이다(3절). 손으로 해 본다. <code class="docutils literal notranslate"><span class="pre">ave(값,</span> <span class="pre">나라)</span></code>는 행마다 그 나라의 평균을 붙여 준다. 원래 값에서 이것을 빼면 “같은 나라의 변화”만 남는다. 평균을 뺀 변수끼리는 상수항이 필요 없으므로 회귀식 끝에 <code class="docutils literal notranslate"><span class="pre">-</span> <span class="pre">1</span></code>을 붙인다.</p>
+<p>나라 더미를 넣는 방법도 해 본다. <code class="docutils literal notranslate"><span class="pre">factor(상대국코드)</span></code>가 나라마다 스위치를 만든다. 나라가 206개이니 더미 205개가 들어간다. 두 방법의 FTA 계수는 똑같다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">w</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"로그수출"</span><span class="p">,</span><span class="w"> </span><span class="s">"로그GDP"</span><span class="p">,</span><span class="w"> </span><span class="s">"FTA"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">w</span><span class="p">[[</span><span class="nf">paste0</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="s">"_w"</span><span class="p">)]]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">w</span><span class="p">[[</span><span class="n">v</span><span class="p">]]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">w</span><span class="p">[[</span><span class="n">v</span><span class="p">]],</span><span class="w"> </span><span class="n">w</span><span class="o">$</span>상대국코드<span class="p">)</span><span class="w">        </span><span class="c1"># 자기 평균 빼기</span>
+<span class="p">}</span>
+<span class="n">m_hand</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span>로그수출_<span class="n">w</span><span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP_w</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA_w</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">w</span><span class="p">)</span>
+<span class="n">m_dummy</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span>상대국코드<span class="p">),</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">)</span><span class="w">  </span><span class="c1"># 나라 더미 205개</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA 계수 — 자기 평균 빼기"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">m_hand</span><span class="p">)[</span><span class="s">"FTA_w"</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"/ 나라 더미"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">m_dummy</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id7">
+<h3>고정효과 모형 — 표 3-1<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>실제로는 <code class="docutils literal notranslate"><span class="pre">plm()</span></code>에 <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;within&quot;</span></code>을 준다. “within”은 같은 나라 안의 변화만 쓴다는 뜻이다. 거리는 넣지 않는다. 나라마다 해가 바뀌어도 그대로라 자기 평균을 빼면 0이 되기 때문이다(3절의 “고정효과의 대가”).</p>
+<p><code class="docutils literal notranslate"><span class="pre">fixest</span></code> 패키지의 <code class="docutils literal notranslate"><span class="pre">feols()</span></code>로도 해 본다. 세로 막대(<code class="docutils literal notranslate"><span class="pre">|</span></code>) 뒤에 고정효과를 적고, <code class="docutils literal notranslate"><span class="pre">cluster</span> <span class="pre">=</span></code>로 군집을 정한다. 한 줄로 끝난다. 표준오차가 0.0877로 <code class="docutils literal notranslate"><span class="pre">plm</span></code>(0.0875)과 아주 조금 다른데, <code class="docutils literal notranslate"><span class="pre">feols()</span></code>는 관측이 하나뿐인 나라(1개국)를 빼고, 작은 표본의 보정을 조금 다르게 하기 때문이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">fe</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">plm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"within"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">fe</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">fe</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"같은 나라 안의 R² ="</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">fe</span><span class="p">)</span><span class="o">$</span><span class="n">r.squared</span><span class="p">[</span><span class="s">"rsq"</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">" 관측 수"</span><span class="p">,</span><span class="w"> </span><span class="nf">nobs</span><span class="p">(</span><span class="n">fe</span><span class="p">),</span>
+<span class="w">    </span><span class="s">" 나라 수"</span><span class="p">,</span><span class="w"> </span><span class="nf">pdim</span><span class="p">(</span><span class="n">fe</span><span class="p">)</span><span class="o">$</span><span class="n">nT</span><span class="o">$</span><span class="n">n</span><span class="p">,</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA → 퍼센트"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">expm1</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">fe</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+
+<span class="n">fe_fx</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">feols</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="w"> </span><span class="o">|</span><span class="w"> </span>상대국코드<span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span>상대국코드<span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftable</span><span class="p">(</span><span class="n">fe_fx</span><span class="p">),</span><span class="w"> </span><span class="m">4</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h3>군집 표준오차와 자유도<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>군집을 반영하지 않으면 FTA의 표준오차가 절반쯤으로 작아지고 <span class="math notranslate nohighlight">\(p\)</span>값은 0.01이 되어, 13%가 0과 분명히 구별되는 것처럼 보인다(3절).</p>
+<p>손으로 평균을 뺀 보통 회귀분석(위의 <code class="docutils literal notranslate"><span class="pre">m_hand</span></code>)은 계수는 같지만 표준오차가 조금 작게 나온다. 프로그램은 우리가 나라마다의 평균 206개를 먼저 계산해 썼다는 것을 모르고, 자유도를 4,909 − 2로 잡는다. 맞는 자유도는 그 206개까지 뺀 4,909 − 206 − 2다(파이썬 노트북 5절). 그래서 표준오차는 고정효과 추정 명령의 값을 쓴다.</p>
+<p>표준오차가 0.047에서 0.087로 1.85배가 되었다는 것은 정보로 치면 1.85의 제곱, 약 3.4분의 1이라는 뜻이다. 한 나라를 평균 23.8해 관측했으니, 한 나라의 관측은 서로 독립된 관측 7개쯤의 정보를 가진 셈이다. 크기를 짐작해 보는 대략적인 계산이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">fe0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coeftest</span><span class="p">(</span><span class="n">fe</span><span class="p">)</span><span class="w">                                 </span><span class="c1"># 군집을 반영하지 않은 표준오차</span>
+<span class="n">fec</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coeftest</span><span class="p">(</span><span class="n">fe</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">fe</span><span class="p">))</span><span class="w">                  </span><span class="c1"># 나라 단위 군집</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA 표준오차 — 군집 미반영"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">fe0</span><span class="p">[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="s">"(p값"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">fe0</span><span class="p">[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">")"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"/ 나라 단위 군집"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">fec</span><span class="p">[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"(p값"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">fec</span><span class="p">[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">],</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">")\n"</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"손으로 평균 뺀 회귀분석의 표준오차"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">m_hand</span><span class="p">))[</span><span class="s">"FTA_w"</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">4</span><span class="p">),</span><span class="w"> </span><span class="s">"— 자유도를 잘못 잡아 조금 작다\n"</span><span class="p">)</span>
+
+<span class="n">ratio</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">0.087</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">0.047</span><span class="w">                              </span><span class="c1"># 본문의 두 숫자</span>
+<span class="n">per</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nf">unique</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">))</span><span class="w">       </span><span class="c1"># 나라마다 평균 몇 해를 관측했나</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"\n표준오차 비"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">ratio</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"→ 정보는"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">ratio</span><span class="o">^</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="s">"분의 1,"</span><span class="p">,</span>
+<span class="w">    </span><span class="s">"나라마다 평균"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">per</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">),</span><span class="w"> </span><span class="s">"해 → 독립된 관측으로 치면 약"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">per</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">ratio</span><span class="o">^</span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"개\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id9">
+<h3>두 차이를 나누는 계산<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>3절은 한국의 수출(로그)이 나라와 해에 따라 다른 정도 가운데 90%가 나라끼리의 차이이고 같은 나라의 변화는 10%뿐이라고 했다. 아이 두 명, 세 해의 작은 예(파이썬 노트북 5절과 같다)로 먼저 계산하고, 같은 함수를 이 장의 데이터에 쓴다. 전체 차이의 제곱합이 아이들끼리의 차이(자기 평균 − 전체 평균)와 자신과의 차이(값 − 자기 평균)의 제곱합으로 정확히 나뉜다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">kids</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span>아이<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">rep</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"민준"</span><span class="p">,</span><span class="w"> </span><span class="s">"서연"</span><span class="p">),</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3</span><span class="p">),</span>
+<span class="w">                   </span>키<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">130</span><span class="p">,</span><span class="w"> </span><span class="m">136</span><span class="p">,</span><span class="w"> </span><span class="m">142</span><span class="p">,</span><span class="w"> </span><span class="m">110</span><span class="p">,</span><span class="w"> </span><span class="m">116</span><span class="p">,</span><span class="w"> </span><span class="m">122</span><span class="p">))</span>
+<span class="n">kids</span><span class="o">$</span>전체차이<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">kids</span><span class="o">$</span>키<span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">kids</span><span class="o">$</span>키<span class="p">)</span>
+<span class="n">kids</span><span class="o">$</span>아이들끼리<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">kids</span><span class="o">$</span>키<span class="p">,</span><span class="w"> </span><span class="n">kids</span><span class="o">$</span>아이<span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">kids</span><span class="o">$</span>키<span class="p">)</span>
+<span class="n">kids</span><span class="o">$</span>자신과<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">kids</span><span class="o">$</span>키<span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">kids</span><span class="o">$</span>키<span class="p">,</span><span class="w"> </span><span class="n">kids</span><span class="o">$</span>아이<span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">kids</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">colSums</span><span class="p">(</span><span class="n">kids</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"전체차이"</span><span class="p">,</span><span class="w"> </span><span class="s">"아이들끼리"</span><span class="p">,</span><span class="w"> </span><span class="s">"자신과"</span><span class="p">)]</span><span class="o">^</span><span class="m">2</span><span class="p">))</span><span class="w">     </span><span class="c1"># 제곱합</span>
+
+<span class="n">share_between</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="c1"># v가 대상과 해에 따라 다른 정도 가운데 대상끼리의 차이가 차지하는 비율</span>
+<span class="w">  </span><span class="nf">sum</span><span class="p">((</span><span class="nf">ave</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">v</span><span class="p">))</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sum</span><span class="p">((</span><span class="n">v</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">v</span><span class="p">))</span><span class="o">^</span><span class="m">2</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"\n민준이와 서연이: 아이들끼리의 차이"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">share_between</span><span class="p">(</span><span class="n">kids</span><span class="o">$</span>키<span class="p">,</span><span class="w"> </span><span class="n">kids</span><span class="o">$</span>아이<span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"로그수출"</span><span class="p">,</span><span class="w"> </span><span class="s">"FTA"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">share_between</span><span class="p">(</span><span class="n">d</span><span class="p">[[</span><span class="n">v</span><span class="p">]],</span><span class="w"> </span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">)</span>
+<span class="w">  </span><span class="nf">cat</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="s">": 나라끼리의 차이"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%, 같은 나라의 변화"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">((</span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id10">
+<h3>그림으로 — 세 나라의 자기 평균 빼기<a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>그림 3-2처럼 세 나라(말레이시아, 캐나다, 파키스탄)의 수출을 그대로 그린 것과 자기 평균을 뺀 것을 나란히 그린다. FTA가 발효된 해부터는 굵은 선으로 그린다. <code class="docutils literal notranslate"><span class="pre">par(mfrow</span> <span class="pre">=</span> <span class="pre">c(1,</span> <span class="pre">2))</span></code>는 그림 두 개를 한 줄에 놓는다. <code class="docutils literal notranslate"><span class="pre">plot()</span></code>이 빈 틀을 만들고, <code class="docutils literal notranslate"><span class="pre">lines()</span></code>가 선을 더한다. <code class="docutils literal notranslate"><span class="pre">options(repr.plot.width</span> <span class="pre">=</span> <span class="pre">…)</span></code>는 노트북에서 그림의 가로세로 크기를 정한다(RStudio에서는 그림 창의 크기를 따르므로 이 줄이 하는 일이 없다).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">picks</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">MYS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"말레이시아"</span><span class="p">,</span><span class="w"> </span><span class="n">CAN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"캐나다"</span><span class="p">,</span><span class="w"> </span><span class="n">PAK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"파키스탄 (FTA 없음)"</span><span class="p">)</span>
+<span class="n">cols</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">MYS</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#1f77b4"</span><span class="p">,</span><span class="w"> </span><span class="n">CAN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#ff7f0e"</span><span class="p">,</span><span class="w"> </span><span class="n">PAK</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"#2ca02c"</span><span class="p">)</span>
+<span class="n">f3</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="n">picks</span><span class="p">),</span><span class="w"> </span><span class="p">]</span>
+<span class="n">f3</span><span class="o">$</span>평균뺀값<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">f3</span><span class="o">$</span>로그수출<span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">f3</span><span class="o">$</span>로그수출<span class="p">,</span><span class="w"> </span><span class="n">f3</span><span class="o">$</span>상대국코드<span class="p">)</span>
+
+<span class="nf">options</span><span class="p">(</span><span class="n">repr.plot.width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">11</span><span class="p">,</span><span class="w"> </span><span class="n">repr.plot.height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4.5</span><span class="p">)</span><span class="w">        </span><span class="c1"># 노트북의 그림 크기(인치)</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mfrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">))</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"로그수출"</span><span class="p">,</span><span class="w"> </span><span class="s">"평균뺀값"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="nf">plot</span><span class="p">(</span><span class="nf">range</span><span class="p">(</span><span class="n">f3</span><span class="o">$</span>연도<span class="p">),</span><span class="w"> </span><span class="nf">range</span><span class="p">(</span><span class="n">f3</span><span class="p">[[</span><span class="n">v</span><span class="p">]]),</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"n"</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"연도 (굵은 선: FTA가 발효된 해부터)"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">v</span><span class="p">,</span>
+<span class="w">       </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"로그수출"</span><span class="p">)</span><span class="w"> </span><span class="s">"그대로: 나라끼리의 차이가 크다"</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="s">"자기 평균을 빼면: 같은 나라의 변화만"</span><span class="p">)</span>
+<span class="w">  </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="n">picks</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">    </span><span class="n">t</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">f3</span><span class="p">[</span><span class="n">f3</span><span class="o">$</span>상대국코드<span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">k</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="w">    </span><span class="nf">lines</span><span class="p">(</span><span class="n">t</span><span class="o">$</span>연도<span class="p">,</span><span class="w"> </span><span class="n">t</span><span class="p">[[</span><span class="n">v</span><span class="p">]],</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">[</span><span class="n">k</span><span class="p">],</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">    </span><span class="n">on</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">t</span><span class="p">[</span><span class="n">t</span><span class="o">$</span><span class="n">FTA</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="w">    </span><span class="nf">lines</span><span class="p">(</span><span class="n">on</span><span class="o">$</span>연도<span class="p">,</span><span class="w"> </span><span class="n">on</span><span class="p">[[</span><span class="n">v</span><span class="p">]],</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">[</span><span class="n">k</span><span class="p">],</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">4</span><span class="p">)</span><span class="w">                </span><span class="c1"># FTA가 발효된 해부터 굵게</span>
+<span class="w">  </span><span class="p">}</span>
+<span class="w">  </span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="n">v</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"평균뺀값"</span><span class="p">)</span><span class="w"> </span><span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gray"</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">legend</span><span class="p">(</span><span class="s">"topleft"</span><span class="p">,</span><span class="w"> </span><span class="n">legend</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">picks</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">,</span><span class="w"> </span><span class="n">lwd</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">bty</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"n"</span><span class="p">,</span><span class="w"> </span><span class="n">cex</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0.8</span><span class="p">,</span><span class="w"> </span><span class="n">y.intersp</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">1.5</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="nf">par</span><span class="p">(</span><span class="n">mfrow</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id11">
+<h2>6. 확률효과<a class="headerlink" href="#id11" title="Link to this heading">#</a></h2>
+<section id="plm">
+<h3><code class="docutils literal notranslate"><span class="pre">plm</span></code>의 확률효과<a class="headerlink" href="#plm" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plm()</span></code>에 <code class="docutils literal notranslate"><span class="pre">model</span> <span class="pre">=</span> <span class="pre">&quot;random&quot;</span></code>을 준다. 고정효과와 달리 거리를 넣을 수 있다. 나라마다 자기 평균을 다 빼지 않고 <span class="math notranslate nohighlight">\(\theta\)</span>만큼만 빼므로, 남은 몫에 나라끼리의 차이가 살아 있기 때문이다(4절).</p>
+<p>결과를 보고서와 견주어 보자. FTA의 계수는 보고서의 0.128이 아니라 0.129이고, <span class="math notranslate nohighlight">\(\theta\)</span>의 평균도 0.90이 아니라 0.89다. 확률효과는 나라마다의 자기 높이의 분산과 해마다의 흔들림의 분산을 먼저 추정하고, 그것으로 <span class="math notranslate nohighlight">\(\theta\)</span>를 정한다. 해마다의 흔들림의 분산(0.59)은 두 패키지가 같지만, 자기 높이의 분산을 추정하는 방법이 달라 <code class="docutils literal notranslate"><span class="pre">plm</span></code>은 2.08, 보고서를 만든 파이썬 패키지(<code class="docutils literal notranslate"><span class="pre">linearmodels</span></code>)는 2.57을 낸다. <code class="docutils literal notranslate"><span class="pre">ercomp()</span></code>가 <code class="docutils literal notranslate"><span class="pre">plm</span></code>이 추정한 두 분산과 <span class="math notranslate nohighlight">\(\theta\)</span>를 보여 준다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">re_plm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">plm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"random"</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">re_plm</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">re_plm</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="n">e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ercomp</span><span class="p">(</span><span class="n">re_plm</span><span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="n">e</span><span class="o">$</span><span class="n">sigma2</span><span class="p">)</span><span class="w">                                     </span><span class="c1"># idios = 해마다의 흔들림, id = 자기 높이</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"θ 평균"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">mean</span><span class="p">(</span><span class="n">e</span><span class="o">$</span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">" 가장 작은 θ"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">min</span><span class="p">(</span><span class="n">e</span><span class="o">$</span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">" 가장 큰 θ"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">max</span><span class="p">(</span><span class="n">e</span><span class="o">$</span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id12">
+<h3>보고서와 같은 방법으로 — 확률효과를 손으로<a class="headerlink" href="#id12" title="Link to this heading">#</a></h3>
+<p>보고서와 같은 숫자를 얻으려고 보고서의 방법을 그대로 따라 확률효과를 손으로 추정한다. 계산은 네 단계다.</p>
+<ol class="arabic simple">
+<li><p><strong>해마다의 흔들림의 분산.</strong> 고정효과처럼 자기 평균을 빼고 회귀분석해, 남은 잔차의 제곱합을 자유도로 나눈다.</p></li>
+<li><p><strong>자기 높이의 분산.</strong> 나라마다 26년 평균을 내서 나라 206개로 회귀분석하고(나라끼리의 차이만 쓰는 회귀분석, 6절 끝의 “나라 평균”), 그 잔차의 분산에서 해마다의 흔들림이 평균에 남긴 몫을 뺀다.</p></li>
+<li><p><strong><span class="math notranslate nohighlight">\(\theta\)</span>.</strong> 두 분산과 나라마다 관측한 해의 수로 <span class="math notranslate nohighlight">\(\theta = 1 - \sqrt{\text{흔들림의 분산} / (\text{해의 수} \times \text{자기 높이의 분산} + \text{흔들림의 분산})}\)</span>를 계산한다.</p></li>
+<li><p><strong>회귀분석.</strong> 모든 변수에서 자기 평균을 <span class="math notranslate nohighlight">\(\theta\)</span>만큼 빼고(상수항 1도 <span class="math notranslate nohighlight">\(1 - \theta\)</span>가 된다), 상수항 없이 보통의 회귀분석을 한다.</p></li>
+</ol>
+<p>함수 하나로 묶어 둔다. 8절에서 연도 효과를 넣을 때 다시 쓴다. 군집 표준오차는 <code class="docutils literal notranslate"><span class="pre">vcovCL(모형,</span> <span class="pre">cluster</span> <span class="pre">=</span> <span class="pre">나라)</span></code>로 계산한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">re_hand</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">,</span><span class="w"> </span><span class="n">unit</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"상대국코드"</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">model.response</span><span class="p">(</span><span class="nf">model.frame</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">))</span>
+<span class="w">  </span><span class="n">X</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">model.matrix</span><span class="p">(</span><span class="n">formula</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="p">)</span><span class="w">                              </span><span class="c1"># 상수항 포함</span>
+<span class="w">  </span><span class="n">g</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">data</span><span class="p">[[</span><span class="n">unit</span><span class="p">]]</span>
+<span class="w">  </span><span class="n">n</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">y</span><span class="p">);</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nf">unique</span><span class="p">(</span><span class="n">g</span><span class="p">));</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ncol</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="w">  </span><span class="c1"># 1. 해마다의 흔들림의 분산: 자기 평균을 뺀 회귀분석의 잔차</span>
+<span class="w">  </span><span class="n">dm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="n">v</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">)</span>
+<span class="w">  </span><span class="n">e_w</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm.fit</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="n">X</span><span class="p">[,</span><span class="w"> </span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="n">drop</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">],</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">dm</span><span class="p">),</span><span class="w"> </span><span class="nf">dm</span><span class="p">(</span><span class="n">y</span><span class="p">))</span><span class="o">$</span><span class="n">residuals</span>
+<span class="w">  </span><span class="n">s_e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">e_w</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">n</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">N</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">  </span><span class="c1"># 2. 자기 높이의 분산: 나라 평균끼리의 회귀분석의 잔차</span>
+<span class="w">  </span><span class="n">e_b</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm.fit</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="nf">tapply</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">)),</span><span class="w"> </span><span class="nf">tapply</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">))</span><span class="o">$</span><span class="n">residuals</span>
+<span class="w">  </span><span class="n">T_i</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">table</span><span class="p">(</span><span class="n">g</span><span class="p">))</span><span class="w">                                   </span><span class="c1"># 나라마다 관측한 해의 수</span>
+<span class="w">  </span><span class="n">s_u</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">max</span><span class="p">(</span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="n">e_b</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">s_e</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">N</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="n">T_i</span><span class="p">)))</span>
+<span class="w">  </span><span class="c1"># 3. θ (행마다 그 나라의 θ)</span>
+<span class="w">  </span><span class="n">th</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">s_e</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="nf">ave</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">FUN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">length</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s_u</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s_e</span><span class="p">))</span>
+<span class="w">  </span><span class="c1"># 4. 자기 평균을 θ만큼 빼고 회귀분석</span>
+<span class="w">  </span><span class="n">yq</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">th</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">y</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">)</span>
+<span class="w">  </span><span class="n">Xq</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">X</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">th</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">apply</span><span class="p">(</span><span class="n">X</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">v</span><span class="p">)</span><span class="w"> </span><span class="nf">ave</span><span class="p">(</span><span class="n">v</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">))</span>
+<span class="w">  </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="n">yq</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">Xq</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">names</span><span class="p">(</span><span class="n">m</span><span class="o">$</span><span class="n">coefficients</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">colnames</span><span class="p">(</span><span class="n">X</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">list</span><span class="p">(</span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">s_u</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s_u</span><span class="p">,</span><span class="w"> </span><span class="n">s_e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s_e</span><span class="p">,</span><span class="w"> </span><span class="n">theta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">tapply</span><span class="p">(</span><span class="n">th</span><span class="p">,</span><span class="w"> </span><span class="n">g</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">),</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">g</span><span class="p">)</span>
+<span class="p">}</span>
+
+<span class="n">re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">re_hand</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+<span class="n">V_re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vcovCL</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">cluster</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HC0"</span><span class="p">)</span><span class="w">      </span><span class="c1"># 나라 단위 군집</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">V_re</span><span class="p">),</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"θ 평균"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">mean</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">" 가장 작은 θ"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">min</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">" 가장 큰 θ"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">max</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">theta</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="theta">
+<h3><span class="math notranslate nohighlight">\(\theta\)</span>를 손으로<a class="headerlink" href="#theta" title="Link to this heading">#</a></h3>
+<p><span class="math notranslate nohighlight">\(\theta\)</span>는 이렇게 정해진다(4절).</p>
+<div class="math notranslate nohighlight">
+\[
+\theta = 1 - \sqrt{\frac{\text{해마다의 흔들림의 분산}}{\text{관측한 해의 수} \times \text{자기 높이의 분산} + \text{해마다의 흔들림의 분산}}}
+\]</div>
+<p>위의 함수가 추정한 두 분산(<code class="docutils literal notranslate"><span class="pre">s_u</span></code>, <code class="docutils literal notranslate"><span class="pre">s_e</span></code>)을 넣어 관측한 해의 수에 따라 <span class="math notranslate nohighlight">\(\theta\)</span>를 계산하면 4절의 그림 4-4가 된다. 26년을 모두 관측한 나라는 0.91이고, 한 해만 관측한 나라는 0.57이다. <code class="docutils literal notranslate"><span class="pre">plm</span></code>의 두 분산을 넣으면 26년이 0.90, 한 해가 0.53이 된다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">s_u</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">s_u</span><span class="w">                                       </span><span class="c1"># 자기 높이의 분산</span>
+<span class="n">s_e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">s_e</span><span class="w">                                       </span><span class="c1"># 해마다의 흔들림의 분산</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"자기 높이의 분산"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">s_u</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">" 해마다의 흔들림의 분산"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">s_e</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<span class="w">    </span><span class="s">" → 설명하지 못한 차이 가운데 나라마다의 몫"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">s_u</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">s_u</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s_e</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="bp">T</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">,</span><span class="w"> </span><span class="m">10</span><span class="p">,</span><span class="w"> </span><span class="m">26</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">th</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">s_e</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="bp">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">s_u</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">s_e</span><span class="p">))</span>
+<span class="w">  </span><span class="n">th_plm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">e</span><span class="o">$</span><span class="n">sigma2</span><span class="p">[</span><span class="s">"idios"</span><span class="p">]</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="bp">T</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">e</span><span class="o">$</span><span class="n">sigma2</span><span class="p">[</span><span class="s">"id"</span><span class="p">]</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="o">$</span><span class="n">sigma2</span><span class="p">[</span><span class="s">"idios"</span><span class="p">]))</span>
+<span class="w">  </span><span class="nf">cat</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"%d년 관측: θ = %.2f  (plm의 분산으로는 %.2f)\n"</span><span class="p">,</span><span class="w"> </span><span class="bp">T</span><span class="p">,</span><span class="w"> </span><span class="n">th</span><span class="p">,</span><span class="w"> </span><span class="n">th_plm</span><span class="p">))</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="fta-4-2">
+<h3>비교 방법에 따른 FTA의 계수 — 표 4-2<a class="headerlink" href="#fta-4-2" title="Link to this heading">#</a></h3>
+<p>표 4-2는 나라끼리의 차이를 얼마나 쓰느냐에 따라 FTA의 계수가 어떻게 달라지는지 네 방법을 나란히 놓았다. 맨 위의 “나라 평균”은 나라마다 26년을 평균한 값 206개로 회귀분석한 것이다(집단 간 추정량). <code class="docutils literal notranslate"><span class="pre">aggregate()</span></code>가 나라마다 평균을 낸다. 표준오차는 HC1로 계산한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">avg</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">aggregate</span><span class="p">(</span><span class="nf">cbind</span><span class="p">(</span>로그수출<span class="p">,</span><span class="w"> </span>로그<span class="n">GDP</span><span class="p">,</span><span class="w"> </span>로그거리<span class="p">,</span><span class="w"> </span><span class="n">FTA</span><span class="p">)</span><span class="w"> </span><span class="o">~</span><span class="w"> </span>상대국코드<span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">FUN</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="w">   </span><span class="c1"># 나라마다 26년 평균</span>
+<span class="n">between</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">avg</span><span class="p">)</span>
+
+<span class="n">ftarow</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">ct</span><span class="p">)</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">ct</span><span class="p">[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="nf">rbind</span><span class="p">(</span><span class="n">`나라 평균 (나라끼리의 차이만)`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">ftarow</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">between</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">vcovHC</span><span class="p">(</span><span class="n">between</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HC1"</span><span class="p">))),</span>
+<span class="w">      </span><span class="n">`합동 OLS (그대로 섞어)`</span><span class="w">        </span><span class="o">=</span><span class="w"> </span><span class="nf">ftarow</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">pool</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">pool</span><span class="p">))),</span>
+<span class="w">      </span><span class="n">`확률효과 (θ만큼 섞어)`</span><span class="w">         </span><span class="o">=</span><span class="w"> </span><span class="nf">ftarow</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">V_re</span><span class="p">)),</span>
+<span class="w">      </span><span class="n">`고정효과 (같은 나라의 변화만)`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">ftarow</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">fe</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">fe</span><span class="p">))))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id13">
+<h2>7. 하우스만 검정<a class="headerlink" href="#id13" title="Link to this heading">#</a></h2>
+<section id="fta">
+<h3>통계량을 손으로 — FTA 하나로<a class="headerlink" href="#fta" title="Link to this heading">#</a></h3>
+<p>하우스만 통계량은 두 모형의 계수 추정값의 차이를, 그 차이가 우연히 생길 수 있는 정도와 비교한다(5절).</p>
+<div class="math notranslate nohighlight">
+\[
+\text{하우스만 통계량} \approx \frac{(\text{고정효과 계수} - \text{확률효과 계수})^2}{\text{고정효과 계수의 분산} - \text{확률효과 계수의 분산}}
+\]</div>
+<p>파이썬 노트북 7절과 같이 군집을 반영하지 않은 표준오차를 쓰고, 반올림하지 않은 값으로 계산한다. <code class="docutils literal notranslate"><span class="pre">vcov(모형)</span></code>이 군집을 반영하지 않은 분산(표준오차의 제곱)을 담고 있다. 확률효과는 6절에서 손으로 추정한 것(<code class="docutils literal notranslate"><span class="pre">re</span></code>)을 쓴다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">b_fe</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">fe</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">];</span><span class="w">      </span><span class="n">v_fe</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vcov</span><span class="p">(</span><span class="n">fe</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="s">"FTA"</span><span class="p">]</span>
+<span class="n">b_re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">];</span><span class="w"> </span><span class="n">v_re</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vcov</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">)[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="s">"FTA"</span><span class="p">]</span>
+<span class="n">H1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="n">b_fe</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">b_re</span><span class="p">)</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">v_fe</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">v_re</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="nf">sprintf</span><span class="p">(</span><span class="s">"고정효과 %.5f (표준오차 %.5f), 확률효과 %.5f (표준오차 %.5f)\n"</span><span class="p">,</span><span class="w"> </span><span class="n">b_fe</span><span class="p">,</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">v_fe</span><span class="p">),</span><span class="w"> </span><span class="n">b_re</span><span class="p">,</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="n">v_re</span><span class="p">)))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA 하나로 계산한 하우스만 통계량"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">H1</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+
+<span class="n">H_round</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="p">(</span><span class="m">0.121</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">0.128</span><span class="p">)</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="m">0.0475</span><span class="o">^</span><span class="m">2</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">0.0472</span><span class="o">^</span><span class="m">2</span><span class="p">)</span><span class="w">          </span><span class="c1"># 반올림한 값을 넣으면</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"반올림한 값을 넣으면"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">H_round</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id14">
+<h3>두 계수를 함께 — 보고서의 1.51<a class="headerlink" href="#id14" title="Link to this heading">#</a></h3>
+<p>보고서의 하우스만 검정은 GDP와 FTA 두 계수를 함께 넣었다. 차이를 벡터로, 분산을 행렬로 모아 같은 계산을 한다. <code class="docutils literal notranslate"><span class="pre">%*%</span></code>는 행렬 곱, <code class="docutils literal notranslate"><span class="pre">solve()</span></code>는 역행렬, <code class="docutils literal notranslate"><span class="pre">t()</span></code>는 가로세로 뒤집기다. 통계량은 자유도가 계수의 수(2)인 카이제곱 분포를 따르므로 <code class="docutils literal notranslate"><span class="pre">pchisq(…,</span> <span class="pre">lower.tail</span> <span class="pre">=</span> <span class="pre">FALSE)</span></code>로 <span class="math notranslate nohighlight">\(p\)</span>값을 구한다. 8절에서도 쓰므로 함수로 만든다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">hausman</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"로그GDP"</span><span class="p">,</span><span class="w"> </span><span class="s">"FTA"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">diff</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">f</span><span class="p">)[</span><span class="n">names</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">r</span><span class="p">)[</span><span class="n">names</span><span class="p">]</span><span class="w">                       </span><span class="c1"># 계수의 차이</span>
+<span class="w">  </span><span class="n">V</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">vcov</span><span class="p">(</span><span class="n">f</span><span class="p">)[</span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">vcov</span><span class="p">(</span><span class="n">r</span><span class="p">)[</span><span class="n">names</span><span class="p">,</span><span class="w"> </span><span class="n">names</span><span class="p">]</span><span class="w">            </span><span class="c1"># 분산의 차이(행렬)</span>
+<span class="w">  </span><span class="n">H</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">t</span><span class="p">(</span><span class="n">diff</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="nf">solve</span><span class="p">(</span><span class="n">V</span><span class="p">)</span><span class="w"> </span><span class="o">%*%</span><span class="w"> </span><span class="n">diff</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span>통계량<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">H</span><span class="p">,</span><span class="w"> </span><span class="n">p값</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">pchisq</span><span class="p">(</span><span class="n">H</span><span class="p">,</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="n">names</span><span class="p">),</span><span class="w"> </span><span class="n">lower.tail</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="nf">round</span><span class="p">(</span><span class="nf">hausman</span><span class="p">(</span><span class="n">fe</span><span class="p">,</span><span class="w"> </span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="phtest">
+<h3>함수 한 줄 — <code class="docutils literal notranslate"><span class="pre">phtest()</span></code><a class="headerlink" href="#phtest" title="Link to this heading">#</a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">plm</span></code>에는 하우스만 검정이 <code class="docutils literal notranslate"><span class="pre">phtest(고정효과,</span> <span class="pre">확률효과)</span></code> 한 줄로 들어 있다. 그런데 <code class="docutils literal notranslate"><span class="pre">plm</span></code>의 확률효과(<code class="docutils literal notranslate"><span class="pre">re_plm</span></code>)를 넣으면 통계량이 1.51이 아니라 0.03이 나온다. 같은 확률효과를 위의 <code class="docutils literal notranslate"><span class="pre">hausman()</span></code>에 넣어 보면 사정이 보인다. 계산값이 −0.03, 음수다. 확률효과의 가정이 맞으면 확률효과가 더 정밀해야 하니 분산의 차이(분모)는 0보다 커야 하는데, <code class="docutils literal notranslate"><span class="pre">plm</span></code>의 확률효과로는 거의 같은 두 분산의 차이가 한쪽 방향에서 0보다 작아진 것이다. <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>는 부호를 떼고 0.03을 보여 준다.</p>
+<p>분모가 아주 작으면, 확률효과의 분산을 추정하는 방법이 조금만 달라도 통계량이 이렇게 크게 흔들린다(5절). 이 데이터에서는 두 값 모두 기각하지 못한다는 결론이 같지만, 0.03이라는 숫자 자체는 믿을 만한 계산이 아니다. 도구마다 숫자가 다를 때는 어느 쪽이 틀렸다고 단정하기 전에, 두 도구가 무엇을 다르게 계산했는지 먼저 찾아야 한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">phtest</span><span class="p">(</span><span class="n">fe</span><span class="p">,</span><span class="w"> </span><span class="n">re_plm</span><span class="p">)</span><span class="w">                                 </span><span class="c1"># plm의 함수 한 줄</span>
+<span class="nf">round</span><span class="p">(</span><span class="nf">hausman</span><span class="p">(</span><span class="n">fe</span><span class="p">,</span><span class="w"> </span><span class="n">re_plm</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">                      </span><span class="c1"># 같은 확률효과를 넣은 손 계산: 음수</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id15">
+<h2>8. 연도 효과<a class="headerlink" href="#id15" title="Link to this heading">#</a></h2>
+<p>연도마다 더미를 하나씩 달아 해마다 모든 나라에 함께 일어난 변화를 따로 잡는다(5절). R에서는 <code class="docutils literal notranslate"><span class="pre">factor(연도)</span></code>를 회귀식에 넣으면 기준 해(1995년)를 뺀 연도 더미 25개가 저절로 만들어진다.</p>
+<p>고정효과와 확률효과에 모두 연도 효과를 넣고, 하우스만 검정을 다시 한다. 확률효과는 6절의 손으로 한 함수에 <code class="docutils literal notranslate"><span class="pre">factor(연도)</span></code>를 더한다. <code class="docutils literal notranslate"><span class="pre">fixest</span></code>로는 고정효과를 두 겹(<code class="docutils literal notranslate"><span class="pre">|</span> <span class="pre">상대국코드</span> <span class="pre">+</span> <span class="pre">연도</span></code>) 적으면 같은 모형이 한 줄로 끝난다.</p>
+<p>하우스만 검정은 <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>에 맡기지 않는다. <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>는 두 모형에 함께 있는 계수를 모두 비교하므로 연도 효과의 계수 25개까지 들어간다. 연도 효과의 계수는 두 모형에서 거의 같아서, 분산의 차이가 0에 가까워지고 음수가 되는 방향까지 생겨 계산이 성립하지 않는다(7절에서 본 것과 같은 문제다). 그래서 보고서처럼 관심 있는 두 계수만 넣은 <code class="docutils literal notranslate"><span class="pre">hausman()</span></code>으로 한다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">fe_y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">plm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span>연도<span class="p">),</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">p</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"within"</span><span class="p">)</span>
+<span class="n">re_y</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">re_hand</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>로그거리<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span>연도<span class="p">),</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+
+<span class="n">rows</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"로그GDP"</span><span class="p">,</span><span class="w"> </span><span class="s">"로그거리"</span><span class="p">,</span><span class="w"> </span><span class="s">"FTA"</span><span class="p">)</span>
+<span class="n">tab</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cbind</span><span class="p">(</span>고정효과<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">fe</span><span class="p">)[</span><span class="n">rows</span><span class="p">],</span><span class="w"> </span>확률효과<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">re</span><span class="o">$</span><span class="n">model</span><span class="p">)[</span><span class="n">rows</span><span class="p">],</span>
+<span class="w">             </span><span class="n">`고정효과 + 연도 효과`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">fe_y</span><span class="p">)[</span><span class="n">rows</span><span class="p">],</span><span class="w"> </span><span class="n">`확률효과 + 연도 효과`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">re_y</span><span class="o">$</span><span class="n">model</span><span class="p">)[</span><span class="n">rows</span><span class="p">])</span>
+<span class="nf">rownames</span><span class="p">(</span><span class="n">tab</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">rows</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="n">tab</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span><span class="w">                               </span><span class="c1"># 고정효과에는 거리가 없다(NA)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"FTA p값 — 고정효과 + 연도 효과"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">fe_y</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">fe_y</span><span class="p">))[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">],</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<span class="w">    </span><span class="s">", 확률효과 + 연도 효과"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftest</span><span class="p">(</span><span class="n">re_y</span><span class="o">$</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">vcovCL</span><span class="p">(</span><span class="n">re_y</span><span class="o">$</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">re_y</span><span class="o">$</span><span class="n">cluster</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"HC0"</span><span class="p">))[</span><span class="s">"FTA"</span><span class="p">,</span><span class="w"> </span><span class="m">4</span><span class="p">],</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+
+<span class="n">H</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">hausman</span><span class="p">(</span><span class="n">fe_y</span><span class="p">,</span><span class="w"> </span><span class="n">re_y</span><span class="o">$</span><span class="n">model</span><span class="p">)</span><span class="w">                     </span><span class="c1"># 군집을 반영하지 않은 분산으로</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"\n연도 효과를 넣은 하우스만 통계량"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="s">"통계량"</span><span class="p">],</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">", p값"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">H</span><span class="p">[</span><span class="s">"p값"</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+
+<span class="n">fe_y_fx</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">feols</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">FTA</span><span class="w"> </span><span class="o">|</span><span class="w"> </span>상대국코드<span class="w"> </span><span class="o">+</span><span class="w"> </span>연도<span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">cluster</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">~</span>상대국코드<span class="p">)</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="nf">coeftable</span><span class="p">(</span><span class="n">fe_y_fx</span><span class="p">),</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="id16">
+<h3>해마다의 연도 효과<a class="headerlink" href="#id16" title="Link to this heading">#</a></h3>
+<p>표 5-1은 본문에서 읽는 해만 실었다. 여기서는 25개를 모두 본다. 연도 효과는 1995년에 비해 그해 모든 나라로의 수출이 함께 얼마나 높았는지를 로그로 나타낸 것이다. 2008년에서 2009년으로 0.168 떨어진 것은, 퍼센트로 바꾸면 약 15%가 함께 줄었다는 뜻이다. 세계 금융위기의 해다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">ye</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coef</span><span class="p">(</span><span class="n">fe_y</span><span class="p">)[</span><span class="nf">grep</span><span class="p">(</span><span class="s">"^factor\\(연도\\)"</span><span class="p">,</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="n">fe_y</span><span class="p">)))]</span><span class="w">   </span><span class="c1"># 연도 효과 25개</span>
+<span class="nf">names</span><span class="p">(</span><span class="n">ye</span><span class="p">)</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sub</span><span class="p">(</span><span class="s">"factor\\(연도\\)"</span><span class="p">,</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="nf">names</span><span class="p">(</span><span class="n">ye</span><span class="p">))</span><span class="w">             </span><span class="c1"># "factor(연도)2009" → "2009"</span>
+<span class="nf">print</span><span class="p">(</span><span class="nf">round</span><span class="p">(</span><span class="n">ye</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"2008 → 2009:"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">expm1</span><span class="p">(</span><span class="n">ye</span><span class="p">[</span><span class="s">"2009"</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ye</span><span class="p">[</span><span class="s">"2008"</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%,  2019 → 2020:"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">expm1</span><span class="p">(</span><span class="n">ye</span><span class="p">[</span><span class="s">"2020"</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">ye</span><span class="p">[</span><span class="s">"2019"</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="m">100</span><span class="p">),</span><span class="w"> </span><span class="s">"%\n"</span><span class="p">)</span>
+
+<span class="nf">options</span><span class="p">(</span><span class="n">repr.plot.width</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">7</span><span class="p">,</span><span class="w"> </span><span class="n">repr.plot.height</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">3.5</span><span class="p">)</span>
+<span class="nf">plot</span><span class="p">(</span><span class="nf">as.numeric</span><span class="p">(</span><span class="nf">names</span><span class="p">(</span><span class="n">ye</span><span class="p">)),</span><span class="w"> </span><span class="n">ye</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"o"</span><span class="p">,</span><span class="w"> </span><span class="n">pch</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">16</span><span class="p">,</span><span class="w"> </span><span class="n">xlab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"연도"</span><span class="p">,</span><span class="w"> </span><span class="n">ylab</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"로그 수출"</span><span class="p">,</span>
+<span class="w">     </span><span class="n">main</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"연도 효과 (고정효과 + 연도 효과, 1995년 = 0)"</span><span class="p">)</span>
+<span class="nf">abline</span><span class="p">(</span><span class="n">h</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="n">col</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"gray"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+</section>
+<section id="id17">
+<h2>9. 더 해 보기: 발효 뒤 몇 해째인가<a class="headerlink" href="#id17" title="Link to this heading">#</a></h2>
+<p>본문에서는 다루지 않은 탐색이다(파이썬 노트북 9절과 같다). 나라마다 FTA가 처음 1이 된 해(2절의 <code class="docutils literal notranslate"><span class="pre">start</span></code>)를 기준으로 몇 해째인지(<code class="docutils literal notranslate"><span class="pre">since</span></code>)를 계산하고, 0~2년, 3~5년, 6년 이후의 더미 셋을 만든다. FTA를 맺지 않은 나라는 <code class="docutils literal notranslate"><span class="pre">since</span></code>가 비어 있어(<code class="docutils literal notranslate"><span class="pre">NA</span></code>) 세 더미가 모두 0이 된다. 연도 효과를 넣은 열의 결과는 모두 0과 분명히 구별되지 않으니 모양을 짐작하는 정도로만 본다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">since</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="o">$</span>연도<span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">start</span><span class="p">[</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">]</span><span class="w">                         </span><span class="c1"># 발효 뒤 몇 해째인가 (FTA가 없는 나라는 NA)</span>
+<span class="n">d</span><span class="o">$</span>발효<span class="m">0</span>_<span class="m">2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.integer</span><span class="p">(</span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">since</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">0</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="n">d</span><span class="o">$</span>발효<span class="m">3</span>_<span class="m">5</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.integer</span><span class="p">(</span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">since</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">3</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">d</span><span class="o">$</span>발효<span class="m">6</span>_<span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.integer</span><span class="p">(</span><span class="o">!</span><span class="nf">is.na</span><span class="p">(</span><span class="n">since</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">since</span><span class="w"> </span><span class="o">&gt;=</span><span class="w"> </span><span class="m">6</span><span class="p">)</span>
+<span class="n">pb</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">pdata.frame</span><span class="p">(</span><span class="n">d</span><span class="p">,</span><span class="w"> </span><span class="n">index</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"상대국코드"</span><span class="p">,</span><span class="w"> </span><span class="s">"연도"</span><span class="p">))</span>
+<span class="n">B</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"발효0_2"</span><span class="p">,</span><span class="w"> </span><span class="s">"발효3_5"</span><span class="p">,</span><span class="w"> </span><span class="s">"발효6_"</span><span class="p">)</span>
+
+<span class="n">ev0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">plm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>발효<span class="m">0</span>_<span class="m">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>발효<span class="m">3</span>_<span class="m">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>발효<span class="m">6</span>_<span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pb</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"within"</span><span class="p">)</span>
+<span class="n">ev1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">plm</span><span class="p">(</span>로그수출<span class="w"> </span><span class="o">~</span><span class="w"> </span>로그<span class="n">GDP</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>발효<span class="m">0</span>_<span class="m">2</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>발효<span class="m">3</span>_<span class="m">5</span><span class="w"> </span><span class="o">+</span><span class="w"> </span>발효<span class="m">6</span>_<span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="nf">factor</span><span class="p">(</span>연도<span class="p">),</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">pb</span><span class="p">,</span><span class="w"> </span><span class="n">model</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"within"</span><span class="p">)</span>
+<span class="n">c0</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coeftest</span><span class="p">(</span><span class="n">ev0</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">ev0</span><span class="p">));</span><span class="w"> </span><span class="n">c1</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">coeftest</span><span class="p">(</span><span class="n">ev1</span><span class="p">,</span><span class="w"> </span><span class="n">vcov</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cl</span><span class="p">(</span><span class="n">ev1</span><span class="p">))</span>
+<span class="nf">round</span><span class="p">(</span><span class="nf">data.frame</span><span class="p">(</span>고정효과<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c0</span><span class="p">[</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">],</span><span class="w"> </span>표준오차<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c0</span><span class="p">[</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="n">`고정효과 + 연도 효과`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c1</span><span class="p">[</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">],</span><span class="w"> </span>표준오차<span class="m">2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">c1</span><span class="p">[</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">],</span>
+<span class="w">                 </span><span class="n">`들어 있는 나라`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">sapply</span><span class="p">(</span><span class="n">B</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="nf">unique</span><span class="p">(</span><span class="n">d</span><span class="o">$</span>상대국코드<span class="p">[</span><span class="n">d</span><span class="p">[[</span><span class="n">b</span><span class="p">]]</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="m">1</span><span class="p">]))),</span><span class="w"> </span><span class="n">check.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">FALSE</span><span class="p">),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id18">
+<h2>정리<a class="headerlink" href="#id18" title="Link to this heading">#</a></h2>
+<p>이 노트북의 코드는 파이썬 노트북과 같은 숫자를 R로 만들어 냈다. 횡단면은 <code class="docutils literal notranslate"><span class="pre">lm()</span></code>, 합동 OLS와 고정효과는 <code class="docutils literal notranslate"><span class="pre">plm()</span></code>, 여러 겹의 고정효과는 <code class="docutils literal notranslate"><span class="pre">fixest</span></code>의 <code class="docutils literal notranslate"><span class="pre">feols()</span></code> 한 줄이었다. 확률효과만 달랐다. <code class="docutils literal notranslate"><span class="pre">plm</span></code>의 기본 방법은 자기 높이의 분산을 다르게 추정해 FTA의 계수와 <span class="math notranslate nohighlight">\(\theta\)</span>가 조금 달랐고, 하우스만 통계량은 계산값이 음수가 되어 <code class="docutils literal notranslate"><span class="pre">phtest()</span></code>가 0.03을 보여 주었다. 보고서와 같은 방법으로 확률효과를 손으로 추정하자 보고서의 숫자(0.128, <span class="math notranslate nohighlight">\(\theta\)</span> 0.90, 하우스만 1.51과 11.82)가 그대로 나왔다.</p>
+<p>AI가 만든 보고서를 받았다면, 같은 숫자가 나오는지 확인해 보는 것이 가장 확실한 점검이다. 다른 도구로 다시 해 보면 더 많은 것이 드러난다. 숫자가 다를 때는 어느 쪽이 틀렸다고 단정하기 전에 두 도구가 무엇을 다르게 계산했는지 먼저 찾는다. 어디가 다른지 모르겠으면 두 코드를 AI에게 보여 주고 물어봐도 된다.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "r"
+        },
+        kernelOptions: {
+            name: "ir",
+            path: "./panel-data"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'ir'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="practice-notebook.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../causal-inference/index.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">인과 추론 — 공정한 비교를 찾아서</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">왜 R로도 해 보나</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">0. R을 처음 쓴다면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">1. 데이터 읽기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">2. 데이터 살펴보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#fta-2003">3. 횡단면 — 2019년 한 해와 FTA가 없던 2003년</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#ols">4. 합동 OLS와 군집 표준오차</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">5. 고정효과</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">자기 평균 빼기를 손으로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">고정효과 모형 — 표 3-1</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">군집 표준오차와 자유도</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">두 차이를 나누는 계산</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10">그림으로 — 세 나라의 자기 평균 빼기</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id11">6. 확률효과</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#plm"><code class="docutils literal notranslate"><span class="pre">plm</span></code>의 확률효과</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id12">보고서와 같은 방법으로 — 확률효과를 손으로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#theta"><span class="math notranslate nohighlight">\(\theta\)</span>를 손으로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fta-4-2">비교 방법에 따른 FTA의 계수 — 표 4-2</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id13">7. 하우스만 검정</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#fta">통계량을 손으로 — FTA 하나로</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id14">두 계수를 함께 — 보고서의 1.51</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#phtest">함수 한 줄 — <code class="docutils literal notranslate"><span class="pre">phtest()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id15">8. 연도 효과</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id16">해마다의 연도 효과</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id17">9. 더 해 보기: 발효 뒤 몇 해째인가</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id18">정리</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/book5/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

@@ -1,0 +1,777 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="5. 가장 그럴듯한 계수 — 최대가능도 추정" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book5/logistic-regression/section-g5.html" />
+<meta property="og:site_name" content="AI 데이터 분석" />
+<meta property="og:description" content="앞의 두 절에서 보고서의 계수를 점수로 바꾸고, 점수를 확률로 바꾸고, 확률의 말로 옮겼습니다. 그런데 계수 −0.155나 0.178 같은 숫자는 어디서 나왔을까요? 직선의 회귀식에서는 기준이 분명했습니다. 단순회귀분석 장에서 배운 최소제곱법은 잔차의 제곱을 모두 더한 값이 가장 ..." />
+<meta name="description" content="앞의 두 절에서 보고서의 계수를 점수로 바꾸고, 점수를 확률로 바꾸고, 확률의 말로 옮겼습니다. 그런데 계수 −0.155나 0.178 같은 숫자는 어디서 나왔을까요? 직선의 회귀식에서는 기준이 분명했습니다. 단순회귀분석 장에서 배운 최소제곱법은 잔차의 제곱을 모두 더한 값이 가장 ..." />
+
+    <title>5. 가장 그럴듯한 계수 — 최대가능도 추정 &#8212; AI 데이터 분석</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=d5bae04c" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'logistic-regression/section-g5';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="6. 30%라고 한 날 열에 셋 — 예측 확률 읽기" href="section-g6.html" />
+    <link rel="prev" title="4. 계수를 어떻게 읽나 — 오즈와 확률의 차이" href="section-g4.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="AI 데이터 분석"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="AI 데이터 분석"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simple-regression/index.html">단순회귀분석 — 직선 하나로 관계 읽기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a1.html">1. 보고서 — 노원구에서 1㎡는 얼마인가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a2.html">2. 직선은 어떻게 정해지나 — 잔차와 최소제곱</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a3.html">3. 이 기울기를 믿어도 되나 — 표준오차, 신뢰구간, <span class="math notranslate nohighlight">\(p\)</span>값</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a4.html">4. 얼마나 설명하나 — <span class="math notranslate nohighlight">\(R^2\)</span>과 잔차</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a5.html">5. 로그로 읽는 가격 — 탄력성과 % 해석</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../multiple-regression/index.html">다중회귀분석 — 여러 변수를 함께</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b1.html">1. 보고서 — 서울 아파트 값은 무엇으로 정해지나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b2.html">2. 다른 조건이 같다면 — 다중회귀분석의 계수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b3.html">3. 숫자가 아닌 변수 — 더미 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b4.html">4. 효과가 집단마다 다를 때 — 상호작용</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b5.html">5. 직선으로 부족할 때 — 제곱항</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../health-survey/index.html">횡단면 분석 — 학력과 혈압</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h1.html">1. 보고서 — 학력이 높을수록 혈압이 낮을까</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h2.html">2. 표본이 모집단을 닮게 — 가중치와 표본설계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h3.html">3. 다른 조건이 같다면 — 계수는 무엇을 비교하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h4.html">4. 회귀식 밖에 남은 것 — 설명력, 빠진 변수, 남녀의 차이</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h5.html">5. 약 먹고 잰 혈압 — 표본을 정하는 판단과 거꾸로 된 순서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h6.html">6. 횡단면이 말해 주지 않는 것 — 측정과 데이터의 범위</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-prompt.html">직접 해 보기 1 — 데이터는 내 컴퓨터에, AI에는 질문만</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../panel-data/index.html">패널 데이터 분석 — FTA와 수출</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p1.html">1. 보고서 — FTA는 한국의 수출을 늘렸나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p2.html">2. 단체 사진과 사진첩 — 횡단면과 패널</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p3.html">3. 어제의 나와 비교하기 — 고정효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p4.html">4. 두 가지 차이를 섞기 — 확률효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p5.html">5. 무엇을 고르나 — 하우스만 검정과 연도 효과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-r-notebook.html">직접 해 보기 3 — R 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal-inference/index.html">인과 추론 — 공정한 비교를 찾아서</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c1.html">1. 보고서 — 일자리 제공 프로그램은 소득을 올렸나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c2.html">2. 같은 사람의 두 가지 미래 — 인과 효과와 실험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c3.html">3. 엉뚱한 비교 상대 — 교란</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c4.html">4. 조건을 맞추면 — 통제의 계단</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c5.html">5. 넣으면 안 되는 변수 — 매개, 총효과, 나쁜 통제</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c6.html">6. 실험이 없을 때 — 설계의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../difference-in-differences/index.html">이중차분 — 허가구역과 아파트 거래</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d1.html">1. 보고서 — 토지거래허가구역은 거래를 얼마나 줄였나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d2.html">2. 변화로 비교하기 — 대역을 세운다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d3.html">3. 나란히 움직였을까 — 지정 전 다섯 달</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d4.html">4. 정답이 있는 예 — 나란하지 않으면 얼마나 빗나가나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survey-measurement/index.html">설문으로 측정하기 — 문항 여러 개로 개념 하나를</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m1.html">1. 보고서 — 성격 검사 50문항은 다섯 성격을 일관되게 측정하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m2.html">2. 문항 여러 개로 개념 하나를 — 척도와 역문항</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m3.html">3. 함께 움직이는가 — 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>와 문항 수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m4.html">4. 알려 주지 않아도 성격별로 묶이나 — 요인분석</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m5.html">5. 관계가 약하게도, 강하게도 보인다 — 감쇠와 공통방법편향</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../machine-learning/index.html">머신러닝 — 처음 보는 데이터로 채점하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l1.html">1. 보고서 — 처음 보는 단지의 아파트 가격을 얼마나 잘 맞히나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l2.html">2. 설명하기와 맞히기 — 오차로 채점한다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l3.html">3. 외운 것과 배운 것 — 훈련 데이터와 시험 데이터</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l4.html">4. 알맞은 유연함 — 과적합</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l5.html">5. 점수를 믿어도 되나 — 누출</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l6.html">6. 머신러닝의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">로지스틱 회귀 — 내일 비가 올 확률</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="section-g1.html">1. 보고서 — 오늘 저녁의 날씨로 본 내일 비의 확률</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-g2.html">2. 0과 1을 회귀하면 — 선형확률모형</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-g3.html">3. S자 곡선 — 로지스틱 회귀</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-g4.html">4. 계수를 어떻게 읽나 — 오즈와 확률의 차이</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">5. 가장 그럴듯한 계수 — 최대가능도 추정</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-g6.html">6. 30%라고 한 날 열에 셋 — 예측 확률 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-notebook.html">직접 해 보기 2 — 파이썬 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structural-equation/index.html">구조방정식 모형 — 회귀분석으로 모자랄 때</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s1.html">1. 보고서 — 외향적인 사람일수록 친화적인가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s2.html">2. 그림으로 읽는 회귀식 — 경로도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s3.html">3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s4.html">4. 구조방정식 모형의 지도 — 무엇을 더 묻고, 무엇은 묻지 못하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-prompt.html">직접 해 보기 1 — 프롬프트로 내 보고서 받기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-notebook.html">직접 해 보기 2 — R 코드로 따라 해 보기</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book5" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/logistic-regression/section-g5.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>5. 가장 그럴듯한 계수 — 최대가능도 추정</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">실제로 일어난 일에 매긴 확률</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">곱이 가장 커지는 계수</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">변수가 없는 모형으로 생각하면</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">계수 하나만 움직여 보면</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">봉우리의 모양과 표준오차</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#r-2">보고서에 <span class="math notranslate nohighlight">\(R^2\)</span>이 없는 까닭</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">평균은 맞는다, 그러면 날마다는</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>5. 가장 그럴듯한 계수 — 최대가능도 추정<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="hero-a">
+<div class="hero-ghost" aria-hidden="true">로지스틱 5</div>
+<p class="hero-eyebrow"><span class="hero-ai">AI</span> 데이터 분석</p>
+<p class="hero-title" aria-hidden="true">가장 그럴듯한 계수<br><em>최대가능도 추정</em></p>
+<img class="hero-icon dark-light" src="../_static/hero-logistic-regression-section-g5.png" alt="">
+</div><p>앞의 두 절에서 보고서의 계수를 점수로 바꾸고, 점수를 확률로 바꾸고, 확률의 말로 옮겼습니다. 그런데 계수 −0.155나 0.178 같은 숫자는 어디서 나왔을까요? 직선의 회귀식에서는 기준이 분명했습니다. 단순회귀분석 장에서 배운 최소제곱법은 잔차의 제곱을 모두 더한 값이 가장 작아지는 계수를 골랐습니다. 로지스틱 회귀는 다른 기준을 씁니다. 이 절의 답을 먼저 말하면 이렇습니다. 계수의 후보를 하나 정하면 날마다 비 올 확률이 나옵니다. 그 확률로 모형이 날마다 실제로 일어난 일에 얼마나 높은 확률을 매겼는지 보고, 그 확률을 모두 곱합니다. 곱이 가장 큰 후보를 고릅니다. 실제로 일어난 일을 가장 그럴듯하게 만드는 계수입니다.</p>
+<section id="id2">
+<h2>실제로 일어난 일에 매긴 확률<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>계수의 후보를 하나 정하면, 그 계수로 날마다 내일비 확률을 계산할 수 있습니다. 좋은 계수라면 다음 날 실제로 비가 온 날에는 높은 확률을, 비가 오지 않은 날에는 낮은 확률을 매겼을 것입니다. 그래서 날마다 “모형이 실제로 일어난 일에 매긴 확률”을 봅니다. 비가 온 날은 모형이 계산한 비 올 확률이고, 오지 않은 날은 비가 오지 않을 확률(100%에서 비 올 확률을 뺀 값)입니다.</p>
+<p>사흘만으로 예를 들어 봅시다. 첫째 날은 다음 날 비가 왔고, 둘째 날과 셋째 날은 오지 않았습니다. 계수 후보 A는 사흘의 비 올 확률을 80%, 20%, 30%로 계산하고, 후보 B는 셋 다 50%로 계산한다고 합시다. 표 5-1이 두 후보가 실제로 일어난 일에 매긴 확률입니다.</p>
+<p><strong>표 5-1.</strong> 사흘의 실제 결과와 두 계수 후보</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>첫째 날</p></th>
+<th class="head"><p>둘째 날</p></th>
+<th class="head"><p>셋째 날</p></th>
+<th class="head"><p>곱</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>다음 날 비</p></td>
+<td><p>O</p></td>
+<td><p>X</p></td>
+<td><p>X</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>후보 A</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>계산한 비 올 확률</p></td>
+<td><p>80%</p></td>
+<td><p>20%</p></td>
+<td><p>30%</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>실제로 일어난 일에 매긴 확률</p></td>
+<td><p>0.8</p></td>
+<td><p>0.8</p></td>
+<td><p>0.7</p></td>
+<td><p>0.448</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>후보 B</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>계산한 비 올 확률</p></td>
+<td><p>50%</p></td>
+<td><p>50%</p></td>
+<td><p>50%</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>실제로 일어난 일에 매긴 확률</p></td>
+<td><p>0.5</p></td>
+<td><p>0.5</p></td>
+<td><p>0.5</p></td>
+<td><p>0.125</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>표에서 보듯이 비가 오지 않은 둘째 날과 셋째 날에는 100%에서 비 올 확률을 뺀 값이 들어갑니다. A가 둘째 날에 매긴 확률은 1 − 0.2 = 0.8입니다.</p>
+<p>이 세 값을 곱합니다. 왜 곱할까요? 동전을 세 번 던져 세 번 모두 앞면이 나올 확률은 1/2을 세 번 곱한 1/8입니다. 날마다의 결과가 서로 따로 정해진다고 보면, 마찬가지로 이 곱은 “모형이 맞다면 사흘의 결과가 실제와 똑같이 나올 확률”입니다. 셋을 곱하면 A는 0.448, B는 0.125입니다. A가 사흘의 실제 결과를 훨씬 그럴듯하게 설명합니다.</p>
+<p>이 곱을 <strong>가능도</strong>(likelihood)라고 부르고, 가능도가 가장 커지는 계수를 찾는 방법을 <strong>최대가능도 추정</strong>(maximum likelihood estimation)이라고 합니다. 가능도는 우도(尤度)라고도 합니다. 실제로 일어난 일을 가장 그럴듯하게 만드는 계수를 고른다는 뜻입니다.</p>
+<blockquote>
+<div><p><strong>참고:</strong>
+로지스틱 회귀가 최소제곱법과 “다른 기준”을 쓴다고 했지만, 사실 최소제곱법도 같은 원리에서 나옵니다. 직선의 회귀식에서 잔차가 0을 중심으로 좌우가 대칭인 종 모양으로 흩어진다고 보고(이런 흩어짐을 <strong>정규분포</strong>, normal distribution라고 부릅니다) 가능도를 계산하면, 가능도가 가장 커지는 직선이 바로 잔차의 제곱을 더한 값이 가장 작은 직선입니다. 실제로 일어난 일을 가장 그럴듯하게 만드는 계수를 고른다는 원리는 같고, 결과가 연속된 숫자이면 그 원리가 최소제곱법이 되며, 결과가 0과 1이면 이 절에서 본 확률의 곱이 됩니다.</p>
+</div></blockquote>
+</section>
+<section id="id3">
+<h2>곱이 가장 커지는 계수<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>후보 둘을 비교하는 것은 쉽습니다. 그런데 계수의 후보는 셀 수 없이 많습니다. 가장 좋은 후보는 어떻게 찾을까요?</p>
+<section id="id4">
+<h3>변수가 없는 모형으로 생각하면<a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>먼저 아주 단순한 모형부터 봅시다. 변수를 아예 넣지 않고, 어느 날에나 비 올 확률을 똑같이 매기는 모형입니다.</p>
+<p>설명을 위해 예를 하나 정해 둡시다. 열흘 동안의 기록이 있고, 그 가운데 사흘은 다음 날 비가 왔고 나머지 7일은 오지 않았다고 해 봅시다. 실제 데이터가 아니라 가정한 예입니다. 비가 온 날의 비율은 30%입니다. 변수를 하나도 쓰지 않는다는 것은 이날과 저날이 어떻게 다른지 모형이 전혀 보지 못한다는 뜻입니다. 그러니 이 모형이 할 수 있는 일은 모든 날에 똑같은 확률 하나를 매기는 것뿐이고, 모형이 정할 숫자도 그 확률 하나입니다. 우리는 비가 온 비율이 30%라는 것을 압니다. 하지만 컴퓨터에는 이 답을 숨겨 두고, 열흘의 기록만 주면서 최대가능도 방법으로 확률을 찾아보라고 해 봅시다. 컴퓨터는 어떤 확률을 고를까요? 몇 가지 확률을 넣어 곱을 계산해 보며 확인해 봅시다.</p>
+<p>모형이 모든 날에 똑같이 50%를 매기면, 비가 온 사흘에 매긴 확률은 0.5이고, 비가 오지 않은 7일에 매긴 확률도 1 − 0.5 = 0.5입니다. 열흘의 곱은 0.5를 열 번 곱한 값, 약 0.00098입니다.</p>
+<p>이번에는 모형이 모든 날에 똑같이 20%를 매긴다고 해 봅시다. 그러면 비가 온 사흘에는 0.2를 매기고, 비가 오지 않은 7일에는 1 − 0.2 = 0.8을 매깁니다. 열흘의 곱은 0.2를 세 번, 0.8을 일곱 번 곱한 값, 약 0.00168입니다. 50%를 매길 때보다 큽니다.</p>
+<p>같은 방법으로 몇 가지 확률에 대해 계산한 것이 표 5-2입니다.</p>
+<p><strong>표 5-2.</strong> 모든 날에 똑같은 확률을 매기는 모형 — 열흘 가운데 사흘 비</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>확률</p></th>
+<th class="head"><p>10%</p></th>
+<th class="head"><p>20%</p></th>
+<th class="head"><p>30%</p></th>
+<th class="head"><p>40%</p></th>
+<th class="head"><p>50%</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>계산</p></td>
+<td><p><span class="math notranslate nohighlight">\(0.1^3 \times 0.9^7\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.2^3 \times 0.8^7\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.3^3 \times 0.7^7\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.4^3 \times 0.6^7\)</span></p></td>
+<td><p><span class="math notranslate nohighlight">\(0.5^3 \times 0.5^7\)</span></p></td>
+</tr>
+<tr class="row-odd"><td><p>곱(가능도)</p></td>
+<td><p>0.00048</p></td>
+<td><p>0.00168</p></td>
+<td><p>0.00222</p></td>
+<td><p>0.00179</p></td>
+<td><p>0.00098</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>확률을 0%부터 100%까지 바꿔 가며 곱(가능도)의 값을 찍어 연결하면 그림 5-1처럼 산 모양이 나옵니다. 봉우리는 정확히 30%, 비가 온 날의 비율입니다. 가정한 예처럼 열흘 가운데 사흘 비가 왔다면, 가능도를 가장 크게 만드는 확률은 0.3입니다. 이 열흘의 기록을 주고 컴퓨터에 변수 없이 최대가능도 추정을 해 달라고 하면, 컴퓨터는 모든 날에 매길 확률로 0.3을 골라 줍니다. 어느 날에나 똑같은 확률을 매겨야 한다면, 가장 그럴듯한 확률은 실제로 비가 온 날의 비율인 것입니다. 이 장의 데이터에서도 같습니다. 3,651일 가운데 다음 날 비가 온 날은 1,076일, 29.5%이고, 이 모형의 봉우리도 29.5%입니다.</p>
+<p><img alt="모든 날에 똑같은 확률을 매기는 모형의 가능도 — 열흘 가운데 사흘 비" src="../_images/fig_g5_1_likelihood.png" /></p>
+<p><strong>그림 5-1.</strong> 열흘 가운데 사흘 비가 왔을 때, 모든 날에 똑같은 확률을 매기는 모형의 가능도. 봉우리는 30%다.</p>
+</section>
+<section id="id5">
+<h3>계수 하나만 움직여 보면<a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>이제 가정한 열흘의 예를 떠나, 이 장의 날씨 데이터 3,651일로 돌아옵니다. 그리고 보고서의 모형처럼 변수를 넣습니다. 그러면 날마다 점수가 다르고 비 올 확률도 다릅니다. 찾을 것은 확률 하나가 아니라 상수와 계수 다섯, 모두 여섯 개입니다. 그래도 생각은 같습니다. 여섯 숫자의 후보마다 3,651일의 곱을 계산하고, 곱이 가장 큰 곳을 찾습니다.</p>
+<p>여섯 개를 한꺼번에 그릴 수는 없으니 하나만 골라 봅시다. 기압 변화의 계수를 고르겠습니다. 나머지 다섯은 보고서의 값에 그대로 두고, 이 계수의 값만 바꿔 가며 곱이 어떻게 달라지는지 봅시다. 그렇게 그린 것이 그림 5-2입니다. 역시 산 모양이고, 봉우리는 −0.155, 보고서의 값입니다. 다른 계수도 하나씩 바꿔 보면 모두 보고서의 값에서 봉우리가 됩니다. 보고서의 여섯 숫자는 여섯 개를 함께 바꿔 가며 찾은, 곱이 가장 커지는 조합이기 때문입니다.</p>
+<p><img alt="기압 변화의 계수만 바꿀 때의 가능도 — 10년치" src="../_images/fig_g5_2_slice.png" /></p>
+<p><strong>그림 5-2.</strong> 보고서의 모형에서 기압 변화의 계수만 바꾸고 나머지 계수는 그대로 둘 때의 가능도(10년치, 3,651일). 봉우리는 −0.155, 보고서의 계수다.</p>
+<p>3,651개의 확률을 곱하면 소수점 아래로 0이 수백 개 붙는 아주 작은 수가 됩니다. 그래서 통계 프로그램은 곱 대신 확률마다 로그를 취해 더한 값(로그 가능도, log likelihood)을 씁니다. 곱이 클수록 로그의 합도 크므로 봉우리의 자리는 같습니다. AI가 내놓는 결과에 “Log-Likelihood”라는 줄이 있다면 이 값입니다.</p>
+<p>이 봉우리는 최소제곱법과 달리 식 하나로 바로 계산되지 않습니다. 그렇다고 후보를 하나씩 모두 계산해 볼 수도 없습니다. 앞에서 후보가 셀 수 없이 많다고 한 까닭이 여기 있습니다. 계수는 −0.155와 −0.156 사이에도 −0.1551, −0.1552처럼 얼마든지 잘게 나눌 수 있는 숫자이고, 그런 숫자 여섯 개를 함께 정해야 합니다. 그래서 컴퓨터는 산을 오르듯이 찾습니다. 아무 후보에서 출발해 곱이 커지는 쪽으로 계수를 조금씩 옮기고, 더 이상 커지지 않으면 멈춥니다. 그 자리가 최대가능도 추정의 답입니다. 우리가 직접 할 일은 없습니다. AI나 통계 프로그램에 로지스틱 회귀를 해 달라고 하면 이 계산을 합니다.</p>
+</section>
+</section>
+<section id="id6">
+<h2>봉우리의 모양과 표준오차<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>봉우리의 자리가 계수라면, 봉우리의 모양은 무엇을 말할까요? 같은 기압 변화의 계수를 2016년 한 해, 366일의 데이터만으로 구해 봅시다. 그림 5-3의 주황 곡선입니다. 파란 곡선은 그림 5-2의 10년치 산입니다. 봉우리는 −0.142로 10년치의 −0.155와 비슷합니다. 그런데 모양이 다릅니다. 두 곡선의 꼭대기 높이를 맞춰 놓고 보면 10년치의 산은 뾰족하고 1년치의 산은 완만합니다.</p>
+<p><img alt="기압 변화의 계수만 바꿀 때의 가능도 — 10년치와 2016년 한 해" src="../_images/fig_g5_3_two_hills.png" /></p>
+<p><strong>그림 5-3.</strong> 기압 변화의 계수만 바꿀 때의 가능도. 파랑은 그림 5-2와 같은 10년치(3,651일), 주황은 2016년 한 해(366일)만으로 구한 것이다. 가능도의 크기가 서로 크게 달라 두 곡선 모두 꼭대기를 같은 높이로 맞춰 그렸다. 세로축에 숫자가 없는 것도 같은 까닭이다.</p>
+<p>뾰족한 산에서는 봉우리에서 조금만 벗어나도 곱이 크게 줄어듭니다. 데이터가 그 계수를 분명하게 가리키는 것입니다. 완만한 산에서는 봉우리에서 꽤 떨어진 값도 곱이 별로 줄지 않습니다. 데이터가 그만큼 덜 분명하게 가리킵니다.</p>
+<p>봉우리의 뾰족함이 표준오차로 이어집니다. 컴퓨터는 봉우리 근처의 모양으로 표준오차를 계산합니다. 보고서에서 기압 변화의 표준오차는 0.017이고, 1년치로 구하면 0.048로 거의 세 배입니다. 봉우리가 뾰족할수록 표준오차가 작고, 완만할수록 큽니다. 데이터가 많을수록 봉우리는 뾰족해집니다.</p>
+<p>표준오차가 정해지면 그다음은 지금까지와 같습니다. 표준오차는 다른 날들로 데이터를 다시 모아 계산하면 계수가 얼마나 흔들릴지를 말하고, <span class="math notranslate nohighlight">\(p\)</span>값은 참값이 0이라면 이만한 계수가 우연히 나올 확률입니다. 기압 변화의 계수 −0.155는 표준오차 0.017의 9배쯤이라 <span class="math notranslate nohighlight">\(p\)</span>값이 0.001보다 작습니다. 표 3-2에서 오늘비의 계수 0.281은 표준오차 0.110의 두 배 반쯤이고(<span class="math notranslate nohighlight">\(p\)</span>값 0.011), 나머지 세 계수는 표준오차의 3.6배에서 14.9배입니다(<span class="math notranslate nohighlight">\(p\)</span>값 모두 0.001 미만). 계산 방법은 달라도 표준오차와 <span class="math notranslate nohighlight">\(p\)</span>값의 뜻은 그대로입니다.</p>
+<section id="r-2">
+<h3>보고서에 <span class="math notranslate nohighlight">\(R^2\)</span>이 없는 까닭<a class="headerlink" href="#r-2" title="Link to this heading">#</a></h3>
+<p>다중회귀분석 장의 보고서에는 <span class="math notranslate nohighlight">\(R^2\)</span>이 있었는데, 이번 보고서에는 없습니다. <span class="math notranslate nohighlight">\(R^2\)</span>은 최소제곱법에서 나온 숫자이기 때문입니다. 로지스틱 회귀는 최소제곱법을 쓰지 않으므로 보통의 <span class="math notranslate nohighlight">\(R^2\)</span>이 없습니다. 비슷한 역할을 하도록 만든 숫자(유사 <span class="math notranslate nohighlight">\(R^2\)</span>, pseudo <span class="math notranslate nohighlight">\(R^2\)</span>)가 있고 AI가 보고서에 넣기도 하지만, 보통의 <span class="math notranslate nohighlight">\(R^2\)</span>처럼 “흩어짐의 몇 퍼센트를 설명했다”로 해석할 수 없어서 이 장에서는 쓰지 않습니다. 모형이 확률을 얼마나 잘 말하는지는 6절에서 다른 방법으로 확인합니다.</p>
+</section>
+<section id="id7">
+<h3>평균은 맞는다, 그러면 날마다는<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>최대가능도 추정에는 쓸모 있는 성질이 하나 있습니다. 상수가 들어 있는 로지스틱 회귀를 이 방법으로 구하면, 모형이 3,651일에 계산한 비 올 확률의 평균은 실제로 비가 온 날의 비율과 정확히 같아집니다. 이 장의 모형에서는 둘 다 29.5%입니다. 변수가 없는 모형의 봉우리가 실제 비율이었던 것과 같은 이치입니다. 전체로 보면 모형의 확률은 실제와 맞는 셈입니다. 그러면 날마다의 확률도 맞을까요? 30%라고 한 날들에는 정말 열에 셋쯤 비가 왔을까요? 다음 절의 물음입니다.</p>
+<blockquote>
+<div><p><strong>요약 — 이 절의 물음과 답</strong></p>
+<ul class="simple">
+<li><p><strong>로지스틱 회귀의 계수는 어떻게 구하나?</strong> 계수의 후보마다 모형이 날마다 실제로 일어난 일에 매긴 확률을 구해 모두 곱한다. 이 곱이 가능도이고, 가능도가 가장 커지는 계수를 고르는 방법이 최대가능도 추정이다. 실제로 일어난 일을 가장 그럴듯하게 만드는 계수다.</p></li>
+<li><p><strong>가장 큰 곱은 어떻게 찾나?</strong> 식 하나로 바로 계산되지 않아서, 컴퓨터가 곱이 커지는 쪽으로 계수를 조금씩 옮기다 더 커지지 않는 곳에서 멈춘다. 변수가 없는 모형이라면 봉우리는 실제로 비가 온 날의 비율이다. 프로그램은 곱 대신 로그의 합(로그 가능도)을 쓴다.</p></li>
+<li><p><strong>표준오차는 어디서 나오나?</strong> 봉우리 근처의 모양에서 나온다. 봉우리가 뾰족할수록 표준오차가 작다. 데이터가 많을수록 봉우리는 뾰족해진다. 표준오차와 <span class="math notranslate nohighlight">\(p\)</span>값의 뜻은 지금까지와 같고, 보통의 <span class="math notranslate nohighlight">\(R^2\)</span>은 없다.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./logistic-regression"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="section-g4.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">4. 계수를 어떻게 읽나 — 오즈와 확률의 차이</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="section-g6.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">6. 30%라고 한 날 열에 셋 — 예측 확률 읽기</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">실제로 일어난 일에 매긴 확률</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">곱이 가장 커지는 계수</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">변수가 없는 모형으로 생각하면</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">계수 하나만 움직여 보면</a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">봉우리의 모양과 표준오차</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#r-2">보고서에 <span class="math notranslate nohighlight">\(R^2\)</span>이 없는 까닭</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">평균은 맞는다, 그러면 날마다는</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/book5/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
