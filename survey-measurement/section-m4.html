@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="4. 알려 주지 않아도 성격별로 묶이나 — 요인분석" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book5/survey-measurement/section-m4.html" />
+<meta property="og:site_name" content="AI 데이터 분석" />
+<meta property="og:description" content="보고서 요약의 둘째 줄은 이렇습니다. 50문항으로 요인분석을 하면 문항이 성격별로 다섯 묶음으로 나뉘고, 50문항 모두 자기 성격의 묶음에 든다. 앞 절의 크론바흐 α는 문항들의 묶음을 미리 정해 놓고, 그 묶음 안의 문항들이 함께 움직이는지를 확인했습니다. 묶음과 묶음이..." />
+<meta name="description" content="보고서 요약의 둘째 줄은 이렇습니다. 50문항으로 요인분석을 하면 문항이 성격별로 다섯 묶음으로 나뉘고, 50문항 모두 자기 성격의 묶음에 든다. 앞 절의 크론바흐 α는 문항들의 묶음을 미리 정해 놓고, 그 묶음 안의 문항들이 함께 움직이는지를 확인했습니다. 묶음과 묶음이..." />
+
+    <title>4. 알려 주지 않아도 성격별로 묶이나 — 요인분석 &#8212; AI 데이터 분석</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bf8bf65b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>window.MathJax = {"options": {"processHtmlClass": "tex2jax_process|mathjax_process|math|output_area"}}</script>
+    <script defer="defer" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'survey-measurement/section-m4';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="5. 관계가 약하게도, 강하게도 보인다 — 감쇠와 공통방법편향" href="section-m5.html" />
+    <link rel="prev" title="3. 함께 움직이는가 — 크론바흐 α와 문항 수" href="section-m3.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="AI 데이터 분석"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="AI 데이터 분석"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simple-regression/index.html">단순회귀분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a2.html">2. 직선은 어떻게 정해지나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a3.html">3. 이 기울기를 믿어도 되나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a4.html">4. 얼마나 설명하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a5.html">5. 로그로 읽는 가격</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../multiple-regression/index.html">다중회귀분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b2.html">2. 다른 조건이 같다면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b3.html">3. 숫자가 아닌 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b4.html">4. 효과가 집단마다 다를 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b5.html">5. 직선으로 부족할 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../health-survey/index.html">횡단면 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h2.html">2. 표본이 모집단을 닮게</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h3.html">3. 다른 조건이 같다면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h4.html">4. 회귀식 밖에 남은 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h5.html">5. 약 먹고 잰 혈압</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h6.html">6. 횡단면이 말해 주지 않는 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../panel-data/index.html">패널 데이터 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p2.html">2. 단체 사진과 사진첩</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p3.html">3. 어제의 나와 비교하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p4.html">4. 두 가지 차이를 섞기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p5.html">5. 무엇을 고르나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-notebook.html">직접 해 보기 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-r-notebook.html">직접 해 보기 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal-inference/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c2.html">2. 같은 사람의 두 가지 미래</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c3.html">3. 엉뚱한 비교 상대</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c4.html">4. 조건을 맞추면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c5.html">5. 넣으면 안 되는 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c6.html">6. 실험이 없을 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../difference-in-differences/index.html">이중차분</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d2.html">2. 변화로 비교하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d3.html">3. 나란히 움직였을까</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d4.html">4. 정답이 있는 예</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">설문으로 측정하기</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="section-m1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-m2.html">2. 문항 여러 개로 개념 하나를</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-m3.html">3. 함께 움직이는가</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">4. 알려 주지 않아도 성격별로 묶이나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-m5.html">5. 관계가 약하게도, 강하게도 보인다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../machine-learning/index.html">머신러닝</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l2.html">2. 설명하기와 맞히기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l3.html">3. 외운 것과 배운 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l4.html">4. 알맞은 유연함</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l5.html">5. 점수를 믿어도 되나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l6.html">6. 머신러닝의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../logistic-regression/index.html">로지스틱 회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g2.html">2. 0과 1을 회귀하면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g3.html">3. S자 곡선</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g4.html">4. 계수를 어떻게 읽나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g5.html">5. 가장 그럴듯한 계수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g6.html">6. 30%라고 한 날 열에 셋</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../structural-equation/index.html">구조방정식 모형</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s2.html">2. 그림으로 읽는 회귀식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s3.html">3. 보이지 않는 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/section-s4.html">4. 구조방정식 모형의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../structural-equation/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book5" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/survey-measurement/section-m4.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>4. 알려 주지 않아도 성격별로 묶이나 — 요인분석</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">과목 표시를 지운 시험지 — 함께 맞히는 문제끼리 묶기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">50문항에서도 같은 무늬가 보인다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">요인분석이 찾은 다섯 묶음 — 보고서의 그림 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">요인과 적재값</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">요인분석 결과를 더 자세히 볼 때</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">문항마다의 적재값</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">몇 개로 묶을까 — 고유값과 꺾이는 곳</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">보고서에서 만날 다른 이름들</a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>4. 알려 주지 않아도 성격별로 묶이나 — 요인분석<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="hero-a">
+<div class="hero-ghost" aria-hidden="true">측정 4</div>
+<p class="hero-eyebrow"><span class="hero-ai">AI</span> 데이터 분석</p>
+<p class="hero-title" aria-hidden="true">알려 주지 않아도 성격별로 묶이나<br><em>요인분석</em></p>
+<img class="hero-icon dark-light" src="../_static/hero-survey-measurement-section-m4.png" alt="">
+</div><p>보고서 요약의 둘째 줄은 이렇습니다.</p>
+<blockquote>
+<div><p>50문항으로 요인분석을 하면 <strong>문항이 성격별로 다섯 묶음으로 나뉘고, 50문항 모두 자기 성격의 묶음에 든다</strong>.</p>
+</div></blockquote>
+<p>앞 절의 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>는 문항들의 묶음을 미리 정해 놓고, 그 묶음 안의 문항들이 함께 움직이는지를 확인했습니다. 묶음과 묶음이 서로 갈리는지는 <span class="math notranslate nohighlight">\(\alpha\)</span>로 알 수 없습니다. 요인분석은 거꾸로 묻습니다. 이번에는 50문항을 한꺼번에 넣고 함께 움직이는 문항끼리 묶으면 어떤 묶음이 나오는지를 봅니다. 미리 답부터 말하면, <strong>요인분석은 함께 움직이는 문항끼리 묶고, 그 묶음 뒤에 있는 보이지 않는 공통 원인(요인)을 찾는 방법입니다. 이 데이터에서는 50문항이 다섯 묶음으로 나뉘었고, 그 다섯 묶음은 검사를 만든 사람이 정한 다섯 성격과 꼭 맞았습니다.</strong> 이 절에서는 시험지의 예로 묶는 원리를 먼저 보고, 50문항의 답에서 같은 무늬를 확인합니다. 그다음에 요인분석이 찾은 묶음을 보고, 요인과 적재값이 무엇인지를 봅니다. 요인분석 결과표를 직접 봐야 할 때 필요한 것들은 절 뒤쪽에 따로 모았습니다.</p>
+<section id="id2">
+<h2>과목 표시를 지운 시험지 — 함께 맞히는 문제끼리 묶기<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>시험 문제와 실력으로 돌아가 봅시다. 국어 문제와 수학 문제가 섞인 시험지가 있는데, 문제마다 붙어 있던 과목 표시를 누가 지워 버렸습니다. 우리 손에는 학생마다 어느 문제를 맞히고 틀렸는지의 기록만 있습니다. 문제를 읽지 않고 이 기록만으로 문제를 과목별로 나눌 수 있을까요?</p>
+<p>나눌 수 있습니다. 표 4-1은 가공의 학생 네 명이 문제 여섯 개를 푼 기록입니다. 하나의 행이 학생 한 명이고 하나의 열이 한 문제입니다.</p>
+<p><strong>표 4-1.</strong> 네 학생의 채점 기록(가공의 예)</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>문제 1</p></th>
+<th class="head"><p>문제 2</p></th>
+<th class="head"><p>문제 3</p></th>
+<th class="head"><p>문제 4</p></th>
+<th class="head"><p>문제 5</p></th>
+<th class="head"><p>문제 6</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>가람</p></td>
+<td><p>○</p></td>
+<td><p>×</p></td>
+<td><p>○</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p>나래</p></td>
+<td><p>×</p></td>
+<td><p>○</p></td>
+<td><p>×</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>×</p></td>
+</tr>
+<tr class="row-even"><td><p>다온</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+<td><p>○</p></td>
+</tr>
+<tr class="row-odd"><td><p>라미</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+<td><p>×</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>열을 위에서 아래로 보면 무늬가 두 가지뿐입니다. 문제 1, 3, 6은 ○ × ○ ×이고, 문제 2, 4, 5는 × ○ ○ ×입니다. 무늬가 같은 열끼리 모으면 문제가 두 묶음으로 나뉩니다. 그림 4-1은 표 4-1의 열을 그렇게 다시 늘어놓은 것입니다.</p>
+<p><img alt="표 4-1의 열을 무늬대로 다시 늘어놓기" src="../_images/fig_m4_exam_groups.svg" /></p>
+<p><strong>그림 4-1.</strong> 표 4-1의 열을 무늬가 같은 것끼리 모은 것(가공의 예). 파란 ○는 맞힌 문제, 회색 ×는 틀린 문제다.</p>
+<p>그림에서 보듯이 문제 1, 3, 6은 가람과 다온이 맞혔고, 문제 2, 4, 5는 나래와 다온이 맞혔습니다. 같은 묶음에 든 문제들은 같은 학생들이 함께 맞히고 함께 틀립니다. 앞 절의 말로 하면, 같은 묶음의 문제들이 함께 움직입니다.</p>
+<p>이 방법에는 전제가 하나 있습니다. 수학 실력과 국어 실력이 늘 함께 가지는 않는다는 것입니다. 수학은 잘하는데 국어는 그만 못한 학생이 있고, 그 반대인 학생도 있어야 합니다. 표에서는 가람과 나래가 그런 학생입니다. 가람은 한 묶음만 맞혔고 나래는 다른 묶음만 맞혔습니다. 두 묶음이 갈리는 것은 이 두 사람 덕분입니다.</p>
+<p>모든 문제를 맞힌 다온과 모든 문제를 틀린 라미만 있었다면, 여섯 열의 무늬가 똑같아서 문제를 나눌 수 없습니다. 수학을 잘하는 학생이 국어도 꼭 그만큼 잘한다면, 기록만으로는 시험지에 과목이 둘이라는 것을 알 수 없습니다. 거꾸로 말하면, 문제가 두 묶음으로 갈린다는 것은 학생들의 실력이 한 가지가 아니라 두 가지라는 증거입니다.</p>
+<p>실제 시험에서는 찍어서 맞히거나 실수로 틀리는 일이 있어서 무늬가 이렇게 꼭 같지는 않습니다. 그래도 학생이 수백 명이면 어느 열들의 무늬가 서로 비슷한지는 드러납니다.</p>
+<p>다만 기록이 알려 주는 것은 여기까지입니다. 문제가 두 묶음으로 나뉜다는 것은 알 수 있지만, 어느 묶음이 수학이고 어느 묶음이 국어인지는 기록에 없습니다. 묶음에 이름을 붙이려면 문제를 읽어야 합니다. 가령 문제 1, 3, 6이 모두 방정식과 도형 문제라면, 그 묶음 뒤에 있는 것에 수학 실력이라는 이름을 붙일 수 있습니다.</p>
+<p>요인분석이 하는 일이 이것입니다. 50문항의 답에서 어느 문항들이 함께 움직이는지를 보고, 문항들을 함께 움직이게 하는 보이지 않는 원인을 몇 개 찾아냅니다. 이 장의 보고서처럼 문항들이 어떻게 묶이는지를 데이터에서 찾는 것을 <strong>탐색적 요인분석</strong>(exploratory factor analysis)이라고 부릅니다.</p>
+</section>
+<section id="id3">
+<h2>50문항에서도 같은 무늬가 보인다<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>시험지에서 한 일을 50문항에 그대로 해 볼 수 있습니다. 시험지에서는 무늬가 같은 열끼리 모았습니다. 이에 반해, 설문의 답은 ○와 ×가 아니라 1에서 5까지의 숫자입니다. 그래서 두 문항의 답이 얼마나 함께 움직이는지를 앞 절의 상관계수로 봅니다. 상관계수가 크면 두 문항이 함께 움직이고, 0에 가까우면 따로 움직입니다.</p>
+<p>그림 4-2는 문항 50개를 둘씩 짝지어 상관계수를 칠한 것입니다. 하나의 행도 한 문항이고 하나의 열도 한 문항입니다. 칸의 색은 그 행의 문항과 그 열의 문항 사이의 상관계수이고, 진할수록 두 문항이 함께 움직입니다. 대각선의 칸은 한 문항과 그 문항 자신의 상관계수로 늘 1이어서, 뜻이 없으므로 비워 두었습니다. 왼쪽 패널은 문항을 설문에 나온 순서대로 놓은 것입니다. 1절에서 말했듯이 설문에서는 다섯 성격의 문항이 하나씩 번갈아 나왔습니다. 오른쪽 패널은 같은 성격의 문항끼리 모아 놓은 것입니다.</p>
+<p><img alt="문항 50개끼리의 상관계수" src="../_images/fig_m4_1_corr.png" /></p>
+<p><strong>그림 4-2.</strong> 문항 50개끼리의 상관계수. 설문에 나온 순서대로 놓은 것(왼쪽)과 같은 성격의 문항끼리 모은 것(오른쪽). 칸이 진할수록 두 문항이 함께 움직인다. 역문항은 뒤집은 답으로 계산했고, 0보다 작은 상관계수는 가장 옅은 색으로 칠했다.</p>
+<p>그림에서 보듯이 왼쪽 패널에서는 진한 칸이 빗금처럼 흩어져 있습니다. 설문에서 첫째, 여섯째, 열한째 문항은 모두 외향성 문항이고, 둘째, 일곱째, 열두째 문항은 모두 신경성 문항입니다. 같은 성격의 문항이 다섯 칸마다 하나씩 놓여 있으니, 진한 칸도 다섯 칸 건너 하나씩 나타납니다. 오른쪽 패널처럼 같은 성격의 문항끼리 모으면, 진한 칸이 대각선을 따라 다섯 덩어리로 모입니다. 덩어리 안의 문항들은 서로 함께 움직이고, 덩어리 밖의 문항과는 거의 따로 움직입니다. 표 4-1의 채점 기록에서 무늬가 같은 열끼리 모았을 때와 같은 일입니다.</p>
+<p>숫자로도 확인할 수 있습니다. 표 4-2는 문항끼리의 상관계수를 성격별로 평균한 것입니다.</p>
+<p><strong>표 4-2.</strong> 문항끼리의 상관계수 평균</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>외향성 문항</p></th>
+<th class="head"><p>신경성 문항</p></th>
+<th class="head"><p>친화성 문항</p></th>
+<th class="head"><p>성실성 문항</p></th>
+<th class="head"><p>개방성 문항</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>외향성 문항</p></td>
+<td><p><strong>0.45</strong></p></td>
+<td><p>−0.13</p></td>
+<td><p>0.15</p></td>
+<td><p>0.05</p></td>
+<td><p>0.07</p></td>
+</tr>
+<tr class="row-odd"><td><p>신경성 문항</p></td>
+<td><p>−0.13</p></td>
+<td><p><strong>0.40</strong></p></td>
+<td><p>−0.05</p></td>
+<td><p>−0.10</p></td>
+<td><p>−0.04</p></td>
+</tr>
+<tr class="row-even"><td><p>친화성 문항</p></td>
+<td><p>0.15</p></td>
+<td><p>−0.05</p></td>
+<td><p><strong>0.34</strong></p></td>
+<td><p>0.07</p></td>
+<td><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p>성실성 문항</p></td>
+<td><p>0.05</p></td>
+<td><p>−0.10</p></td>
+<td><p>0.07</p></td>
+<td><p><strong>0.30</strong></p></td>
+<td><p>0.04</p></td>
+</tr>
+<tr class="row-even"><td><p>개방성 문항</p></td>
+<td><p>0.07</p></td>
+<td><p>−0.04</p></td>
+<td><p>0.05</p></td>
+<td><p>0.04</p></td>
+<td><p><strong>0.28</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 50문항 모두 답한 19,718명. 역문항은 뒤집은 답으로 계산했다. 굵은 숫자는 같은 성격의 서로 다른 두 문항 45쌍의 평균이고, 나머지는 두 성격의 문항 100쌍의 평균이다.</p>
+<p>표에서 보듯이 같은 성격의 문항끼리는 상관계수가 평균 0.28 ~ 0.45이고, 다른 성격의 문항끼리는 −0.13 ~ 0.15입니다. 50문항 전체로 보면 같은 성격의 문항끼리는 평균 0.35이고, 다른 성격의 문항끼리는 평균 0.01입니다.</p>
+</section>
+<section id="id4">
+<h2>요인분석이 찾은 다섯 묶음 — 보고서의 그림 보기<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>그런데 그림 4-2의 오른쪽 패널은 어느 문항이 어느 성격인지를 우리가 알고서 모은 것입니다. 요인분석은 어느 문항이 어느 성격인지 모르는 채로 같은 일을 합니다. 문항끼리의 상관계수만 가지고, 함께 움직이는 문항끼리 묶습니다. 보고서의 요인분석에는 묶음의 수가 다섯이라는 것만 정해 주었습니다.</p>
+<p>보고서에 실린 그림을 여기에 다시 가져왔습니다.</p>
+<p><img alt="문항끼리의 상관계수와 요인분석이 찾은 묶음" src="../_images/fig1_groups.png" /></p>
+<p><strong>보고서 그림 다시 보기.</strong> 왼쪽은 문항 50개끼리의 상관계수(칸이 진할수록 두 문항이 함께 움직인다), 오른쪽은 탐색적 요인분석(5요인, 베리맥스 회전)이 찾은 다섯 묶음에 든 문항 수.</p>
+<p>왼쪽 패널은 요인분석에 들어간 재료이고, 오른쪽 패널은 요인분석이 내놓은 결과입니다. 왼쪽 패널은 그림 4-2의 오른쪽 패널과 같은 상관계수입니다. 요인분석은 이 상관계수들을 받아 계산합니다. 다만 그림처럼 문항을 성격별로 모아 놓은 순서와 성격의 이름은 받지 않았습니다. 오른쪽 패널에서 하나의 행은 요인분석이 찾은 한 묶음이고, 하나의 열은 같은 성격의 문항 10개입니다. 칸의 숫자는 그 묶음에 든 그 성격의 문항 수입니다. 요인분석이 이 상관계수들로 묶음을 어떻게 찾는지는 다음 소절에서 봅니다.</p>
+<p>묶음 1에는 외향성 문항 10개가 모두 들었고, 다른 성격의 문항은 하나도 들지 않았습니다. 묶음 2에는 신경성 문항 10개가 들었고, 나머지 세 묶음에도 같은 성격의 문항이 10개씩 들었습니다. 어느 문항이 어느 성격인지 알려 주지 않았는데도, 요인분석이 찾은 다섯 묶음이 검사를 만든 사람이 정한 다섯 성격과 꼭 맞은 것입니다. 보고서 요약 둘째 줄의 “50문항 모두 자기 성격의 묶음에 든다”가 이 표입니다.</p>
+<p>묶음에 이름을 붙이는 것은 요인분석이 아닙니다. 요인분석이 내놓는 묶음에는 순서도 이름도 없습니다. 보고서가 “묶음 1 ~ 5”라고만 적은 것도 그래서입니다. 묶음 1에 든 문항들을 읽어 보고 “외향성”이라는 이름을 붙이는 것은 사람이 하는 해석입니다. 표에서 묶음을 성격 순서에 맞춰 늘어놓은 것도 보기 쉽게 하려고 한 일입니다.</p>
+</section>
+<section id="id5">
+<h2>요인과 적재값<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>요인분석은 묶음마다 그 뒤에 공통 원인이 하나씩 있다고 봅니다. 여러 문항을 함께 움직이게 하는 보이지 않는 공통 원인을 <strong>요인</strong>(factor)이라고 부릅니다. 묶음이 다섯이니 요인도 다섯입니다. 2절에서는 외향성처럼 직접 관측할 수 없는 개념을 구성개념이라고 불렀습니다. 구성개념은 설문을 만든 사람이 미리 정해 둔 것이고, 요인은 응답자들의 답에서 계산으로 찾아낸 것입니다. 앞에서 본 것은 찾아낸 요인 다섯 개가 정해 둔 구성개념 다섯 개와 맞았다는 것입니다. 그림 4-3은 외향성 요인 하나와 문항 세 개의 관계를 그린 것입니다.</p>
+<p><img alt="요인과 문항" src="../_images/fig_m4_2_factor.svg" /></p>
+<p><strong>그림 4-3.</strong> 보이지 않는 외향성 요인 하나가 문항 세 개의 답을 함께 움직인다.</p>
+<p>그림 왼쪽의 외향성은 직접 관측할 수 없습니다. 우리가 가진 것은 오른쪽의 문항 응답뿐입니다. 외향성이 높은 사람은 세 문항 모두에 외향적이라고 답하므로, 세 문항이 함께 움직입니다. 하지만 문항의 답이 외향성만으로 정해지지는 않습니다. 문장을 어떻게 받아들였는지, 그 문항에만 해당하는 사정(모임에 갈 일이 별로 없다든가)도 들어 있습니다. 그림의 “문항마다의 몫”이 그것입니다. 앞 절에서 문항이 많을수록 서로 상쇄된다고 한 몫이 이것입니다.</p>
+<p>문항이 요인과 얼마나 강하게 함께 움직이는지를 나타내는 숫자를 <strong>요인 적재값</strong>(factor loading)이라고 부릅니다. 적재값은 문항과 요인 사이의 상관계수처럼 보면 됩니다. 0이면 그 요인과 따로 움직이고, 1에 가까울수록 함께 움직이며, 음수이면 거꾸로 움직입니다. 1에 가까운 문항은 답이 거의 그 요인만으로 정해집니다. 그림 4-3에서 E7(“나는 모임에서 여러 사람과 이야기한다”)의 적재값은 0.75로 E1의 0.67보다 큽니다. E7의 답이 E1의 답보다 외향성을 조금 더 잘 보여 준다는 뜻입니다.</p>
+<p>이제 요인분석이 한 일을 처음부터 끝까지 말할 수 있습니다. 네 걸음입니다.</p>
+<ol class="arabic simple">
+<li><p><strong>상관계수를 구한다.</strong> 응답자들의 답에서 문항 50개끼리의 상관계수를 구합니다. 이 상관계수가 요인분석의 재료입니다.</p></li>
+<li><p><strong>요인과 적재값을 계산한다.</strong> 그 상관계수들을 가장 잘 설명하는 요인 다섯 개를 찾습니다. 그러면 문항마다 다섯 요인 각각에 대한 적재값이 나옵니다. 이때 문항마다 적재값이 한 요인에서만 크고 나머지 요인에서는 0에 가까워지도록 정리하는 계산을 함께 합니다. 이 계산을 회전이라고 부릅니다. E7이라면 요인 1에 대한 적재값이 0.75이고, 나머지 네 요인에 대한 적재값은 0에 가깝습니다.</p></li>
+<li><p><strong>문항의 묶음을 정한다.</strong> 문항마다 다섯 적재값 가운데 크기가 가장 큰 것을 찾아, 그 요인을 그 문항의 묶음으로 삼습니다. 크기는 부호를 뗀 값입니다. E7은 묶음 1에 듭니다.</p></li>
+<li><p><strong>묶음에 든 문항을 센다.</strong> 묶음마다 어느 성격의 문항이 몇 개 들었는지를 셉니다. 이것이 보고서 그림의 오른쪽 패널입니다.</p></li>
+</ol>
+<p>그림 4-4는 이 네 걸음을 문항 E7을 따라가며 그린 것입니다.</p>
+<p><img alt="요인분석이 한 일" src="../_images/fig_m4_3_steps.svg" /></p>
+<p><strong>그림 4-4.</strong> 요인분석이 한 일. 문항 E7은 적재값 다섯 개 가운데 요인 1의 0.75가 가장 커서 묶음 1에 든다.</p>
+<p><a class="report-fig-link" href="../_static/report-figure-survey-measurement.png" target="_blank" rel="noopener">보고서의 그림</a> 주에 적힌 “자기 묶음의 적재값 0.31 ~ 0.79”는 50문항이 자기 묶음의 요인과 얼마나 강하게 함께 움직이는지를 말합니다. 가장 약한 문항이 0.31이고 가장 강한 문항이 0.79입니다.</p>
+</section>
+<section id="id6">
+<h2>요인분석 결과를 더 자세히 볼 때<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>여기까지가 요인분석의 큰 그림입니다. 이 소절은 논문이나 AI의 분석 결과에서 요인분석 결과표를 직접 봐야 할 때 찾아보는 자리입니다. 처음에는 건너뛰어도 됩니다.</p>
+<section id="id7">
+<h3>문항마다의 적재값<a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>요인분석은 적재값을 모든 문항과 모든 요인의 짝마다 하나씩 계산합니다. 문항 50개, 요인 5개이니 숫자가 250개입니다. 예를 들어 E7의 적재값은 다섯 요인 차례로 0.75, −0.09, 0.13, 0.04, 0.03입니다. 논문이나 AI의 분석 결과에는 대개 이 숫자들이 표로 나옵니다. 어떤 요인에 대해 어떤 문항의 적재값이 0에서 멀면, 그 문항이 그 요인에 적재됐다(load on)고 말합니다. 양수든 음수든 크기가 크면 됩니다. 표 4-3은 250개 가운데 여덟 문항의 것입니다.</p>
+<p>앞에서 문항마다 적재값의 크기가 가장 큰 요인을 그 문항의 묶음으로 삼았습니다. 그 요인을 그 문항의 자기 요인이라고 부르겠습니다. 외향성 문항 10개의 자기 요인은 모두 요인 1이고, 신경성 문항 10개의 자기 요인은 모두 요인 2입니다.</p>
+<p><strong>표 4-3.</strong> 문항 여덟 개의 요인 적재값</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>문항</p></th>
+<th class="head"><p>요인 1</p></th>
+<th class="head"><p>요인 2</p></th>
+<th class="head"><p>요인 3</p></th>
+<th class="head"><p>요인 4</p></th>
+<th class="head"><p>요인 5</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>E1 “나는 모임의 분위기를 띄우는 사람이다”</p></td>
+<td><p><strong>0.67</strong></p></td>
+<td><p>−0.04</p></td>
+<td><p>0.05</p></td>
+<td><p>0.00</p></td>
+<td><p>0.05</p></td>
+</tr>
+<tr class="row-odd"><td><p>E7 “나는 모임에서 여러 사람과 이야기한다”</p></td>
+<td><p><strong>0.75</strong></p></td>
+<td><p>−0.09</p></td>
+<td><p>0.13</p></td>
+<td><p>0.04</p></td>
+<td><p>0.03</p></td>
+</tr>
+<tr class="row-even"><td><p>N8 “나는 기분이 자주 오락가락한다”</p></td>
+<td><p>−0.05</p></td>
+<td><p><strong>0.76</strong></p></td>
+<td><p>−0.05</p></td>
+<td><p>−0.14</p></td>
+<td><p>−0.01</p></td>
+</tr>
+<tr class="row-odd"><td><p>N4 “나는 기분이 가라앉는 일이 드물다”(역)</p></td>
+<td><p>−0.15</p></td>
+<td><p><strong>0.31</strong></p></td>
+<td><p>0.04</p></td>
+<td><p>−0.09</p></td>
+<td><p>0.05</p></td>
+</tr>
+<tr class="row-even"><td><p>A4 “나는 다른 사람의 감정에 공감한다”</p></td>
+<td><p>0.06</p></td>
+<td><p>0.03</p></td>
+<td><p><strong>0.79</strong></p></td>
+<td><p>0.04</p></td>
+<td><p>0.01</p></td>
+</tr>
+<tr class="row-odd"><td><p>A3 “나는 사람들을 모욕한다”(역)</p></td>
+<td><p>−0.07</p></td>
+<td><p>−0.27</p></td>
+<td><p><strong>0.39</strong></p></td>
+<td><p>0.19</p></td>
+<td><p>−0.08</p></td>
+</tr>
+<tr class="row-even"><td><p>C4 “나는 일을 엉망으로 만든다”(역)</p></td>
+<td><p>0.08</p></td>
+<td><p>−0.37</p></td>
+<td><p>0.03</p></td>
+<td><p><strong>0.55</strong></p></td>
+<td><p>0.00</p></td>
+</tr>
+<tr class="row-odd"><td><p>O9 “나는 이것저것 곰곰이 생각한다”</p></td>
+<td><p>−0.14</p></td>
+<td><p>0.15</p></td>
+<td><p>0.19</p></td>
+<td><p>0.03</p></td>
+<td><p><strong>0.33</strong></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>주: 50문항 모두 답한 19,718명, 탐색적 요인분석(5요인, 베리맥스 회전). 역문항은 뒤집은 답으로 계산했다. 굵은 숫자가 자기 요인(그 문항의 적재값의 크기가 가장 큰 요인)의 적재값이다.</p>
+<p>표의 문항은 세 가지 모습으로 나뉩니다.</p>
+<ul class="simple">
+<li><p><strong>한 요인에만 크게 적재된 문항.</strong> E7은 요인 1에만 0.75로 크게 적재되고 나머지 네 요인에는 0에 가깝습니다. N8은 요인 2에만, A4는 요인 3에만 그렇습니다. 세 요인은 차례로 외향성, 신경성, 친화성 문항들의 자기 요인입니다. 한 가지만 측정하는, 깨끗한 문항입니다.</p></li>
+<li><p><strong>자기 요인에도 약하게 적재된 문항.</strong> N4와 O9는 자기 요인의 적재값이 0.31과 0.33이고, A3도 0.39입니다. 흔히 적재값 0.4를 문항이 요인에 제대로 적재됐는지 가르는 기준으로 씁니다. 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>의 0.7처럼 관행입니다. 이 데이터에서 0.4에 못 미치는 문항은 다섯 개인데, 다섯 문항도 같은 성격의 다른 문항들과 같은 요인에 가장 크게 적재됐습니다. <a class="report-fig-link" href="../_static/report-figure-survey-measurement.png" target="_blank" rel="noopener">보고서의 그림</a> 주에 적힌 “자기 묶음의 적재값 0.31 ~ 0.79”에서 가장 낮은 0.31이 N4입니다.</p></li>
+<li><p><strong>두 요인에 함께 적재된 문항.</strong> C4(“나는 일을 엉망으로 만든다”, 역문항)는 자기 요인인 요인 4(성실성)에 0.55로 적재되면서, 요인 2(신경성)에도 −0.37로 꽤 적재됩니다. 일을 엉망으로 만든다고 답하는 사람이 성실성이 낮은 쪽으로도, 신경성이 높은 쪽으로도 기운다는 뜻입니다. 이처럼 한 문항이 두 요인에 함께 적재되는 것을 <strong>교차 적재</strong>(cross-loading)라고 부릅니다. C4는 50문항 가운데 자기 요인이 아닌 요인의 적재값이 크기로 가장 큰 문항입니다. 교차 적재가 큰 문항은 두 가지를 섞어 측정하므로, 척도를 새로 만들 때는 빼는 경우가 많습니다.</p></li>
+</ul>
+</section>
+<section id="id8">
+<h3>몇 개로 묶을까 — 고유값과 꺾이는 곳<a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>앞에서 말했듯이 보고서는 요인을 다섯 개로 정해 놓고 분석했습니다. 이 검사가 다섯 성격을 측정하려고 만든 것이니 자연스럽습니다. 그런데 자기 설문을 처음 분석할 때는 요인이 몇 개인지 모르는 경우가 많습니다.</p>
+<p>먼저 알아 둘 것이 있습니다. 요인의 수는 데이터가 하나로 정해 주지 않습니다. 문항이 50개이면 요인은 이론상 1개부터 50개까지 몇 개로든 뽑을 수 있습니다. 요인을 적게 뽑으면 결과는 간단하지만 문항들의 답을 덜 설명합니다. 많이 뽑으면 더 설명하지만, 묶음이 잘게 쪼개져 뜻을 붙이기 어렵습니다. 그래서 요인을 몇 개로 할지는 계산이 내놓는 답이 아니라 분석하는 사람의 선택입니다.</p>
+<p>그 선택을 도우려고 먼저 보는 숫자가 <strong>고유값</strong>(eigenvalue)입니다. 요인마다 고유값이 하나씩 있는데, 그 요인이 문항들의 답이 흩어진 것을 얼마나 많이 설명하는지를 알려 줍니다. 많이 설명하는 요인까지만 남기자는 것이 고유값을 쓰는 까닭입니다.</p>
+<p>그림 4-5는 이 데이터의 고유값을 큰 순서대로 15개 늘어놓은 것입니다.</p>
+<p><img alt="고유값" src="../_images/fig_m4_4_scree.png" /></p>
+<p><strong>그림 4-5.</strong> 50문항의 고유값(큰 순서대로 15개). 고유값을 모두 더하면 문항 수 50이 된다.</p>
+<p>그림의 맨 왼쪽 점은 가장 많이 설명하는 요인이고, 그 고유값은 8.05입니다. 이 숫자는 이렇게 이해하면 됩니다. 문항 50개는 저마다 답이 흩어져 있습니다. 그 흩어짐을 문항 하나에 1씩 치면 모두 합쳐 50입니다. 이 요인 하나가 그 50 가운데 8.05를 설명합니다. 문항 하나의 몫이 1이니, 이 요인은 문항 8개 몫을 혼자 설명하는 셈입니다. 고유값은 이렇게 요인 하나가 설명하는 양을 “문항 몇 개 몫”으로 나타낸 숫자입니다. 그래서 고유값을 모두 더하면 문항 수 50이 됩니다.</p>
+<p>둘째부터 다섯째 요인의 고유값은 4.62, 3.75, 3.55, 2.76으로, 저마다 문항 서너 개 몫을 설명합니다. 여섯째부터는 1.57, 1.33, 1.05, …로 뚝 떨어져 완만해집니다. 이런 그림을 <strong>스크리 그림</strong>(scree plot)이라고 부릅니다. 스크리는 산비탈 아래에 무너져 쌓인 돌무더기를 가리키는 말입니다. 그림의 모양이 가파른 비탈 뒤에 완만한 돌무더기가 이어지는 모습이라 붙은 이름입니다.</p>
+<p>요인 수를 정하는 흔한 방법은 둘입니다.</p>
+<ul class="simple">
+<li><p><strong>고유값이 1을 넘는 요인만 남긴다.</strong> 최소한 문항 하나 몫보다는 더 많이 설명하는 요인만 쓰겠다는 생각입니다. 이 데이터에서는 고유값이 1을 넘는 요인이 8개입니다. 이 기준으로는 요인을 8개로 합니다.</p></li>
+<li><p><strong>그래프가 꺾이는 곳까지 남긴다.</strong> 가파른 비탈이 끝나고 돌무더기가 시작되는 곳 앞까지만 의미 있는 요인으로 봅니다. 이 데이터에서는 다섯째 요인 뒤에서 꺾입니다. 이 기준으로는 요인을 5개로 합니다.</p></li>
+</ul>
+<p>두 방법의 답이 8과 5로 다릅니다. 이런 일은 흔합니다. 고유값 1의 기준은 문항이 많을 때 요인을 너무 많이 남기는 경향이 있다고 흔히 말합니다. 결국 요인 수는 숫자 하나가 정해 주지 않습니다. 꺾이는 곳을 보고, 요인마다 적재된 문항을 읽어 보아 뜻이 통하는 묶음인지도 확인해서 정합니다. 이 데이터에서는 요인을 다섯 개로 했을 때 요인마다 같은 성격의 문항 10개가 적재됐습니다. 요인마다 무엇을 측정하는지가 분명합니다.</p>
+<blockquote>
+<div><p><strong>참고:</strong>
+그림 4-5의 고유값은 요인분석이 아니라 주성분분석(principal component analysis)에서 나온 숫자입니다. 정확히는 문항 50개끼리의 상관계수를 모은 표(상관행렬)의 고유값입니다. 주성분분석은 문항들의 답을 섞어, 답이 흩어진 것을 가장 많이 설명하는 점수(주성분)를 차례로 만드는 계산입니다. 고유값은 주성분 하나가 설명하는 양입니다.</p>
+<p>주성분분석은 요인분석과 닮았지만 설명하려는 것이 다릅니다. 주성분분석은 문항마다의 몫까지 포함해 답이 흩어진 것 전부를 설명하려 하고, 요인분석은 문항들이 함께 움직이는 몫만 설명하려 합니다. 그래서 그림의 가로축은 엄밀히는 요인의 번호가 아니라 주성분의 번호입니다. 그래도 요인 수를 가늠할 때는 흔히 이 고유값을 씁니다.</p>
+</div></blockquote>
+</section>
+<section id="id9">
+<h3>보고서에서 만날 다른 이름들<a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>설문 연구의 보고서에는 낯선 이름들이 자주 나옵니다. 베리맥스 회전은 이 장의 보고서에도 나온 말이고, 나머지는 이 장의 보고서에 없는 이름들입니다. 모두 이 절의 생각 위에 있으므로, 이름과 자리만 알아 두면 보고서를 이해할 수 있습니다.</p>
+<ul class="simple">
+<li><p><strong>베리맥스</strong>(varimax) 회전: 앞의 네 걸음에서 말한 회전의 한 방법입니다. 요인분석이 처음 내놓는 적재값은 한 문항이 여러 요인에 조금씩 걸쳐 있어 알아보기 어렵습니다. 회전은 요인들이 함께 설명하는 정도는 그대로 두고, 문항마다 적재값이 한 요인에서만 크고 나머지 요인에서는 0에 가까워지도록 적재값을 다시 정리하는 계산입니다. 베리맥스는 그 가운데 가장 흔한 방법입니다. 이 데이터에서 회전하지 않은 적재값으로 묶음을 정하면 첫째 묶음에 문항 21개가 들어갑니다. 회전한 뒤에야 묶음마다 10개씩 갈립니다.</p></li>
+<li><p><strong>KMO</strong>(Kaiser-Meyer-Olkin)와 <strong>바틀렛 검정</strong>(Bartlett’s test): 요인분석을 하기 전에, 문항들이 요인분석을 할 만큼 서로 함께 움직이는지를 점검하는 숫자입니다. 문항들이 서로 거의 관계없이 따로 움직이면 묶을 것이 없기 때문입니다. KMO는 0과 1 사이이고, 클수록 요인분석에 알맞다는 뜻입니다. 바틀렛 검정은 “문항들이 서로 아무 관계도 없다”는 가설을 검정합니다. <span class="math notranslate nohighlight">\(p\)</span>값이 작으면 요인분석을 해 볼 만하다는 뜻입니다.</p></li>
+<li><p><strong>확인적 요인분석</strong>(confirmatory factor analysis): 탐색적 요인분석이 묶음을 데이터에서 찾는다면, 확인적 요인분석은 “E1 ~ E10은 외향성, N1 ~ N10은 신경성”처럼 묶음을 미리 정해 놓고 데이터가 그 묶음과 잘 맞는지 확인합니다. 앞 절의 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>와 같은 방향의 물음을 더 엄밀하게 묻는 셈입니다. 이 장의 검사처럼 어느 문항이 어느 묶음인지 이미 정해진 척도라면 확인적 요인분석이 더 알맞은 도구입니다. 그래도 이 장은 탐색적 요인분석을 썼습니다. 묶음을 알려 주지 않았는데도 정해 둔 묶음이 나온다는 것이 더 강한 증거이기 때문입니다. 설문을 직접 만들거나 다른 나라의 척도를 옮겨 쓸 때는 묶음이 생각대로 나올지 모르는 채로 시작하므로, 여러분이 먼저 쓰게 될 도구이기도 합니다. 결과에는 묶음이 데이터와 얼마나 잘 맞는지를 나타내는 적합도 지수(CFI, TLI, RMSEA 같은 이름)가 붙습니다.</p></li>
+<li><p><strong>구조방정식 모형</strong>(structural equation model, SEM): 확인적 요인분석으로 구성개념을 측정하고, 그 구성개념끼리의 관계(직무 만족이 이직 의도에 미치는 영향 같은)를 회귀식처럼 한꺼번에 추정하는 모형입니다. 경영학 설문 연구에서 가장 많이 쓰이는 모형이고, 그 변형인 PLS-SEM도 자주 보입니다. 측정 부분의 결과에는 이 장에서 본 적재값과 신뢰도가 그대로 나옵니다. 여기에 숫자 둘이 더 붙는 경우가 많습니다. 개념 신뢰도(CR)는 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>처럼 문항들이 일관되게 측정하는 정도를 나타냅니다. 평균분산추출(AVE)은 문항들의 답이 흩어진 정도 가운데 그 구성개념이 평균으로 얼마를 설명하는지를 나타냅니다.</p></li>
+</ul>
+<p>이 책은 이 모형들을 직접 다루지 않습니다. 보고서에서 만나면, 측정 부분은 이 장의 적재값과 신뢰도로, 구성개념끼리의 관계는 회귀분석의 계수로 해석하면 됩니다.</p>
+<p>💡 <strong>팁:</strong> 자기 설문의 문항이 몇 개의 묶음으로 나뉘는지 보고 싶다면 AI에게 이렇게 요청해 보세요. “역문항의 답을 뒤집은 리커트 문항으로 탐색적 요인분석을 해 줘. 먼저 KMO와 바틀렛 검정, 고유값과 스크리 그림을 보여 주고, 요인 수는 스크리 그림과 문항의 뜻을 함께 보고 제안해 줘. 회전은 베리맥스로 하고, 적재값 표에서 0.4 미만인 문항과 두 요인에 0.3 이상 적재되는 교차 적재 문항을 표시해 줘.” 요인 수는 AI의 제안을 그대로 받지 말고, 요인마다 적재된 문항을 직접 읽어 보고 뜻이 통하는지 확인합니다.</p>
+<blockquote>
+<div><p><strong>요약 — 이 절의 물음과 답</strong></p>
+<ul class="simple">
+<li><p><strong>요인분석은 무엇을 하나?</strong> 함께 움직이는 문항끼리 묶고, 그 묶음 뒤에 있는 보이지 않는 공통 원인(요인)을 찾는다. 과목 표시를 지운 시험지에서 같은 학생들이 함께 맞히는 문제끼리 묶으면 문제가 과목별로 나뉘는 것과 같다.</p></li>
+<li><p><strong>이 데이터에서는 무엇이 나왔나?</strong> 같은 성격의 문항끼리는 상관계수가 평균 0.35로 함께 움직이고, 다른 성격의 문항끼리는 평균 0.01로 따로 움직인다. 요인분석은 어느 문항이 어느 성격인지 모르는 채로 다섯 묶음을 찾았다. 묶음마다 같은 성격의 문항 10개가 빠짐없이 들었다. 묶음에 이름을 붙이는 것은 사람이다.</p></li>
+<li><p><strong>요인과 적재값은 무엇인가?</strong> 요인은 묶음 뒤에 있는 보이지 않는 공통 원인이다. 적재값은 문항이 요인과 얼마나 강하게 함께 움직이는지를 나타내는 숫자다. 0이면 따로 움직이고 1에 가까울수록 함께 움직인다. 문항별 적재값을 보는 법과 요인 수를 정하는 법은 “요인분석 결과를 더 자세히 볼 때”에 있다.</p></li>
+</ul>
+</div></blockquote>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./survey-measurement"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="section-m3.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">3. 함께 움직이는가 — 크론바흐 <span class="math notranslate nohighlight">\(\alpha\)</span>와 문항 수</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="section-m5.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">5. 관계가 약하게도, 강하게도 보인다 — 감쇠와 공통방법편향</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">과목 표시를 지운 시험지 — 함께 맞히는 문제끼리 묶기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">50문항에서도 같은 무늬가 보인다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">요인분석이 찾은 다섯 묶음 — 보고서의 그림 보기</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">요인과 적재값</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">요인분석 결과를 더 자세히 볼 때</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">문항마다의 적재값</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">몇 개로 묶을까 — 고유값과 꺾이는 곳</a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">보고서에서 만날 다른 이름들</a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/book5/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

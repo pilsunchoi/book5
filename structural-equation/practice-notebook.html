@@ -1,0 +1,885 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="직접 해 보기 2 — R 코드로 따라 해 보기" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book5/structural-equation/practice-notebook.html" />
+<meta property="og:site_name" content="AI 데이터 분석" />
+<meta property="og:description" content="AI가 내놓은 결과만 보고 그것이 어떻게 나왔는지 모르면, 그 결과를 믿을 근거도 없다. AI도 실수를 하므로 결과는 점검해야 하고, 점검하려면 결과를 만든 코드를 읽을 줄 알아야 한다. 이 장은 다른 장과 달리 파이썬이 아니라 R 로 한다. R은 통계 분석을 위해 만들어진 프로그..." />
+<meta name="description" content="AI가 내놓은 결과만 보고 그것이 어떻게 나왔는지 모르면, 그 결과를 믿을 근거도 없다. AI도 실수를 하므로 결과는 점검해야 하고, 점검하려면 결과를 만든 코드를 읽을 줄 알아야 한다. 이 장은 다른 장과 달리 파이썬이 아니라 R 로 한다. R은 통계 분석을 위해 만들어진 프로그..." />
+
+    <title>직접 해 보기 2 — R 코드로 따라 해 보기 &#8212; AI 데이터 분석</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bf8bf65b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'structural-equation/practice-notebook';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="prev" title="직접 해 보기 1 — 프롬프트로 내 보고서 받기" href="practice-prompt.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="AI 데이터 분석"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="AI 데이터 분석"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simple-regression/index.html">단순회귀분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a2.html">2. 직선은 어떻게 정해지나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a3.html">3. 이 기울기를 믿어도 되나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a4.html">4. 얼마나 설명하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a5.html">5. 로그로 읽는 가격</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../multiple-regression/index.html">다중회귀분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b2.html">2. 다른 조건이 같다면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b3.html">3. 숫자가 아닌 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b4.html">4. 효과가 집단마다 다를 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b5.html">5. 직선으로 부족할 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../health-survey/index.html">횡단면 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h2.html">2. 표본이 모집단을 닮게</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h3.html">3. 다른 조건이 같다면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h4.html">4. 회귀식 밖에 남은 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h5.html">5. 약 먹고 잰 혈압</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h6.html">6. 횡단면이 말해 주지 않는 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../panel-data/index.html">패널 데이터 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p2.html">2. 단체 사진과 사진첩</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p3.html">3. 어제의 나와 비교하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p4.html">4. 두 가지 차이를 섞기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p5.html">5. 무엇을 고르나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-notebook.html">직접 해 보기 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-r-notebook.html">직접 해 보기 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal-inference/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c2.html">2. 같은 사람의 두 가지 미래</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c3.html">3. 엉뚱한 비교 상대</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c4.html">4. 조건을 맞추면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c5.html">5. 넣으면 안 되는 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c6.html">6. 실험이 없을 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../difference-in-differences/index.html">이중차분</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d2.html">2. 변화로 비교하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d3.html">3. 나란히 움직였을까</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d4.html">4. 정답이 있는 예</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survey-measurement/index.html">설문으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m2.html">2. 문항 여러 개로 개념 하나를</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m3.html">3. 함께 움직이는가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m4.html">4. 알려 주지 않아도 성격별로 묶이나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m5.html">5. 관계가 약하게도, 강하게도 보인다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../machine-learning/index.html">머신러닝</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l2.html">2. 설명하기와 맞히기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l3.html">3. 외운 것과 배운 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l4.html">4. 알맞은 유연함</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l5.html">5. 점수를 믿어도 되나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l6.html">6. 머신러닝의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../logistic-regression/index.html">로지스틱 회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g2.html">2. 0과 1을 회귀하면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g3.html">3. S자 곡선</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g4.html">4. 계수를 어떻게 읽나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g5.html">5. 가장 그럴듯한 계수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g6.html">6. 30%라고 한 날 열에 셋</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">구조방정식 모형</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="section-s1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-s2.html">2. 그림으로 읽는 회귀식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-s3.html">3. 보이지 않는 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-s4.html">4. 구조방정식 모형의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book5" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/structural-equation/practice-notebook.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>직접 해 보기 2 — R 코드로 따라 해 보기</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0. R을 처음 쓴다면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 데이터 읽기와 척도 점수</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 보고서의 표 — 문항 하나, 척도 점수, 구조방정식 모형</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3. 회귀분석은 가장 작은 구조방정식 모형</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">4. 곱셈 길, 신뢰도로 되돌리기, 흔들림</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">5. 간접 효과와 부트스트랩 — 일자리 제공 프로그램</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">6. 적합도와 그림을 고치면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">7. 똑같이 맞는 다른 그림</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">정리</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="r">
+<h1>직접 해 보기 2 — R 코드로 따라 해 보기<a class="headerlink" href="#r" title="Link to this heading">#</a></h1>
+<p>AI가 내놓은 결과만 보고 그것이 어떻게 나왔는지 모르면, 그 결과를 믿을 근거도 없다. AI도 실수를 하므로 결과는 점검해야 하고, 점검하려면 결과를 만든 코드를 읽을 줄 알아야 한다.</p>
+<p>이 장은 다른 장과 달리 파이썬이 아니라 <strong>R</strong>로 한다. R은 통계 분석을 위해 만들어진 프로그래밍 언어이고, 구조방정식 모형은 R의 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code> 패키지로 추정하는 일이 많다. 이 노트북은 이 장에서 본 숫자를 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>으로 직접 만들어 본다.</p>
+<ol class="arabic simple" start="0">
+<li><p>R을 처음 쓴다면</p></li>
+<li><p>데이터 읽기와 척도 점수</p></li>
+<li><p>보고서의 표 — 문항 하나, 척도 점수, 구조방정식 모형(1절)</p></li>
+<li><p>회귀분석은 가장 작은 구조방정식 모형(2절)</p></li>
+<li><p>곱셈 길, 신뢰도로 되돌리기, 흔들림(3절)</p></li>
+<li><p>간접 효과와 부트스트랩 — 일자리 제공 프로그램(4절)</p></li>
+<li><p>적합도와 그림을 고치면(5절)</p></li>
+<li><p>똑같이 맞는 다른 그림(6절)</p></li>
+</ol>
+<section id="id1">
+<h2>0. R을 처음 쓴다면<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
+<p><strong>Colab에서 열기.</strong> 이 노트북을 Colab에서 열면 R이 이미 설치돼 있다. 메뉴의 “런타임 → 런타임 유형 변경”에서 런타임 유형이 R인지 확인한다(이 노트북은 R 노트북으로 저장돼 있어 대개 R로 열린다).</p>
+<p><strong>내 컴퓨터에서 열기.</strong> R을 설치하고(cran.r-project.org), 노트북을 쓰려면 Jupyter에 R 커널(<code class="docutils literal notranslate"><span class="pre">IRkernel</span></code>)을 등록한다. RStudio를 쓴다면 이 노트북과 같은 코드를 담은 <code class="docutils literal notranslate"><span class="pre">r-notebook.R</span></code> 파일을 열어 한 줄씩 실행해도 된다.</p>
+<p><strong>패키지 설치.</strong> <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>은 R에 기본으로 들어 있지 않다. <code class="docutils literal notranslate"><span class="pre">install.packages()</span></code>로 한 번 설치하고, <code class="docutils literal notranslate"><span class="pre">library()</span></code>로 불러온다. Colab은 세션이 끝나면 설치한 패키지가 지워지므로 열 때마다 설치 셀을 다시 실행한다(1 ~ 2분 걸릴 수 있다). 내 컴퓨터에서는 처음 한 번만 설치하면 된다. 아래 코드는 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>이 없을 때만 설치한다.</p>
+<p>R 문법 몇 가지만 미리 보자. <code class="docutils literal notranslate"><span class="pre">&lt;-</span></code>는 오른쪽 값을 왼쪽 이름에 넣는다(파이썬의 <code class="docutils literal notranslate"><span class="pre">=</span></code>). <code class="docutils literal notranslate"><span class="pre">c(1,</span> <span class="pre">2,</span> <span class="pre">3)</span></code>은 값 여러 개를 하나로 묶는다. <code class="docutils literal notranslate"><span class="pre">d$age</span></code>는 데이터 <code class="docutils literal notranslate"><span class="pre">d</span></code>의 <code class="docutils literal notranslate"><span class="pre">age</span></code> 열이다. <code class="docutils literal notranslate"><span class="pre">#</span></code> 뒤는 주석이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="o">!</span><span class="nf">requireNamespace</span><span class="p">(</span><span class="s">"lavaan"</span><span class="p">,</span><span class="w"> </span><span class="n">quietly</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">))</span><span class="w"> </span><span class="nf">install.packages</span><span class="p">(</span><span class="s">"lavaan"</span><span class="p">)</span><span class="w">   </span><span class="c1"># 없을 때만 설치</span>
+<span class="nf">library</span><span class="p">(</span><span class="n">lavaan</span><span class="p">)</span><span class="w">                                                              </span><span class="c1"># 불러오기</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id2">
+<h2>1. 데이터 읽기와 척도 점수<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>데이터는 설문으로 측정하기 장과 같은 성격 검사 원데이터다(Open Psychometrics Project, 2012년 무렵 수집). 재배포를 허락하는 이용 조건이 없어 원 사이트에서 바로 읽는다(인터넷에 연결돼 있어야 한다). 같은 폴더에 <code class="docutils literal notranslate"><span class="pre">data.csv</span></code>가 있으면 그 파일을 먼저 읽는다. 사이트에 접속되지 않으면 브라우저로 BIG5.zip을 받아 풀고, 그 안의 <code class="docutils literal notranslate"><span class="pre">data.csv</span></code>를 이 노트북과 같은 폴더에 둔 뒤 다시 실행한다.</p>
+<p><code class="docutils literal notranslate"><span class="pre">download.file()</span></code>로 압축 파일을 받고, <code class="docutils literal notranslate"><span class="pre">unzip()</span></code>으로 풀고, <code class="docutils literal notranslate"><span class="pre">read.delim()</span></code>으로 읽는다. <code class="docutils literal notranslate"><span class="pre">read.delim()</span></code>은 탭으로 나뉜 파일을 읽는다(<code class="docutils literal notranslate"><span class="pre">data.csv</span></code>는 이름과 달리 탭으로 나뉘어 있다).</p>
+<p>그다음은 설문으로 측정하기 장에서 한 그대로다. 답하지 않은 문항(0)이 있는 사람을 빼고, 역문항의 답을 6에서 빼서 뒤집고, 문항 10개의 평균으로 척도 점수를 만든다. <code class="docutils literal notranslate"><span class="pre">apply(d[items]</span> <span class="pre">&gt;</span> <span class="pre">0,</span> <span class="pre">1,</span> <span class="pre">all)</span></code>은 행마다(1) 50문항이 모두 0보다 큰지 본다. <code class="docutils literal notranslate"><span class="pre">rowMeans()</span></code>는 행마다의 평균이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="kr">if</span><span class="w"> </span><span class="p">(</span><span class="nf">file.exists</span><span class="p">(</span><span class="s">"data.csv"</span><span class="p">))</span><span class="w"> </span><span class="p">{</span><span class="w">                                   </span><span class="c1"># 직접 받아 푼 파일이 있으면 그것을</span>
+<span class="w">  </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read.delim</span><span class="p">(</span><span class="s">"data.csv"</span><span class="p">)</span>
+<span class="p">}</span><span class="w"> </span><span class="kr">else</span><span class="w"> </span><span class="p">{</span><span class="w">                                                         </span><span class="c1"># 없으면 원 사이트에서 바로</span>
+<span class="w">  </span><span class="n">zip</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">tempfile</span><span class="p">(</span><span class="n">fileext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">".zip"</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">download.file</span><span class="p">(</span><span class="s">"https://openpsychometrics.org/_rawdata/BIG5.zip"</span><span class="p">,</span><span class="w"> </span><span class="n">zip</span><span class="p">,</span><span class="w"> </span><span class="n">mode</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"wb"</span><span class="p">,</span>
+<span class="w">                </span><span class="n">headers</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"User-Agent"</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Mozilla/5.0"</span><span class="p">))</span>
+<span class="w">  </span><span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">read.delim</span><span class="p">(</span><span class="nf">unz</span><span class="p">(</span><span class="n">zip</span><span class="p">,</span><span class="w"> </span><span class="s">"BIG5/data.csv"</span><span class="p">))</span>
+<span class="p">}</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"응답자"</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="w"> </span><span class="s">"명\n"</span><span class="p">)</span>
+
+<span class="n">items</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="nf">rep</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="s">"E"</span><span class="p">,</span><span class="w"> </span><span class="s">"N"</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="s">"C"</span><span class="p">,</span><span class="w"> </span><span class="s">"O"</span><span class="p">),</span><span class="w"> </span><span class="n">each</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">10</span><span class="p">),</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">10</span><span class="p">)</span><span class="w">   </span><span class="c1"># E1, ..., O10</span>
+<span class="n">d</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="nf">apply</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">items</span><span class="p">]</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="p">,</span><span class="w"> </span><span class="n">all</span><span class="p">),</span><span class="w"> </span><span class="p">]</span><span class="w">                             </span><span class="c1"># 50문항 모두 답한 사람</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"50문항 모두 답한 사람"</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">),</span><span class="w"> </span><span class="s">"명\n"</span><span class="p">)</span>
+
+<span class="n">rev</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"E2"</span><span class="p">,</span><span class="w"> </span><span class="s">"E4"</span><span class="p">,</span><span class="w"> </span><span class="s">"E6"</span><span class="p">,</span><span class="w"> </span><span class="s">"E8"</span><span class="p">,</span><span class="w"> </span><span class="s">"E10"</span><span class="p">,</span><span class="w"> </span><span class="s">"N2"</span><span class="p">,</span><span class="w"> </span><span class="s">"N4"</span><span class="p">,</span><span class="w"> </span><span class="s">"A1"</span><span class="p">,</span><span class="w"> </span><span class="s">"A3"</span><span class="p">,</span><span class="w"> </span><span class="s">"A5"</span><span class="p">,</span><span class="w"> </span><span class="s">"A7"</span><span class="p">,</span>
+<span class="w">         </span><span class="s">"C2"</span><span class="p">,</span><span class="w"> </span><span class="s">"C4"</span><span class="p">,</span><span class="w"> </span><span class="s">"C6"</span><span class="p">,</span><span class="w"> </span><span class="s">"C8"</span><span class="p">,</span><span class="w"> </span><span class="s">"O2"</span><span class="p">,</span><span class="w"> </span><span class="s">"O4"</span><span class="p">,</span><span class="w"> </span><span class="s">"O6"</span><span class="p">)</span><span class="w">                 </span><span class="c1"># 역문항(채점 키)</span>
+<span class="n">d</span><span class="p">[</span><span class="n">rev</span><span class="p">]</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="m">6</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">rev</span><span class="p">]</span><span class="w">                                              </span><span class="c1"># 1 &lt;-&gt; 5로 뒤집기</span>
+
+<span class="n">E</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="s">"E"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">10</span><span class="p">)</span><span class="w">                                            </span><span class="c1"># 외향성 문항</span>
+<span class="n">A</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste0</span><span class="p">(</span><span class="s">"A"</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">10</span><span class="p">)</span><span class="w">                                            </span><span class="c1"># 친화성 문항</span>
+<span class="n">d</span><span class="o">$</span><span class="n">ext</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rowMeans</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">E</span><span class="p">])</span><span class="w">                                           </span><span class="c1"># 외향성 척도 점수</span>
+<span class="n">d</span><span class="o">$</span><span class="n">agr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rowMeans</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">A</span><span class="p">])</span><span class="w">                                           </span><span class="c1"># 친화성 척도 점수</span>
+<span class="nf">summary</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="s">"ext"</span><span class="p">,</span><span class="w"> </span><span class="s">"agr"</span><span class="p">)])</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id3">
+<h2>2. 보고서의 표 — 문항 하나, 척도 점수, 구조방정식 모형<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p><strong>회귀분석 둘.</strong> 표준화 계수는 두 변수를 표준편차 1로 맞춘 뒤의 기울기다. <code class="docutils literal notranslate"><span class="pre">scale()</span></code>로 변수를 표준화하고 <code class="docutils literal notranslate"><span class="pre">lm()</span></code>으로 회귀분석을 한다. <code class="docutils literal notranslate"><span class="pre">lm(y</span> <span class="pre">~</span> <span class="pre">x)</span></code>는 “x로 y를 설명하는 회귀식”이다. 단순회귀의 표준화 계수는 두 변수의 상관계수와 같다.</p>
+<p><strong>구조방정식 모형.</strong> <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>은 모형을 글로 적는다. 기호는 셋이다.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>기호</p></th>
+<th class="head"><p>뜻</p></th>
+<th class="head"><p>경로도</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">=~</span></code></p></td>
+<td><p>왼쪽 요인이 오른쪽 문항들에 드러난다(측정 모형)</p></td>
+<td><p>요인 → 문항 화살표</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">~</span></code></p></td>
+<td><p>왼쪽을 오른쪽으로 설명한다(회귀식)</p></td>
+<td><p>한 방향 화살표</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">~~</span></code></p></td>
+<td><p>둘이 함께 움직인다</p></td>
+<td><p>양방향 화살표</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Ext</span></code>와 <code class="docutils literal notranslate"><span class="pre">Agr</span></code>는 데이터에 없는 이름이다. <code class="docutils literal notranslate"><span class="pre">=~</span></code>의 왼쪽에 처음 나온 이름을 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>은 요인(동그라미)으로 알아듣는다. <code class="docutils literal notranslate"><span class="pre">sem()</span></code>이 모형을 추정하고(최대가능도), <code class="docutils literal notranslate"><span class="pre">standardizedSolution()</span></code>이 표준화한 결과를, <code class="docutils literal notranslate"><span class="pre">fitMeasures()</span></code>가 적합도 지수를 보여 준다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">std_slope</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                          </span><span class="c1"># 표준화 기울기와 표준오차</span>
+<span class="w">  </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">lm</span><span class="p">(</span><span class="nf">scale</span><span class="p">(</span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="nf">scale</span><span class="p">(</span><span class="n">x</span><span class="p">))</span>
+<span class="w">  </span><span class="nf">round</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="n">m</span><span class="p">))[</span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="nf">std_slope</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">E1</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="o">$</span><span class="n">agr</span><span class="p">)</span><span class="w">                                 </span><span class="c1"># 문항 하나(E1)로 측정한 외향성</span>
+<span class="nf">std_slope</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">ext</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="o">$</span><span class="n">agr</span><span class="p">)</span><span class="w">                                </span><span class="c1"># 척도 점수로 측정한 외향성</span>
+
+<span class="n">model</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"</span>
+<span class="s">  Ext =~ E1 + E2 + E3 + E4 + E5 + E6 + E7 + E8 + E9 + E10</span>
+<span class="s">  Agr =~ A1 + A2 + A3 + A4 + A5 + A6 + A7 + A8 + A9 + A10</span>
+<span class="s">  Agr ~ Ext</span>
+<span class="s">"</span>
+<span class="n">fit</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sem</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+<span class="n">std</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">standardizedSolution</span><span class="p">(</span><span class="n">fit</span><span class="p">)</span>
+<span class="n">std</span><span class="p">[</span><span class="n">std</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"~"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"lhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"op"</span><span class="p">,</span><span class="w"> </span><span class="s">"rhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"est.std"</span><span class="p">,</span><span class="w"> </span><span class="s">"se"</span><span class="p">)]</span><span class="w">          </span><span class="c1"># 요인 사이: 0.40</span>
+<span class="nf">round</span><span class="p">(</span><span class="nf">fitMeasures</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"chisq"</span><span class="p">,</span><span class="w"> </span><span class="s">"df"</span><span class="p">,</span><span class="w"> </span><span class="s">"cfi"</span><span class="p">,</span><span class="w"> </span><span class="s">"tli"</span><span class="p">,</span><span class="w"> </span><span class="s">"rmsea"</span><span class="p">,</span><span class="w"> </span><span class="s">"srmr"</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p>표준화 적재값(보고서의 경로도에서 네모 아래 숫자)은 <code class="docutils literal notranslate"><span class="pre">op</span></code>가 <code class="docutils literal notranslate"><span class="pre">=~</span></code>인 행이다. <code class="docutils literal notranslate"><span class="pre">summary(fit)</span></code>을 실행하면 비표준화 결과 전체가 나온다. 거기서 E1과 A1의 적재값이 1.000이고 표준오차가 없는 것은, 요인에 눈금이 없어서 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>이 요인마다 첫 문항의 적재값을 1로 정해 눈금을 맞췄기 때문이다(3절 참고 상자). 출력의 “Latent Variables:”가 요인이다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">load</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">std</span><span class="p">[</span><span class="n">std</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"=~"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"lhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"rhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"est.std"</span><span class="p">)]</span>
+<span class="n">load</span><span class="o">$</span><span class="n">est.std</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">load</span><span class="o">$</span><span class="n">est.std</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">)</span>
+<span class="n">load</span>
+<span class="c1"># summary(fit)          # 비표준화 결과 전체(길다) — 앞의 #을 지우고 실행해 본다</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id4">
+<h2>3. 회귀분석은 가장 작은 구조방정식 모형<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>외향성과 나이로 친화성을 설명하는 다중회귀를 <code class="docutils literal notranslate"><span class="pre">lm()</span></code>과 <code class="docutils literal notranslate"><span class="pre">sem()</span></code>으로 각각 추정해 비교한다(표 2-1). 나이를 100보다 크게 적은 사람(83명)은 뺀다. 변수는 모두 표준화한다. 네모만 있는 경로도는 회귀분석과 계수, 표준오차까지 같다. 자유도는 0이다. 데이터의 숫자를 모두 써서 약속하는 것이 없으므로 언제나 완벽히 맞는다(5절).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">d2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">d</span><span class="o">$</span><span class="n">age</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="m">100</span><span class="p">,</span><span class="w"> </span><span class="p">]</span>
+<span class="n">z</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">data.frame</span><span class="p">(</span><span class="n">ext</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">scale</span><span class="p">(</span><span class="n">d2</span><span class="o">$</span><span class="n">ext</span><span class="p">)),</span><span class="w"> </span><span class="n">agr</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">scale</span><span class="p">(</span><span class="n">d2</span><span class="o">$</span><span class="n">agr</span><span class="p">)),</span><span class="w"> </span><span class="n">age</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="nf">scale</span><span class="p">(</span><span class="n">d2</span><span class="o">$</span><span class="n">age</span><span class="p">)))</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"나이가 100 이하"</span><span class="p">,</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">z</span><span class="p">),</span><span class="w"> </span><span class="s">"명, 외향성과 나이의 상관계수"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">cor</span><span class="p">(</span><span class="n">z</span><span class="o">$</span><span class="n">ext</span><span class="p">,</span><span class="w"> </span><span class="n">z</span><span class="o">$</span><span class="n">age</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+
+<span class="nf">round</span><span class="p">(</span><span class="nf">coef</span><span class="p">(</span><span class="nf">summary</span><span class="p">(</span><span class="nf">lm</span><span class="p">(</span><span class="n">agr</span><span class="w"> </span><span class="o">~</span><span class="w"> </span><span class="n">ext</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">age</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">z</span><span class="p">)))[</span><span class="m">-1</span><span class="p">,</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">2</span><span class="p">],</span><span class="w"> </span><span class="m">3</span><span class="p">)</span><span class="w">       </span><span class="c1"># 회귀분석</span>
+<span class="n">p2</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sem</span><span class="p">(</span><span class="s">"agr ~ ext + age"</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">z</span><span class="p">)</span><span class="w">                                  </span><span class="c1"># 경로 모형</span>
+<span class="n">pe</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">parameterEstimates</span><span class="p">(</span><span class="n">p2</span><span class="p">)</span>
+<span class="n">pe</span><span class="p">[</span><span class="n">pe</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"~"</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"lhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"op"</span><span class="p">,</span><span class="w"> </span><span class="s">"rhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"est"</span><span class="p">,</span><span class="w"> </span><span class="s">"se"</span><span class="p">)]</span>
+<span class="nf">fitMeasures</span><span class="p">(</span><span class="n">p2</span><span class="p">,</span><span class="w"> </span><span class="s">"df"</span><span class="p">)</span><span class="w">                                                   </span><span class="c1"># 자유도 0</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id5">
+<h2>4. 곱셈 길, 신뢰도로 되돌리기, 흔들림<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p><strong>곱셈 길(그림 3-1).</strong> 같은 성격의 문항끼리의 상관계수 평균, 다른 성격의 문항끼리의 상관계수 평균, 적재값 평균을 구한다. 다른 성격 문항끼리의 상관계수 평균을 양쪽 적재값 평균의 곱으로 나누면 요인 사이의 관계에 가까운 값이 나온다. <code class="docutils literal notranslate"><span class="pre">upper.tri()</span></code>는 상관계수 표에서 대각선 위쪽(짝마다 한 번)만 고른다.</p>
+<p><strong>신뢰도로 되돌리기(3절 참고 상자).</strong> 크론바흐 α를 계산하는 함수를 만들고, 척도 점수의 상관계수를 두 α의 곱의 제곱근으로 나눈다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">cr</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="nf">c</span><span class="p">(</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">)])</span><span class="w">                                        </span><span class="c1"># 문항 20개끼리의 상관계수</span>
+<span class="n">ut</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">m</span><span class="p">)</span><span class="w"> </span><span class="n">m</span><span class="p">[</span><span class="nf">upper.tri</span><span class="p">(</span><span class="n">m</span><span class="p">)]</span>
+<span class="nf">c</span><span class="p">(</span>외향성끼리<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="nf">ut</span><span class="p">(</span><span class="n">cr</span><span class="p">[</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">E</span><span class="p">])),</span><span class="w"> </span>친화성끼리<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="nf">ut</span><span class="p">(</span><span class="n">cr</span><span class="p">[</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">])),</span><span class="w"> </span>서로<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">cr</span><span class="p">[</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">]))</span>
+
+<span class="n">lE</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">std</span><span class="o">$</span><span class="n">est.std</span><span class="p">[</span><span class="n">std</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"=~"</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">$</span><span class="n">lhs</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Ext"</span><span class="p">]</span><span class="w">       </span><span class="c1"># 반올림하지 않은 적재값</span>
+<span class="n">lA</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">std</span><span class="o">$</span><span class="n">est.std</span><span class="p">[</span><span class="n">std</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"=~"</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">std</span><span class="o">$</span><span class="n">lhs</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"Agr"</span><span class="p">]</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"적재값 평균"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">mean</span><span class="p">(</span><span class="n">lE</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">mean</span><span class="p">(</span><span class="n">lA</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<span class="w">    </span><span class="s">" 다른 성격끼리 ÷ 곱"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">mean</span><span class="p">(</span><span class="n">cr</span><span class="p">[</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">A</span><span class="p">])</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="nf">mean</span><span class="p">(</span><span class="n">lE</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">mean</span><span class="p">(</span><span class="n">lA</span><span class="p">)),</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+
+<span class="n">alpha</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">x</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                       </span><span class="c1"># 크론바흐 α</span>
+<span class="w">  </span><span class="n">k</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">ncol</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+<span class="w">  </span><span class="n">k</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="m">1</span><span class="p">)</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="p">(</span><span class="m">1</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="nf">sum</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">var</span><span class="p">))</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">var</span><span class="p">(</span><span class="nf">rowSums</span><span class="p">(</span><span class="n">x</span><span class="p">)))</span>
+<span class="p">}</span>
+<span class="n">r</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">ext</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="o">$</span><span class="n">agr</span><span class="p">)</span>
+<span class="nf">cat</span><span class="p">(</span><span class="s">"척도 점수 상관"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">r</span><span class="p">,</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">" α"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">alpha</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">E</span><span class="p">]),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="nf">alpha</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">A</span><span class="p">]),</span><span class="w"> </span><span class="m">2</span><span class="p">),</span>
+<span class="w">    </span><span class="s">" 되돌린 값"</span><span class="p">,</span><span class="w"> </span><span class="nf">round</span><span class="p">(</span><span class="n">r</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="nf">sqrt</span><span class="p">(</span><span class="nf">alpha</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">E</span><span class="p">])</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="nf">alpha</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">A</span><span class="p">])),</span><span class="w"> </span><span class="m">3</span><span class="p">),</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<p><strong>어긋나는 짝.</strong> <code class="docutils literal notranslate"><span class="pre">resid(fit,</span> <span class="pre">type</span> <span class="pre">=</span> <span class="pre">&quot;cor&quot;)</span></code>는 데이터의 상관계수에서 모형이 다시 만든 상관계수를 뺀 값이다. E3(“나는 사람들 사이에서 편안하다”)과 A10(“나는 사람들을 편안하게 해 준다”)이 가장 크게 어긋난다(3절).</p>
+<p><strong>흔들림.</strong> 문항을 다섯 개씩 무작위로 30번 골라, 척도 점수의 상관계수와 구조방정식 모형의 계수가 얼마나 흔들리는지 본다. <code class="docutils literal notranslate"><span class="pre">set.seed()</span></code>는 무작위 뽑기의 출발점을 정해, 다시 실행해도 같은 결과가 나오게 한다. 책의 숫자와 같게 하려고, 책을 만들 때처럼 문항 1 ~ 4개씩 뽑는 차례를 먼저 지나간다. 30번 추정하므로 조금 걸린다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">res</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">resid</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span><span class="w"> </span><span class="n">type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"cor"</span><span class="p">)</span><span class="o">$</span><span class="n">cov</span>
+<span class="nf">round</span><span class="p">(</span><span class="n">res</span><span class="p">[</span><span class="s">"E3"</span><span class="p">,</span><span class="w"> </span><span class="s">"A10"</span><span class="p">],</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">                                   </span><span class="c1"># 남은 상관계수 0.26</span>
+<span class="nf">round</span><span class="p">(</span><span class="nf">cor</span><span class="p">(</span><span class="n">d</span><span class="o">$</span><span class="n">E3</span><span class="p">,</span><span class="w"> </span><span class="n">d</span><span class="o">$</span><span class="n">A10</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">                                   </span><span class="c1"># 실제 상관계수 0.40</span>
+
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">20261201</span><span class="p">)</span>
+<span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">k</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">4</span><span class="p">)</span><span class="w"> </span><span class="kr">for</span><span class="w"> </span><span class="p">(</span><span class="n">b</span><span class="w"> </span><span class="kr">in</span><span class="w"> </span><span class="m">1</span><span class="o">:</span><span class="m">30</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">);</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="n">k</span><span class="p">)</span><span class="w"> </span><span class="p">}</span><span class="w">   </span><span class="c1"># 책과 같은 차례로</span>
+<span class="n">shake</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">t</span><span class="p">(</span><span class="nf">sapply</span><span class="p">(</span><span class="m">1</span><span class="o">:</span><span class="m">30</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">b</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">e</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">E</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">);</span><span class="w"> </span><span class="n">a</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="n">A</span><span class="p">,</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="w">  </span><span class="n">m</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="s">"Ext =~"</span><span class="p">,</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">e</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" + "</span><span class="p">),</span><span class="w"> </span><span class="s">"\nAgr =~"</span><span class="p">,</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">a</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">" + "</span><span class="p">),</span><span class="w"> </span><span class="s">"\nAgr ~ Ext"</span><span class="p">)</span>
+<span class="w">  </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">standardizedSolution</span><span class="p">(</span><span class="nf">sem</span><span class="p">(</span><span class="n">m</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">))</span>
+<span class="w">  </span><span class="nf">c</span><span class="p">(</span>척도점수<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">cor</span><span class="p">(</span><span class="nf">rowMeans</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">e</span><span class="p">]),</span><span class="w"> </span><span class="nf">rowMeans</span><span class="p">(</span><span class="n">d</span><span class="p">[</span><span class="n">a</span><span class="p">])),</span><span class="w"> </span>구조방정식<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">est.std</span><span class="p">[</span><span class="n">s</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"~"</span><span class="p">])</span>
+<span class="p">}))</span>
+<span class="nf">round</span><span class="p">(</span><span class="nf">apply</span><span class="p">(</span><span class="n">shake</span><span class="p">,</span><span class="w"> </span><span class="m">2</span><span class="p">,</span><span class="w"> </span><span class="n">range</span><span class="p">),</span><span class="w"> </span><span class="m">2</span><span class="p">)</span><span class="w">                             </span><span class="c1"># 가장 작은 값과 가장 큰 값</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id6">
+<h2>5. 간접 효과와 부트스트랩 — 일자리 제공 프로그램<a class="headerlink" href="#id6" title="Link to this heading">#</a></h2>
+<p>인과 추론 장의 실험 데이터(Dehejia와 Wahba가 정리한 LaLonde 표본, 참가자 185명과 실험 대조군 260명)를 원 사이트에서 읽는다. 1978년 소득이 0보다 크면 1978년에 일한 것으로 본다(인과 추론 장의 C5와 같은 정의).</p>
+<p>경로 모형에는 식이 둘이다. <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">b</span> <span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">*</span></code>는 계수에 이름표를 붙인다. <code class="docutils literal notranslate"><span class="pre">:=</span></code>는 이름표로 새 숫자를 정의한다. 간접 효과는 <code class="docutils literal notranslate"><span class="pre">a</span> <span class="pre">*</span> <span class="pre">b</span></code>, 총효과는 <code class="docutils literal notranslate"><span class="pre">c</span> <span class="pre">+</span> <span class="pre">a</span> <span class="pre">*</span> <span class="pre">b</span></code>다. <code class="docutils literal notranslate"><span class="pre">se</span> <span class="pre">=</span> <span class="pre">&quot;bootstrap&quot;</span></code>은 표준오차와 신뢰구간을 부트스트랩으로 구하라는 뜻이다. 2,000번 다시 추정하므로 1분쯤 걸린다. 소득의 단위(달러)가 0과 1인 변수와 크게 달라 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>이 눈금에 관한 경고를 낼 수 있는데, 결과에는 문제가 없다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">cols</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"treat"</span><span class="p">,</span><span class="w"> </span><span class="s">"age"</span><span class="p">,</span><span class="w"> </span><span class="s">"educ"</span><span class="p">,</span><span class="w"> </span><span class="s">"black"</span><span class="p">,</span><span class="w"> </span><span class="s">"hisp"</span><span class="p">,</span><span class="w"> </span><span class="s">"married"</span><span class="p">,</span><span class="w"> </span><span class="s">"nodegree"</span><span class="p">,</span><span class="w"> </span><span class="s">"re74"</span><span class="p">,</span><span class="w"> </span><span class="s">"re75"</span><span class="p">,</span><span class="w"> </span><span class="s">"re78"</span><span class="p">)</span>
+<span class="n">url</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"https://users.nber.org/~rdehejia/data/"</span>
+<span class="n">nsw</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">rbind</span><span class="p">(</span><span class="nf">read.table</span><span class="p">(</span><span class="nf">paste0</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="s">"nswre74_treated.txt"</span><span class="p">),</span><span class="w"> </span><span class="n">col.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">),</span>
+<span class="w">             </span><span class="nf">read.table</span><span class="p">(</span><span class="nf">paste0</span><span class="p">(</span><span class="n">url</span><span class="p">,</span><span class="w"> </span><span class="s">"nswre74_control.txt"</span><span class="p">),</span><span class="w"> </span><span class="n">col.names</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">cols</span><span class="p">))</span>
+<span class="n">nsw</span><span class="o">$</span><span class="n">work78</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">as.numeric</span><span class="p">(</span><span class="n">nsw</span><span class="o">$</span><span class="n">re78</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="m">0</span><span class="p">)</span><span class="w">                       </span><span class="c1"># 1978년에 일했나</span>
+<span class="nf">tapply</span><span class="p">(</span><span class="n">nsw</span><span class="o">$</span><span class="n">work78</span><span class="p">,</span><span class="w"> </span><span class="n">nsw</span><span class="o">$</span><span class="n">treat</span><span class="p">,</span><span class="w"> </span><span class="n">mean</span><span class="p">)</span><span class="w">                          </span><span class="c1"># 대조군 0.646, 참가자 0.757</span>
+
+<span class="n">med</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"</span>
+<span class="s">  work78 ~ a * treat</span>
+<span class="s">  re78   ~ c * treat + b * work78</span>
+<span class="s">  indirect := a * b</span>
+<span class="s">  total    := c + a * b</span>
+<span class="s">"</span>
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">20261201</span><span class="p">)</span>
+<span class="n">fm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sem</span><span class="p">(</span><span class="n">med</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nsw</span><span class="p">,</span><span class="w"> </span><span class="n">se</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"bootstrap"</span><span class="p">,</span><span class="w"> </span><span class="n">bootstrap</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="m">2000</span><span class="p">)</span>
+<span class="n">pm</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">parameterEstimates</span><span class="p">(</span><span class="n">fm</span><span class="p">,</span><span class="w"> </span><span class="n">boot.ci.type</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"perc"</span><span class="p">)</span>
+<span class="n">pm</span><span class="p">[</span><span class="n">pm</span><span class="o">$</span><span class="n">label</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="s">""</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"label"</span><span class="p">,</span><span class="w"> </span><span class="s">"est"</span><span class="p">,</span><span class="w"> </span><span class="s">"se"</span><span class="p">,</span><span class="w"> </span><span class="s">"ci.lower"</span><span class="p">,</span><span class="w"> </span><span class="s">"ci.upper"</span><span class="p">)]</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id7">
+<h2>6. 적합도와 그림을 고치면<a class="headerlink" href="#id7" title="Link to this heading">#</a></h2>
+<p><strong>CFI의 비교 대상.</strong> “문항끼리 아무 관계도 없다”는 가장 나쁜 그림의 카이제곱이 <code class="docutils literal notranslate"><span class="pre">baseline.chisq</span></code>다. CFI는 그 어긋남을 얼마나 줄였는지다.</p>
+<p><strong>수정 지수.</strong> <code class="docutils literal notranslate"><span class="pre">modindices()</span></code>는 화살표 하나를 더하면 카이제곱이 얼마나 줄어드는지(<code class="docutils literal notranslate"><span class="pre">mi</span></code>)를 화살표마다 계산한다. 수정 지수가 큰 문항마다의 몫의 짝 다섯을 이어 보고(<code class="docutils literal notranslate"><span class="pre">~~</span></code>), 적합도와 요인 사이의 관계가 어떻게 바뀌는지 본다. 그다음 데이터를 반으로 나눠, 앞 절반에서 고른 다섯을 뒤 절반에 적용해 본다(5절).</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="nf">fitMeasures</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"baseline.chisq"</span><span class="p">,</span><span class="w"> </span><span class="s">"baseline.df"</span><span class="p">))</span>
+<span class="n">show</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w">                                        </span><span class="c1"># 적합도와 요인 사이의 관계</span>
+<span class="w">  </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">standardizedSolution</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="w">  </span><span class="nf">round</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="nf">fitMeasures</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"cfi"</span><span class="p">,</span><span class="w"> </span><span class="s">"rmsea"</span><span class="p">,</span><span class="w"> </span><span class="s">"srmr"</span><span class="p">)),</span><span class="w"> </span>관계<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">est.std</span><span class="p">[</span><span class="n">s</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"~"</span><span class="p">]),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="p">}</span>
+<span class="n">mi</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">modindices</span><span class="p">(</span><span class="n">fit</span><span class="p">,</span><span class="w"> </span><span class="n">sort.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="nf">head</span><span class="p">(</span><span class="n">mi</span><span class="p">[,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"lhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"op"</span><span class="p">,</span><span class="w"> </span><span class="s">"rhs"</span><span class="p">,</span><span class="w"> </span><span class="s">"mi"</span><span class="p">)],</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">top</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">head</span><span class="p">(</span><span class="n">mi</span><span class="p">[</span><span class="n">mi</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"~~"</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">add5</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">top</span><span class="o">$</span><span class="n">lhs</span><span class="p">,</span><span class="w"> </span><span class="s">"~~"</span><span class="p">,</span><span class="w"> </span><span class="n">top</span><span class="o">$</span><span class="n">rhs</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+<span class="nf">rbind</span><span class="p">(</span>원래<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="n">fit</span><span class="p">),</span>
+<span class="w">      </span><span class="n">`하나 더`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="nf">sem</span><span class="p">(</span><span class="nf">paste</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">top</span><span class="o">$</span><span class="n">lhs</span><span class="p">[</span><span class="m">1</span><span class="p">],</span><span class="w"> </span><span class="s">"~~"</span><span class="p">,</span><span class="w"> </span><span class="n">top</span><span class="o">$</span><span class="n">rhs</span><span class="p">[</span><span class="m">1</span><span class="p">]),</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">)),</span>
+<span class="w">      </span><span class="n">`다섯 더`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="nf">sem</span><span class="p">(</span><span class="nf">paste</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">add5</span><span class="p">,</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\n"</span><span class="p">),</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">)))</span>
+
+<span class="nf">set.seed</span><span class="p">(</span><span class="m">20261201</span><span class="p">)</span>
+<span class="n">half</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sample</span><span class="p">(</span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">))</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="nf">nrow</span><span class="p">(</span><span class="n">d</span><span class="p">)</span><span class="w"> </span><span class="o">/</span><span class="w"> </span><span class="m">2</span><span class="w">                      </span><span class="c1"># 앞 절반 TRUE, 뒤 절반 FALSE</span>
+<span class="n">mi_a</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">modindices</span><span class="p">(</span><span class="nf">sem</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="n">half</span><span class="p">,</span><span class="w"> </span><span class="p">]),</span><span class="w"> </span><span class="n">sort.</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">TRUE</span><span class="p">)</span>
+<span class="n">ta</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">head</span><span class="p">(</span><span class="n">mi_a</span><span class="p">[</span><span class="n">mi_a</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="s">"~~"</span><span class="p">,</span><span class="w"> </span><span class="p">],</span><span class="w"> </span><span class="m">5</span><span class="p">)</span>
+<span class="n">fixed</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="n">ta</span><span class="o">$</span><span class="n">lhs</span><span class="p">,</span><span class="w"> </span><span class="s">"~~"</span><span class="p">,</span><span class="w"> </span><span class="n">ta</span><span class="o">$</span><span class="n">rhs</span><span class="p">,</span><span class="w"> </span><span class="n">collapse</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\n"</span><span class="p">),</span><span class="w"> </span><span class="n">sep</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"\n"</span><span class="p">)</span>
+<span class="nf">rbind</span><span class="p">(</span><span class="n">`뒤 절반, 원래`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="nf">sem</span><span class="p">(</span><span class="n">model</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="o">!</span><span class="n">half</span><span class="p">,</span><span class="w"> </span><span class="p">])),</span>
+<span class="w">      </span><span class="n">`뒤 절반, 고친 그림`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="nf">show</span><span class="p">(</span><span class="nf">sem</span><span class="p">(</span><span class="n">fixed</span><span class="p">,</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">[</span><span class="o">!</span><span class="n">half</span><span class="p">,</span><span class="w"> </span><span class="p">])))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id8">
+<h2>7. 똑같이 맞는 다른 그림<a class="headerlink" href="#id8" title="Link to this heading">#</a></h2>
+<p>요인 사이의 화살표만 바꾼 세 모형을 추정한다. 외향성이 친화성을 설명(<code class="docutils literal notranslate"><span class="pre">Agr</span> <span class="pre">~</span> <span class="pre">Ext</span></code>), 친화성이 외향성을 설명(<code class="docutils literal notranslate"><span class="pre">Ext</span> <span class="pre">~</span> <span class="pre">Agr</span></code>), 둘이 함께 움직일 뿐(<code class="docutils literal notranslate"><span class="pre">Ext</span> <span class="pre">~~</span> <span class="pre">Agr</span></code>). 적합도와 표준화한 관계가 모두 같다(그림 6-1). 화살표의 방향은 데이터가 정하지 않는다.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-R notranslate"><div class="highlight"><pre><span></span><span class="n">meas</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="s">"</span>
+<span class="s">  Ext =~ E1 + E2 + E3 + E4 + E5 + E6 + E7 + E8 + E9 + E10</span>
+<span class="s">  Agr =~ A1 + A2 + A3 + A4 + A5 + A6 + A7 + A8 + A9 + A10</span>
+<span class="s">"</span>
+<span class="n">three</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="n">`Ext -&gt; Agr`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Agr ~ Ext"</span><span class="p">,</span><span class="w"> </span><span class="n">`Agr -&gt; Ext`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ext ~ Agr"</span><span class="p">,</span><span class="w"> </span><span class="n">`Ext &lt;-&gt; Agr`</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="s">"Ext ~~ Agr"</span><span class="p">)</span>
+<span class="nf">t</span><span class="p">(</span><span class="nf">sapply</span><span class="p">(</span><span class="n">three</span><span class="p">,</span><span class="w"> </span><span class="kr">function</span><span class="p">(</span><span class="n">arrow</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+<span class="w">  </span><span class="n">f</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">sem</span><span class="p">(</span><span class="nf">paste</span><span class="p">(</span><span class="n">meas</span><span class="p">,</span><span class="w"> </span><span class="n">arrow</span><span class="p">),</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">d</span><span class="p">)</span>
+<span class="w">  </span><span class="n">s</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="nf">standardizedSolution</span><span class="p">(</span><span class="n">f</span><span class="p">)</span>
+<span class="w">  </span><span class="n">rel</span><span class="w"> </span><span class="o">&lt;-</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">est.std</span><span class="p">[</span><span class="n">s</span><span class="o">$</span><span class="n">op</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"~"</span><span class="p">,</span><span class="w"> </span><span class="s">"~~"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">lhs</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">rhs</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">lhs</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Ext"</span><span class="p">,</span><span class="w"> </span><span class="s">"Agr"</span><span class="p">)</span><span class="w"> </span><span class="o">&amp;</span><span class="w"> </span><span class="n">s</span><span class="o">$</span><span class="n">rhs</span><span class="w"> </span><span class="o">%in%</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"Ext"</span><span class="p">,</span><span class="w"> </span><span class="s">"Agr"</span><span class="p">)]</span>
+<span class="w">  </span><span class="nf">round</span><span class="p">(</span><span class="nf">c</span><span class="p">(</span><span class="nf">fitMeasures</span><span class="p">(</span><span class="n">f</span><span class="p">,</span><span class="w"> </span><span class="nf">c</span><span class="p">(</span><span class="s">"chisq"</span><span class="p">,</span><span class="w"> </span><span class="s">"df"</span><span class="p">,</span><span class="w"> </span><span class="s">"cfi"</span><span class="p">,</span><span class="w"> </span><span class="s">"rmsea"</span><span class="p">)),</span><span class="w"> </span>관계<span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">rel</span><span class="p">),</span><span class="w"> </span><span class="m">3</span><span class="p">)</span>
+<span class="p">}))</span>
+</pre></div>
+</div>
+</div>
+</div>
+</section>
+<section id="id9">
+<h2>정리<a class="headerlink" href="#id9" title="Link to this heading">#</a></h2>
+<p>이 노트북의 코드는 이 장에서 본 숫자를 직접 만들어 냈다. 문항 하나와 척도 점수의 회귀분석은 <code class="docutils literal notranslate"><span class="pre">lm()</span></code>, 구조방정식 모형은 <code class="docutils literal notranslate"><span class="pre">lavaan</span></code>의 <code class="docutils literal notranslate"><span class="pre">sem()</span></code> 하나였다(2절). 네모만 있는 경로도는 회귀분석과 같은 답을 냈고(3절), 요인 사이의 관계는 문항끼리의 상관계수에서 거꾸로 찾은 것이었다(4절). 이어진 화살표는 이름표와 <code class="docutils literal notranslate"><span class="pre">:=</span></code>로 간접 효과를 만들고 부트스트랩으로 흔들림을 구했다(5절). 적합도 지수와 수정 지수는 그림이 데이터와 어디서 어긋나는지 알려 주지만(6절), 화살표의 방향은 알려 주지 않았다(7절).</p>
+<p>자기 설문으로 분석하려면 1절에서 자기 파일을 읽고(쉼표로 나뉜 파일이면 <code class="docutils literal notranslate"><span class="pre">read.delim()</span></code> 대신 <code class="docutils literal notranslate"><span class="pre">read.csv()</span></code>), <code class="docutils literal notranslate"><span class="pre">items</span></code>(빠진 응답을 거를 문항), <code class="docutils literal notranslate"><span class="pre">rev</span></code>(채점 키), 뒤집는 수 <code class="docutils literal notranslate"><span class="pre">6</span></code>(눈금의 가장 작은 값 + 가장 큰 값), <code class="docutils literal notranslate"><span class="pre">E</span></code>와 <code class="docutils literal notranslate"><span class="pre">A</span></code>(두 척도의 문항)를 바꾼다. 2절과 7절의 모형 글(<code class="docutils literal notranslate"><span class="pre">model</span></code>, <code class="docutils literal notranslate"><span class="pre">meas</span></code>)에 문항 이름이 직접 적혀 있으므로 그것도 바꾼다. 5절의 매개는 자기 데이터의 원인, 매개, 결과 변수 이름으로 바꾸면 된다. 어디를 고칠지는 이 노트북과 자기 데이터의 변수 목록을 AI에게 보여 주고 물어봐도 된다. AI가 만든 보고서를 받았다면, 이 코드로 같은 숫자가 나오는지 확인해 보는 것이 가장 확실한 점검이다.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "r"
+        },
+        kernelOptions: {
+            name: "ir",
+            path: "./structural-equation"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'ir'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="practice-prompt.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">직접 해 보기 1 — 프롬프트로 내 보고서 받기</p>
+      </div>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">0. R을 처음 쓴다면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">1. 데이터 읽기와 척도 점수</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">2. 보고서의 표 — 문항 하나, 척도 점수, 구조방정식 모형</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">3. 회귀분석은 가장 작은 구조방정식 모형</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">4. 곱셈 길, 신뢰도로 되돌리기, 흔들림</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id6">5. 간접 효과와 부트스트랩 — 일자리 제공 프로그램</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id7">6. 적합도와 그림을 고치면</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id8">7. 똑같이 맞는 다른 그림</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id9">정리</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/book5/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

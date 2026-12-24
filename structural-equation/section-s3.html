@@ -1,0 +1,664 @@
+
+<!DOCTYPE html>
+
+
+<html lang="ko" data-content_root="../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta property="og:title" content="3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://pilsunchoi.github.io/book5/structural-equation/section-s3.html" />
+<meta property="og:site_name" content="AI 데이터 분석" />
+<meta property="og:description" content="1절의 질문은 외향성과 친화성 사이의 관계가 얼마나 강한가였습니다. 보고서는 이 질문에 답을 셋 내놓았습니다. 같은 데이터, 같은 질문인데 큰 답이 작은 답의 두 배입니다. 답을 먼저 말하면 이렇습니다. 외향성을 거칠게 측정할수록 관계가 작게 나오고, 구조방정식 모형은 그 거친 몫..." />
+<meta name="description" content="1절의 질문은 외향성과 친화성 사이의 관계가 얼마나 강한가였습니다. 보고서는 이 질문에 답을 셋 내놓았습니다. 같은 데이터, 같은 질문인데 큰 답이 작은 답의 두 배입니다. 답을 먼저 말하면 이렇습니다. 외향성을 거칠게 측정할수록 관계가 작게 나오고, 구조방정식 모형은 그 거친 몫..." />
+
+    <title>3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나 &#8212; AI 데이터 분석</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../_static/styles/theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+<link href="../_static/styles/pydata-sphinx-theme.css?digest=55c26ed414f5f8a31ebb" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../_static/styles/sphinx-book-theme.css?v=3c74b3bc" />
+    <link rel="stylesheet" type="text/css" href="../_static/togglebutton.css?v=9c3e77be" />
+    <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../_static/mystnb.11b39860a7a0cbfd473a3ad8a317855267ff0bd372690045ca344a6b62be495e.css" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=6a604523" />
+    <link rel="stylesheet" type="text/css" href="../_static/custom.css?v=bf8bf65b" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../_static/scripts/fontawesome.js?digest=55c26ed414f5f8a31ebb"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb" />
+<link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb" />
+
+    <script src="../_static/documentation_options.js?v=ae323b5b"></script>
+    <script src="../_static/doctools.js?v=9a2dae69"></script>
+    <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../_static/copybutton.js?v=f281be69"></script>
+    <script src="../_static/scripts/sphinx-book-theme.js?v=fab101a9"></script>
+    <script>let toggleHintShow = '표시하려면 클릭';</script>
+    <script>let toggleHintHide = '숨기려면 클릭';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="../_static/togglebutton.js?v=b8b12719"></script>
+    <script src="../_static/translations.js?v=e33e7ba0"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script data-sd-tabs-storage-prefix="sphinx-design-tab-id-" src="../_static/design-tabs.js?v=fcb327ea"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="../_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'structural-equation/section-s3';</script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <script src="../_static/custom.js?v=a6a97908"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="4. 구조방정식 모형의 지도 — 무엇을 더 묻고, 무엇은 묻지 못하나" href="section-s4.html" />
+    <link rel="prev" title="2. 그림으로 읽는 회귀식 — 경로도" href="section-s2.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="ko"/>
+  <meta name="docsearch:version" content="" />
+  
+    
+    <script src="../_static/searchtools.js"></script>
+    <script src="../_static/language_data.js"></script>
+    <script src="../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search..."
+         aria-label="Search..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../_static/logo-light.png" class="logo__image only-light" alt="AI 데이터 분석"/>
+    <img src="../_static/logo-dark.png" class="logo__image only-dark pst-js-only" alt="AI 데이터 분석"/>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+<button class="btn search-button-field search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">검색</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../simple-regression/index.html">단순회귀분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a2.html">2. 직선은 어떻게 정해지나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a3.html">3. 이 기울기를 믿어도 되나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a4.html">4. 얼마나 설명하나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/section-a5.html">5. 로그로 읽는 가격</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../simple-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../multiple-regression/index.html">다중회귀분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b2.html">2. 다른 조건이 같다면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b3.html">3. 숫자가 아닌 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b4.html">4. 효과가 집단마다 다를 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/section-b5.html">5. 직선으로 부족할 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../multiple-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../health-survey/index.html">횡단면 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h2.html">2. 표본이 모집단을 닮게</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h3.html">3. 다른 조건이 같다면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h4.html">4. 회귀식 밖에 남은 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h5.html">5. 약 먹고 잰 혈압</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/section-h6.html">6. 횡단면이 말해 주지 않는 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../health-survey/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../panel-data/index.html">패널 데이터 분석</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p2.html">2. 단체 사진과 사진첩</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p3.html">3. 어제의 나와 비교하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p4.html">4. 두 가지 차이를 섞기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/section-p5.html">5. 무엇을 고르나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-notebook.html">직접 해 보기 2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../panel-data/practice-r-notebook.html">직접 해 보기 3</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../causal-inference/index.html">인과 추론</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c2.html">2. 같은 사람의 두 가지 미래</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c3.html">3. 엉뚱한 비교 상대</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c4.html">4. 조건을 맞추면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c5.html">5. 넣으면 안 되는 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/section-c6.html">6. 실험이 없을 때</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../causal-inference/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../difference-in-differences/index.html">이중차분</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d2.html">2. 변화로 비교하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d3.html">3. 나란히 움직였을까</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/section-d4.html">4. 정답이 있는 예</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../difference-in-differences/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../survey-measurement/index.html">설문으로 측정하기</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m2.html">2. 문항 여러 개로 개념 하나를</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m3.html">3. 함께 움직이는가</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m4.html">4. 알려 주지 않아도 성격별로 묶이나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/section-m5.html">5. 관계가 약하게도, 강하게도 보인다</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../survey-measurement/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../machine-learning/index.html">머신러닝</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l2.html">2. 설명하기와 맞히기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l3.html">3. 외운 것과 배운 것</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l4.html">4. 알맞은 유연함</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l5.html">5. 점수를 믿어도 되나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/section-l6.html">6. 머신러닝의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../machine-learning/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 has-children"><a class="reference internal" href="../logistic-regression/index.html">로지스틱 회귀</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g2.html">2. 0과 1을 회귀하면</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g3.html">3. S자 곡선</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g4.html">4. 계수를 어떻게 읽나</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g5.html">5. 가장 그럴듯한 계수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/section-g6.html">6. 30%라고 한 날 열에 셋</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../logistic-regression/practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">구조방정식 모형</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="section-s1.html">1. 보고서</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-s2.html">2. 그림으로 읽는 회귀식</a></li>
+<li class="toctree-l2 current active"><a class="current reference internal" href="#">3. 보이지 않는 변수</a></li>
+<li class="toctree-l2"><a class="reference internal" href="section-s4.html">4. 구조방정식 모형의 지도</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-prompt.html">직접 해 보기 1</a></li>
+<li class="toctree-l2"><a class="reference internal" href="practice-notebook.html">직접 해 보기 2</a></li>
+</ul>
+</details></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+<a href="https://github.com/pilsunchoi/book5" target="_blank"
+   class="btn btn-sm btn-source-repository-button"
+   title="소스 저장소"
+   data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fab fa-github"></i>
+  </span>
+
+</a>
+
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="이 페이지 다운로드">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="../_sources/structural-equation/section-s3.md" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="소스 파일 다운로드"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.md</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="PDF로 인쇄"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button pst-navbar-icon"
+  title="전체 화면으로보기"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button pst-js-only" aria-label="Color mode" data-bs-title="Color mode"  data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <i class="theme-switch fa-solid fa-sun                fa-lg" data-mode="light" title="Light"></i>
+  <i class="theme-switch fa-solid fa-moon               fa-lg" data-mode="dark"  title="Dark"></i>
+  <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"  title="System Settings"></i>
+</button>
+
+
+<button class="btn btn-sm pst-navbar-icon search-button search-button__button pst-js-only" title="검색" aria-label="검색" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+</button>
+<button class="sidebar-toggle secondary-toggle btn btn-sm pst-navbar-icon" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> 내용 </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">답이 셋 — 0.20, 0.33, 0.40</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">섞인 몫이 직선을 눕힌다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">적혀 있지 않은 요인에서 어떻게 떼어 내나 — 곱셈 길</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">두 층 — 측정 모형과 구조 모형</a></li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1>3. 보이지 않는 변수 — 왜 구조방정식 모형을 쓰나<a class="headerlink" href="#id1" title="Link to this heading">#</a></h1>
+<div class="hero-a">
+<div class="hero-ghost" aria-hidden="true">구조방정식 3</div>
+<p class="hero-eyebrow"><span class="hero-ai">AI</span> 데이터 분석</p>
+<p class="hero-title" aria-hidden="true">보이지 않는 변수<br><em>왜 구조방정식 모형을 쓰나</em></p>
+<img class="hero-icon dark-light" src="../_static/hero-structural-equation-section-s3.png" alt="">
+</div><p>1절의 질문은 외향성과 친화성 사이의 관계가 얼마나 강한가였습니다. 보고서는 이 질문에 답을 셋 내놓았습니다. 같은 데이터, 같은 질문인데 큰 답이 작은 답의 두 배입니다. 답을 먼저 말하면 이렇습니다. <strong>외향성을 거칠게 측정할수록 관계가 작게 나오고, 구조방정식 모형은 그 거친 몫을 떼어 내 관계를 되찾습니다.</strong> 이것이 회귀분석 대신 구조방정식 모형을 쓰는 첫째 이유입니다. 이 절에서는 그 모습을 산점도로 보고, 데이터에 적혀 있지 않은 요인에서 어떻게 그 몫을 떼어 내는지를 곱셈 하나로 따라가 봅니다.</p>
+<section id="id2">
+<h2>답이 셋 — 0.20, 0.33, 0.40<a class="headerlink" href="#id2" title="Link to this heading">#</a></h2>
+<p>먼저 세 숫자가 어디서 나왔는지부터 정리해 둡시다. 셋 모두 외향성이 1 표준편차만큼 높을 때 친화성이 평균 몇 표준편차만큼 높은지를 나타내는 표준화 계수입니다. 다른 것은 외향성과 친화성을 무엇으로 측정했는가뿐입니다.</p>
+<ul class="simple">
+<li><p><strong>0.20</strong>은 친화성 척도 점수를 종속변수로, 문항 E1의 응답 하나를 설명변수로 둔 단순회귀의 표준화 계수입니다. 설명변수가 하나뿐이므로 E1의 응답과 친화성 척도 점수의 상관계수와 같습니다. 보고서 표의 첫째 행입니다.</p></li>
+<li><p><strong>0.33</strong>은 설명변수를 외향성 척도 점수(문항 10개의 평균)로 바꾼 단순회귀의 표준화 계수입니다. 2절의 그림 2-2에 나온 숫자이고, 두 척도 점수의 상관계수이기도 합니다. 보고서 표의 둘째 행입니다.</p></li>
+<li><p><strong>0.40</strong>은 보고서의 경로도에서 외향성 요인이 친화성 요인으로 보내는 화살표의 표준화 계수입니다. 요인은 데이터에 없으므로, 뒤에서 보듯이 문항끼리의 상관계수에서 거꾸로 구한 값입니다. 보고서 표의 셋째 행입니다.</p></li>
+</ul>
+<p>어느 숫자를 답으로 삼아야 할까요?</p>
+</section>
+<section id="id3">
+<h2>섞인 몫이 직선을 눕힌다<a class="headerlink" href="#id3" title="Link to this heading">#</a></h2>
+<p>그림 3-1부터 보세요. 가짜 데이터로 그린 산점도입니다. 세 칸 모두 같은 400명이고, 친화성은 그대로 두었습니다. 다른 것은 외향성에 섞인 잡음의 양뿐입니다. 왼쪽 칸은 잡음이 많고, 가운데 칸은 조금 남았고, 오른쪽 칸은 잡음을 떼어 냈습니다. 잡음이 많을수록 직선이 눕습니다.</p>
+<p><img alt="가짜 데이터: 외향성에 잡음이 많을수록 직선이 눕는다" src="../_images/fig_s3_1_noise.png" /></p>
+<p><strong>그림 3-1.</strong> 섞인 몫이 직선을 눕힌다. 가짜 데이터 400명. 친화성은 그대로 두고 외향성에만 잡음을 섞었다. 잡음의 양은 기울기가 보고서의 세 숫자와 같아지도록 골랐다.</p>
+<p>왜 눕을까요? 외향성 점수가 높게 나온 사람들을 생각해 봅시다. 그 가운데에는 실제로 외향적인 사람도 있지만, 잡음 때문에 점수만 높게 나온 사람도 섞여 있습니다. 뒤쪽 사람들의 친화성은 평균과 다르지 않습니다. 그러니 점수가 높은 사람들의 친화성 평균은 그만큼 덜 높아지고, 직선의 기울기가 작아집니다. 점수가 낮게 나온 쪽에서도 같은 일이 일어납니다.</p>
+<p>보고서의 세 숫자가 그림의 세 칸입니다.</p>
+<p><strong>문항 하나(0.20).</strong> 문항 E1의 응답에는 외향성과 문항마다의 몫이 함께 들어 있습니다. 이 문항마다의 몫이 그림의 잡음입니다. E1의 적재값이 0.66입니다. 2절에서 본 대로 화살표가 하나뿐이면 계수를 제곱한 값이 설명하는 몫이므로, E1의 응답이 흩어진 정도 가운데 외향성으로 설명되는 몫은 약 44%(0.66²)입니다. 나머지 56%는 E1에만 있는 몫입니다. 문장을 어떻게 받아들였는지, 그 문항에만 해당하는 사정 같은 것입니다. 이 몫은 친화성과 아무 관계가 없습니다. 그래서 E1로 측정한 외향성은 친화성과의 관계가 옅게 나옵니다.</p>
+<p><strong>척도 점수(0.33).</strong> 문항 열 개를 평균하면 문항마다의 몫이 서로 상쇄되어 줄어듭니다. 설문으로 측정하기 장에서 본 그대로입니다. 그래서 관계가 0.20에서 0.33으로 커집니다. 하지만 상쇄가 완전하지는 않습니다. 외향성 척도의 신뢰도 0.89, 친화성 척도의 0.83은 둘 다 1보다 작습니다. 평균에도 문항마다의 몫이 조금 남아 있고, 그만큼 관계가 아직 옅습니다.</p>
+<p><strong>요인(0.40).</strong> 구조방정식 모형은 문항마다의 몫을 모형 안에서 따로 떼어 냅니다. 2절의 E1 회귀식에서 “문항마다의 몫”이 그것입니다. 요인 사이의 관계는 이 몫을 떼어 낸 뒤의 외향성과 친화성 사이에서 추정합니다. 그래서 문항마다의 몫 때문에 옅어진 부분이 되돌아옵니다.</p>
+<p>이 현상이 설문으로 측정하기 장에서 본 감쇠입니다. 설명변수를 거칠게 측정하면 계수가 0 쪽으로 줄어드는 것입니다. 그 장에서는 원래 눈금(1 ~ 5)의 기울기로 보았기 때문에 숫자가 다릅니다(문항 하나 0.12, 열 문항 0.26). 하지만 이야기는 같습니다. 이 장은 그 이야기에 한 칸을 더합니다. 문항을 모으면 감쇠가 줄어들고, 구조방정식 모형은 남은 감쇠까지 바로잡습니다. 그래서 1절의 질문에 가장 가까운 답은 0.40입니다.</p>
+</section>
+<section id="id4">
+<h2>적혀 있지 않은 요인에서 어떻게 떼어 내나 — 곱셈 길<a class="headerlink" href="#id4" title="Link to this heading">#</a></h2>
+<p>그런데 그림 3-1의 오른쪽 칸은 가짜 데이터라서 그릴 수 있었습니다. 실제 데이터에는 외향성과 친화성이 어디에도 적혀 있지 않습니다. 데이터에서 직접 볼 수 있는 것은 문항끼리의 상관계수뿐입니다. 구조방정식 모형은 여기서 거꾸로 요인 사이의 관계를 찾아냅니다. 규칙은 하나입니다. <strong>길 위의 관계는 곱해집니다.</strong></p>
+<p>표준화한 숫자에서 화살표의 계수는 앞이 1 표준편차 움직일 때 뒤가 평균 몇 표준편차 움직이는지입니다. 그러니 화살표를 하나 지날 때마다 받은 것의 몇 배만 다음으로 넘어갑니다. 표준화한 숫자는 모두 1보다 작으므로, 구간을 지날수록 관계가 옅어집니다.</p>
+<p>이 규칙을 문항의 짝에 써 봅시다. 같은 성격의 문항 두 개는 같은 요인을 거쳐 이어집니다. 길이 적재값 × 적재값이므로, 외향성 문항의 적재값이 평균 0.67이면 외향성 문항끼리의 상관계수는 0.67 × 0.67, 약 0.45가 됩니다. 실제로 외향성 문항끼리의 상관계수는 평균 0.45입니다. 친화성 문항도 0.59 × 0.59가 약 0.35로, 실제 평균 0.34와 거의 같습니다. 거꾸로 말하면 같은 성격의 문항끼리 함께 움직이는 정도에서 적재값을 알 수 있습니다.</p>
+<p>외향성 문항과 친화성 문항의 짝은 길이 하나 더 깁니다. 그림 3-2처럼 외향성 문항에서 외향성으로, 외향성에서 친화성으로, 친화성에서 친화성 문항으로 갑니다.</p>
+<p><img alt="외향성 문항과 친화성 문항을 잇는 길: 적재값, 요인 사이의 관계, 적재값을 곱한다" src="../_images/fig_s3_2_path_product.svg" /></p>
+<p><strong>그림 3-2.</strong> 곱셈 길. 데이터에 있는 것은 아래의 점선, 즉 두 문항의 상관계수뿐이다. 그 상관계수는 길 위의 세 숫자를 곱한 것이므로, 양쪽의 적재값을 알면 가운데 숫자를 거꾸로 구할 수 있다.</p>
+<p>외향성 문항과 친화성 문항의 상관계수는 평균 0.155입니다.</p>
+<blockquote>
+<div><p>0.155 = 0.67 × (요인 사이의 관계) × 0.59</p>
+</div></blockquote>
+<p>양쪽의 적재값을 알고 있으니 가운데를 거꾸로 구할 수 있습니다. 계산해 보면 0.155 ÷ (0.67 × 0.59)는 약 0.39입니다. 구조방정식 모형이 추정한 0.40과 거의 같습니다. 실제 모형은 평균 하나로 계산하지 않고, 문항마다 다른 적재값과 상관계수를 모두 함께 놓고 그 상관계수들을 가장 잘 재현하는 값을 찾습니다. 보고서 표 아래 주의 “최대가능도 추정”이 그 방법입니다.</p>
+<p>여기서 조심할 것이 둘 있습니다. 첫째, 구조방정식 모형은 응답자마다 외향성과 친화성이 각각 몇 점인지 알아낸 것이 아닙니다. 알아낸 것은 요인이 문항의 응답을 설명하는 정도(적재값)와 요인 사이의 관계뿐이고, 그것도 문항끼리의 상관계수에서 거꾸로 짐작한 것입니다. 둘째, 이 계산은 두 문항을 잇는 길이 그림에 그린 것 하나뿐일 때 맞습니다. 그림 밖에 다른 길이 있으면 0.40도 달라집니다. 그래서 0.40은 경로도가 데이터를 맞게 그렸을 때의 값이고, 보고서가 한계에 적합도를 적어 둔 것도 그 때문입니다. 그림이 맞는지를 묻는 일은 4절에서 지도로 봅니다.</p>
+</section>
+<section id="id5">
+<h2>두 층 — 측정 모형과 구조 모형<a class="headerlink" href="#id5" title="Link to this heading">#</a></h2>
+<p>이제 보고서 경로도의 두 부분에 이름을 붙일 수 있습니다. 2절에서 보았듯이 화살표는 두 종류입니다. 요인에서 문항으로 내려가는 화살표 스무 개와, 외향성에서 친화성으로 가는 굵은 화살표 하나입니다.</p>
+<p>요인에서 문항으로 가는 화살표들은 요인이 문항의 응답을 얼마나 설명하는지를 나타냅니다. 그런데 화살표의 방향과 측정의 방향은 반대입니다. 설문으로 측정하기 장의 시험 문제와 실력을 떠올려 보세요. 실력이 있어서 문제를 맞히는 것이지만, 우리는 맞힌 문제를 보고 거꾸로 실력을 측정합니다. 외향성도 같습니다. 외향성이 응답을 설명한다고 그려 두고, 그 응답에서 거꾸로 외향성을 측정합니다. 그래서 이 부분을 <strong>측정 모형</strong>(measurement model)이라고 부릅니다. 문항마다의 몫을 떼어 내는 곳이 여기입니다. 설문으로 측정하기 장의 요인분석이 하던 일이기도 합니다. 다만 그 장의 탐색적 요인분석은 어느 문항이 어느 요인에 속하는지를 데이터에서 찾았고, 여기서는 외향성 문항은 외향성에, 친화성 문항은 친화성에 속한다고 미리 정해 두었습니다. 이렇게 묶음을 미리 정해 두는 요인분석이 그 장에서 이름만 소개한 <strong>확인적 요인분석</strong>(confirmatory factor analysis)입니다.</p>
+<p>요인 사이의 화살표는 개념과 개념의 관계를 나타냅니다. 설문으로 측정하기 장에서는 외향성, 직무 만족처럼 직접 관측할 수 없어서 여러 문항의 응답으로 짐작하는 개념을 구성개념(construct)이라고 불렀습니다. 요인은 그 구성개념을 모형 안의 변수로 둔 것이므로, 요인 사이의 화살표는 구성개념끼리의 관계입니다. 연구자가 정말 알고 싶은 것이 대개 이 부분입니다. 이 부분을 <strong>구조 모형</strong>(structural model)이라고 부릅니다. 구조방정식 모형이라는 이름의 “구조”가 여기서 왔습니다.</p>
+<p>노선도로 말하면 요인은 지하로 지나가는 구간입니다. 승객이 타고 내리는 것은 역에서만 보입니다. 우리가 볼 수 있는 것도 문항의 응답뿐입니다. 측정 모형은 역과 지하 구간이 어떻게 이어져 있는지이고, 구조 모형은 지하 구간끼리 어떻게 이어져 있는지입니다.</p>
+<blockquote>
+<div><p><strong>참고: 요인의 눈금</strong>
+요인은 데이터에 적혀 있지 않으므로 정해진 눈금도 없습니다. 그래서 프로그램은 눈금을 하나 정해 주고 시작합니다. R의 lavaan은 요인마다 첫 문항의 적재값을 1로 정해, 요인의 눈금을 그 문항의 눈금(1 ~ 5)에 맞춥니다. 출력에서 E1과 A1의 적재값이 1.000으로 나오고 표준오차가 없는 것은 그 때문입니다. 이 눈금으로 외향성에서 친화성으로 가는 계수는 0.28입니다. 눈금이 첫 문항에 따라 달라지므로, 보고서는 두 요인을 모두 표준편차 1로 맞춘 표준화 계수 0.40을 보고했습니다.</p>
+</div></blockquote>
+<p>💡 <strong>팁:</strong> AI의 보고서가 구조방정식 모형의 계수와 척도 점수로 한 회귀분석의 계수를 함께 보여 주면, 구조방정식 쪽이 더 큰 것이 보통입니다. 그 차이를 “새로운 발견”으로 읽지 말고, 측정 오차를 떼어 냈는지의 차이로 읽으세요. 거꾸로, 한 논문이 척도 점수의 회귀분석과 다른 논문의 구조방정식 모형 계수를 나란히 놓고 비교한다면 같은 잣대가 아니라는 것을 기억해 두세요.</p>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./structural-equation"
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="section-s2.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">이전</p>
+        <p class="prev-next-title">2. 그림으로 읽는 회귀식 — 경로도</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="section-s4.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">다음</p>
+        <p class="prev-next-title">4. 구조방정식 모형의 지도 — 무엇을 더 묻고, 무엇은 묻지 못하나</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item"><div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> 내용
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id2">답이 셋 — 0.20, 0.33, 0.40</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id3">섞인 몫이 직선을 눕힌다</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id4">적혀 있지 않은 요인에서 어떻게 떼어 내나 — 곱셈 길</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id5">두 층 — 측정 모형과 구조 모형</a></li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<div class="extra_footer">
+  <p>© 2026 최필선 · 본문과 그림 <a href='https://creativecommons.org/licenses/by-nc-nd/4.0/deed.ko'>CC BY-NC-ND 4.0</a> · 코드 MIT · <a href='https://github.com/pilsunchoi/book5/blob/main/NOTICE.md'>라이선스 안내</a></p>
+</div>
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../_static/scripts/bootstrap.js?digest=55c26ed414f5f8a31ebb"></script>
+<script defer src="../_static/scripts/pydata-sphinx-theme.js?digest=55c26ed414f5f8a31ebb"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>

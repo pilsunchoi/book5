@@ -1,0 +1,88 @@
+/* 책·보고서·영상을 한 디자인으로 — 글꼴 Pretendard, 바탕 #fcfcfb (영상·보고서와 같은 색) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+
+html { --pst-font-family-base: "Pretendard", -apple-system, "Malgun Gothic", sans-serif;
+       --pst-font-family-heading: "Pretendard", -apple-system, "Malgun Gothic", sans-serif; }
+html[data-theme="light"] { --pst-color-background: #fcfcfb; }
+/* 기준 크기 16 → 17px (저자 2026-10-12): Pretendard 한글은 같은 px에서 맑은 고딕보다 작게 그려진다.
+   테마가 rem 단위라 본문·제목·목록이 함께 비례해 커진다 */
+html { font-size: 17px; }
+body { word-break: keep-all; line-height: 1.75; }
+
+/* 위쪽 머리줄의 검색창은 사이드바 검색과 겹친다 (book4에서도 두 개였다) */
+.bd-header .search-button-field, .bd-header .search-button { display: none !important; }
+@media (min-width: 960px) { .bd-header { display: none !important; } }   /* 검색을 숨기면 빈 띠만 남는다 */
+
+/* 보고서 박스 (plan.md 보고서 삽입 규칙)
+   docutils container에는 bootstrap의 .container가 같이 붙어 여백·폭이 덮이므로 div.report-box.container로 명시 */
+div.report-box.container {
+  max-width: none; background: #f6f5f1; border: 1px solid #e4e2dc; border-radius: 14px;
+  padding: 1.6rem 1.9rem 1.2rem !important; margin: 1.6rem 0;
+  box-shadow: 0 6px 22px rgba(11, 11, 11, .05);
+}
+html[data-theme="dark"] div.report-box.container { background: #23221f; border-color: #3a3833; }
+.report-box p.report-caption { font-size: .95rem; font-weight: 600; color: #1f8a77; margin: 0 0 .4rem; letter-spacing: .02em; }
+.report-box p.rubric { border-bottom: none !important; }
+.report-box p.rubric.report-title { font-size: 1.35rem; font-weight: 700; margin: .2rem 0 .6rem; }
+.report-box p.rubric.report-h2 { font-size: 1.05rem; font-weight: 700; margin: 1.1rem 0 .3rem; }
+.report-box div.report-dl.container { max-width: none; padding: 0 !important; margin-top: 1rem; font-size: .95rem; }
+/* 내려받기 링크는 코드 글꼴·회색 상자 없이 보통 링크처럼 */
+code.xref.download { font-family: inherit; font-size: inherit; background: none; border: none; padding: 0; }
+.report-box img { border-radius: 6px; }
+
+/* 강의영상 상자 — 보라(영상 콜아웃과 같은 색) */
+div.admonition.video-box { border-color: #4a3aa7; }
+div.admonition.video-box > .admonition-title { background: rgba(74, 58, 167, .08); }
+div.admonition.video-box > .admonition-title::after { content: none; }
+
+/* 그림 */
+article img { max-width: 100%; }
+/* 개념도(SVG)는 본래 크기가 작게 잡혀 있어(약 485px) 본문 폭을 채우게 한다 — PNG 그림이 보이던 폭과 같다 (2026-10-26) */
+article img[src$=".svg"] { width: 100%; height: auto; }
+
+/* 작은 글자 하한 (저자 2026-10-12, book4보다 작아 보인다는 지적): Pretendard 한글은 맑은 고딕보다 작아 보이므로
+   테마의 작은 글자(왼쪽 목록 .9rem, 바닥글 .875rem)를 .95rem으로 올린다 */
+.bd-sidebar-primary nav.bd-links a, .bd-sidebar-primary .navbar-nav a { font-size: .95rem; }
+.bd-footer-content, .bd-footer-content p { font-size: .95rem; }
+
+/* 사이드바 로고 크기 (저자 2026-10-12): 글자만 남기자 사이드바 폭을 꽉 채워 커졌다 —
+   마크가 있던 직전 판의 글자 폭(약 182px)보다 아주 약간 크게 */
+.navbar-brand.logo img.logo__image { width: 192px; max-width: 100%; height: auto; }
+
+/* "보고서의 그림" 링크로 왔을 때 그림이 화면 맨 위에 붙지 않게 */
+.report-box [id^="report-figure-"] { scroll-margin-top: 2rem; }
+
+/* 장 · 절 제목 띠 (저자 2026-11-29, 머신러닝 장에서 시험 → 영상을 만든 장 모두) — 영상 썸네일 시안 A 문법: 먹색 띠 + 두 줄 제목(끝말 주황) + 옅은 장 이름.
+   마크다운 제목(h1)은 목차·탭 제목과 화면 읽기 프로그램을 위해 남기고 눈에만 숨긴다 */
+h1:has(+ .hero-a) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; margin: 0; }
+.hero-a { position: relative; overflow: hidden; background: #1f1e1b; border-bottom: 5px solid #eb6834;
+  border-radius: 14px 14px 0 0; padding: 1.5rem 1.8rem 1.6rem; margin: 0 0 1.8rem; min-height: 9.5rem; }
+.hero-a .hero-eyebrow { margin: 0 0 .55rem; font-size: .85rem; font-weight: 600; letter-spacing: .02em; color: #c9c7c1; }
+.hero-a .hero-eyebrow b { color: #fff; font-weight: 700; }
+.hero-a .hero-eyebrow .hero-ai { color: #eb6834; font-weight: 800; }   /* 2026-11-29 저자: 책 이름의 "AI"만 주황 */
+.hero-a .hero-title { margin: 0; color: #fff; font-size: 2.35rem; line-height: 1.25; font-weight: 800;
+  letter-spacing: -.01em; position: relative; z-index: 1; }
+.hero-a .hero-title em { font-style: normal; color: #eb6834; }
+.hero-a .hero-ghost { position: absolute; right: 1.5rem; top: .75rem; font-size: 2.27rem; font-weight: 900; color: #5b5953;
+  letter-spacing: -.02em; line-height: 1; user-select: none; }
+.hero-a img.hero-icon { position: absolute; right: 1.7rem; bottom: 1.15rem; height: 100px; width: auto; }   /* 절 띠: 새로 그린 틀 없는 아이콘(2026-12-06) — 옅은 글자를 2/3로 줄인 만큼 키움 */
+.hero-a .hero-title { padding-right: 130px; }
+.hero-a.hero-cover .hero-title { padding-right: 170px; }   /* 제목이 길어도 오른쪽 그림과 겹치지 않게 */
+.hero-a.hero-cover img.hero-icon { top: 50%; bottom: auto; transform: translateY(-50%); height: 134px; }   /* 장 첫 쪽은 짧은 이름이 없어 아이콘을 위아래 가운데에 — 높이는 왼쪽 글자 묶음과 비슷하게(틀 없는 그림, 저자 2026-12-06) */
+.hero-a .hero-title.hero-long { font-size: 1.9rem; }   /* 긴 절 제목(1절) — 줄바꿈 자리는 build_site.py section_hero_lines */
+html[data-theme="dark"] .hero-a { background: #2a2925; box-shadow: inset 0 0 0 1px #3a3833; }
+html[data-theme="dark"] .hero-a .hero-ghost { color: #66645e; }
+/* 큰 옅은 글자(장 이름 · 절 번호)가 유일한 장 · 절 표시라 좁은 화면에서도 남긴다(2026-11-29 저자) — 중간 폭은 줄이고, 휴대폰 폭은 제목 위 한 줄로 */
+@media (max-width: 760px) {
+  .hero-a .hero-ghost { font-size: 1.6rem; }
+}
+@media (max-width: 600px) {
+  .hero-a { padding: 1.2rem 1.2rem 1.3rem; min-height: 0; display: flex; flex-direction: column; }
+  .hero-a .hero-eyebrow { order: -1; }
+  .hero-a .hero-title, .hero-a.hero-cover .hero-title { font-size: 1.6rem; padding-right: 64px; }
+  .hero-a .hero-ghost { position: static; font-size: 1.1rem; margin: .1rem 0 .45rem; }
+  .hero-a .hero-title.hero-long { font-size: 1.35rem; }
+  /* 휴대폰 폭도 아이콘은 제목 오른쪽 — 띠 아래 안쪽 여백에 맞춰 제목 끝줄과 바닥을 맞춘다(저자 2026-12-08, 전에는 제목 아래 줄) */
+  .hero-a img.hero-icon { right: 1rem; bottom: 1.3rem; height: 54px; }
+  .hero-a.hero-cover img.hero-icon { height: 60px; }
+}
